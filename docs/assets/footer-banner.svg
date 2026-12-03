@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 100" width="100%" role="img" aria-label="agentq footer banner">
+  <defs>
+    <linearGradient id="fBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1020" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <linearGradient id="fLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0" />
+      <stop offset="30%" stop-color="#22D3EE" stop-opacity="0.9" />
+      <stop offset="65%" stop-color="#6366F1" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0" />
+    </linearGradient>
+    <clipPath id="fClip">
+      <rect x="2" y="2" width="1196" height="96" rx="14" ry="14" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#fClip)">
+    <rect x="0" y="0" width="1200" height="100" fill="url(#fBg)" />
+    <rect x="0" y="2" width="1200" height="2.5" fill="url(#fLine)" />
+    <circle cx="120" cy="3.25" r="3.5" fill="#22D3EE">
+      <animate attributeName="cx" values="80;1120;80" dur="8s" repeatCount="indefinite" />
+    </circle>
+    <text x="600" y="46" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="700" fill="#F1F5F9">
+      agentq — Queueing &amp; Branching-Process Models for Multi-Agent LLM Workflows
+    </text>
+    <text x="600" y="72" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#94A3B8">
+      MIT License  •  Analytical FFT + G/G/k Core  •  CLI &amp; Starlette ASGI API  •  19 Paper/Revision + 14 Real-Data Suites
+    </text>
+  </g>
+  <rect x="2" y="2" width="1196" height="96" rx="14" ry="14" fill="none" stroke="#1E293B" stroke-width="1.5" />
+</svg>
