@@ -1,0 +1,25 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.env
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+# local experiment outputs (results/full and results/paper_reported are tracked)
+results/smoke/
+results/scratch/
+# downloaded public datasets (fetched by scripts/fetch_datasets.py, not redistributed)
+data/
+*.log
+.DS_Store
+.idea/
+.vscode/
+ paper/
+/paper
