@@ -1,0 +1,22 @@
+os        rho=0.5 p99 err  emp_train   +2.1  emp_test(in-sample)   +5.5  geo_train  +79.6
+os        rho=0.8 p99 err  emp_train  -16.7  emp_test(in-sample)  -11.9  geo_train  +48.8
+os        rho=0.9 p99 err  emp_train  -47.7  emp_test(in-sample)  -37.1  geo_train   -5.7
+db        rho=0.5 p99 err  emp_train   -9.5  emp_test(in-sample)   -4.7  geo_train  +32.4
+db        rho=0.8 p99 err  emp_train  -23.0  emp_test(in-sample)  -15.9  geo_train  +16.9
+Traceback (most recent call last):
+  File "C:\Users\Himanshu\OneDrive\Desktop\Queueing(final)\revision_experiments\R1-01\heldout_agentinstruct.py", line 84, in <module>
+    main()
+  File "C:\Users\Himanshu\OneDrive\Desktop\Queueing(final)\revision_experiments\R1-01\heldout_agentinstruct.py", line 80, in main
+    f"{100*f('empirical_test'):+6.1f}  geo_train {100*f('geometric_train'):+6.1f}")
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Himanshu\OneDrive\Desktop\Queueing(final)\revision_experiments\R1-01\heldout_agentinstruct.py", line 78, in <lambda>
+    f = lambda key: np.mean([x["error"][key]["p99"] for x in rows])  # noqa: E731
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Himanshu\OneDrive\Desktop\Queueing(final)\revision_experiments\_repo\.venv\Lib\site-packages\numpy\_core\fromnumeric.py", line 3862, in mean
+    return _methods._mean(a, axis=axis, dtype=dtype,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Himanshu\OneDrive\Desktop\Queueing(final)\revision_experiments\_repo\.venv\Lib\site-packages\numpy\_core\_methods.py", line 132, in _mean
+    ret = umr_sum(arr, axis, dtype, out, keepdims, where=where)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: unsupported operand type(s) for +: 'float' and 'NoneType'
+exit 1

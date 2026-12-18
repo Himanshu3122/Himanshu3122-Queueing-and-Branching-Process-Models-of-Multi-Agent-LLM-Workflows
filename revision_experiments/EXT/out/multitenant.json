@@ -1,0 +1,571 @@
+{
+ "experiment": "multitenant",
+ "command": ".venv/Scripts/python.exe ../EXT/multitenant.py",
+ "created_utc": "2026-12-15T20:14:32Z",
+ "elapsed_seconds": 4089.52,
+ "params": {
+  "M": 20000,
+  "grid": [
+   0.05,
+   80000
+  ],
+  "design": "Multi-tenant shared pool: SWE-Gym and AgentInstruct tasks share one LLM pool and one tool pool.\n\nTwo tenants with very different workflows share k_L = 8 LLM servers: SWE-Gym (all runs; long runs, mean LLM\nservice about 6.4 s) and the pooled AgentInstruct workload (six environments, mean service about 1.4 s). The\ntenant mix is set by the share of LLM work f that SWE-Gym contributes (f = 0.2 and 0.5). A combined workload of\nM = 20,000 recorded tasks is drawn with replacement from the two tenants at the matching task shares; the\nreplay (Poisson arrivals, 3 seeds, 12,031 tasks, the paper's replay mechanics) runs this workload and records\neach task's tenant, so the p99 is measured per tenant as well as overall.\n\nPredictors (all from the calibration of the same combined sample, no parameter fitted to the replays):\n  pooled     the paper's model calibrated on the combined workload as if it were one (one step law, one service\n             distribution); it cannot tell the tenants apart, so it gives one prediction for both\n  class      service classes (Sec. 3): SWE-Gym one class, AgentInstruct one class per environment; the pools,\n             load and wait are those of the combined calibration\n  class+run  plus the run-level factor of each class\n  +corr      class+run plus the task-level congestion correction (EXT/congestion.py)\nPer-tenant predictions use the same shared wait and only that tenant's classes.\n\nRun (from revision_experiments/_repo):  .venv/Scripts/python.exe ../EXT/multitenant.py\n"
+ },
+ "environment": {
+  "python": "3.12.15",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 181 Stepping 0, GenuineIntel"
+ },
+ "results": {
+  "rows": [
+   {
+    "work_share_swegym": 0.2,
+    "task_share_swegym": 0.01992620475904601,
+    "rho_llm": 0.5,
+    "rate": 0.33470681166049715,
+    "llm_mean_service": 1.6601502625510516,
+    "llm_cv": 1.1120814393817628,
+    "tau2": {
+     "swegym": [
+      0.1570070375606184
+     ],
+     "agentinstruct": [
+      0.0,
+      0.0012080219670275627,
+      0.12405897763003272,
+      0.0,
+      0.0017417428498459106
+     ]
+    },
+    "replay_p99": {
+     "all": 64.34732446167313,
+     "swegym": 319.5287316990724,
+     "agentinstruct": 63.06718975778687
+    },
+    "replay_p99_seeds": {
+     "all": [
+      63.90371112301091,
+      65.61522581117175,
+      63.523036450836734
+     ],
+     "swegym": [
+      178.05121319374365,
+      285.61836357953285,
+      494.9166183239407
+     ],
+     "agentinstruct": [
+      63.008564363498444,
+      63.74577025400487,
+      62.447234655857294
+     ]
+    },
+    "check_seed0": [
+     63.90371112301091,
+     63.90371112301091
+    ],
+    "pred_p99": {
+     "pooled": {
+      "all": 92.80000000000001,
+      "swegym": 92.80000000000001,
+      "agentinstruct": 92.80000000000001
+     },
+     "class": {
+      "all": 110.95,
+      "swegym": 423.65000000000003,
+      "agentinstruct": 58.900000000000006
+     },
+     "class+run": {
+      "all": 101.85000000000001,
+      "swegym": 558.5,
+      "agentinstruct": 58.95
+     },
+     "class+run+corr": {
+      "all": 101.85000000000001,
+      "swegym": 555.65,
+      "agentinstruct": 59.050000000000004
+     }
+    },
+    "error_p99": {
+     "pooled": {
+      "all": 0.44217340466539534,
+      "swegym": -0.7095722831980014,
+      "agentinstruct": 0.47144656922884454
+     },
+     "class": {
+      "all": 0.7242364143063105,
+      "swegym": 0.32585886016343446,
+      "agentinstruct": -0.0660753994872959
+     },
+     "class+run": {
+      "all": 0.5828163929436478,
+      "swegym": 0.7478866361413388,
+      "agentinstruct": -0.06528259422370286
+     },
+     "class+run+corr": {
+      "all": 0.5828163929436478,
+      "swegym": 0.7389672504421392,
+      "agentinstruct": -0.06369698369651655
+     }
+    },
+    "seconds": 4020.783143043518
+   },
+   {
+    "work_share_swegym": 0.2,
+    "task_share_swegym": 0.01992620475904601,
+    "rho_llm": 0.8,
+    "rate": 0.5355308986567955,
+    "llm_mean_service": 1.6601502625510516,
+    "llm_cv": 1.1120814393817628,
+    "tau2": {
+     "swegym": [
+      0.1570070375606184
+     ],
+     "agentinstruct": [
+      0.0,
+      0.0012080219670275627,
+      0.12405897763003272,
+      0.0,
+      0.0017417428498459106
+     ]
+    },
+    "replay_p99": {
+     "all": 105.15098995812328,
+     "swegym": 359.3368397539405,
+     "agentinstruct": 102.48863011863222
+    },
+    "replay_p99_seeds": {
+     "all": [
+      121.11124483041752,
+      114.78381105052517,
+      79.55791399342712
+     ],
+     "swegym": [
+      264.7978582684383,
+      279.18182967367477,
+      534.0308313197086
+     ],
+     "agentinstruct": [
+      117.98330159956184,
+      111.98196630408282,
+      77.500622452252
+     ]
+    },
+    "check_seed0": [
+     121.11124483041752,
+     121.11124483041752
+    ],
+    "pred_p99": {
+     "pooled": {
+      "all": 109.5,
+      "swegym": 109.5,
+      "agentinstruct": 109.5
+     },
+     "class": {
+      "all": 119.2,
+      "swegym": 451.20000000000005,
+      "agentinstruct": 73.60000000000001
+     },
+     "class+run": {
+      "all": 111.2,
+      "swegym": 583.35,
+      "agentinstruct": 73.60000000000001
+     },
+     "class+run+corr": {
+      "all": 122.05000000000001,
+      "swegym": 582.9,
+      "agentinstruct": 79.45
+     }
+    },
+    "error_p99": {
+     "pooled": {
+      "all": 0.041359668069779865,
+      "swegym": -0.6952719902724663,
+      "agentinstruct": 0.06841119715671895
+     },
+     "class": {
+      "all": 0.13360796743303882,
+      "swegym": 0.25564637432934445,
+      "agentinstruct": -0.28187156063256147
+     },
+     "class+run": {
+      "all": 0.057526895793237554,
+      "swegym": 0.6234071641512036,
+      "agentinstruct": -0.28187156063256147
+     },
+     "class+run+corr": {
+      "all": 0.16071184920471815,
+      "swegym": 0.6221548572619122,
+      "agentinstruct": -0.2247920583187094
+     }
+    },
+    "seconds": 4033.4266681671143
+   },
+   {
+    "work_share_swegym": 0.2,
+    "task_share_swegym": 0.01992620475904601,
+    "rho_llm": 0.9,
+    "rate": 0.6024722609888948,
+    "llm_mean_service": 1.6601502625510516,
+    "llm_cv": 1.1120814393817628,
+    "tau2": {
+     "swegym": [
+      0.1570070375606184
+     ],
+     "agentinstruct": [
+      0.0,
+      0.0012080219670275627,
+      0.12405897763003272,
+      0.0,
+      0.0017417428498459106
+     ]
+    },
+    "replay_p99": {
+     "all": 196.06028220070232,
+     "swegym": 431.2227016205306,
+     "agentinstruct": 191.84254371869102
+    },
+    "replay_p99_seeds": {
+     "all": [
+      257.65754256587127,
+      205.72216686269644,
+      124.80113717353927
+     ],
+     "swegym": [
+      350.80542161130745,
+      296.1643372966039,
+      646.6983459536804
+     ],
+     "agentinstruct": [
+      254.785499127269,
+      198.0144909058913,
+      122.72764112291276
+     ]
+    },
+    "check_seed0": [
+     257.65754256587127,
+     257.65754256587127
+    ],
+    "pred_p99": {
+     "pooled": {
+      "all": 146.70000000000002,
+      "swegym": 146.70000000000002,
+      "agentinstruct": 146.70000000000002
+     },
+     "class": {
+      "all": 143.75,
+      "swegym": 512.7,
+      "agentinstruct": 107.5
+     },
+     "class+run": {
+      "all": 140.25,
+      "swegym": 638.9000000000001,
+      "agentinstruct": 107.5
+     },
+     "class+run+corr": {
+      "all": 190.9,
+      "swegym": 660.2,
+      "agentinstruct": 138.55
+     }
+    },
+    "error_p99": {
+     "pooled": {
+      "all": -0.2517607423933693,
+      "swegym": -0.6598045523839471,
+      "agentinstruct": -0.2353103896750135
+     },
+     "class": {
+      "all": -0.26680713509916054,
+      "swegym": 0.18894482612645058,
+      "agentinstruct": -0.4396446277441306
+     },
+     "class+run": {
+      "all": -0.2846587874619636,
+      "swegym": 0.4816010325964295,
+      "agentinstruct": -0.4396446277441306
+     },
+     "class+run+corr": {
+      "all": -0.026319875411685123,
+      "swegym": 0.5309954636408869,
+      "agentinstruct": -0.27779314580417946
+     }
+    },
+    "seconds": 4005.5395011901855
+   },
+   {
+    "work_share_swegym": 0.5,
+    "task_share_swegym": 0.07520893322663406,
+    "rho_llm": 0.5,
+    "rate": 0.22244004354541905,
+    "llm_mean_service": 2.2881831513717104,
+    "llm_cv": 1.3215044996624146,
+    "tau2": {
+     "swegym": [
+      0.16572063211737514
+     ],
+     "agentinstruct": [
+      0.12222602931703393,
+      0.0,
+      0.0017755449348006904,
+      0.0,
+      0.0011292955092709245
+     ]
+    },
+    "replay_p99": {
+     "all": 70.11103539092638,
+     "swegym": 473.5746804411765,
+     "agentinstruct": 64.15989895282496
+    },
+    "replay_p99_seeds": {
+     "all": [
+      72.00838296486751,
+      69.60900399251071,
+      68.71571921540094
+     ],
+     "swegym": [
+      330.9318907040192,
+      568.8853679180328,
+      520.9067827014775
+     ],
+     "agentinstruct": [
+      65.3599349362812,
+      64.1428469371846,
+      62.97691498500908
+     ]
+    },
+    "check_seed0": [
+     72.00838296486751,
+     72.00838296486751
+    ],
+    "pred_p99": {
+     "pooled": {
+      "all": 137.15,
+      "swegym": 137.15,
+      "agentinstruct": 137.15
+     },
+     "class": {
+      "all": 291.95,
+      "swegym": 438.35,
+      "agentinstruct": 59.550000000000004
+     },
+     "class+run": {
+      "all": 283.15000000000003,
+      "swegym": 582.5500000000001,
+      "agentinstruct": 59.6
+     },
+     "class+run+corr": {
+      "all": 284.75,
+      "swegym": 578.35,
+      "agentinstruct": 59.85
+     }
+    },
+    "error_p99": {
+     "pooled": {
+      "all": 0.9561827782926977,
+      "swegym": -0.710394145497321,
+      "agentinstruct": 1.1376280548827342
+     },
+     "class": {
+      "all": 3.1641090931283484,
+      "swegym": -0.07438041326103328,
+      "agentinstruct": -0.07185015918143034
+     },
+     "class+run": {
+      "all": 3.0385939021041004,
+      "swegym": 0.23011221684677796,
+      "agentinstruct": -0.07107085620845088
+     },
+     "class+run+corr": {
+      "all": 3.0614148459266906,
+      "swegym": 0.221243499464997,
+      "agentinstruct": -0.06717434134355338
+     }
+    },
+    "seconds": 4037.7865986824036
+   },
+   {
+    "work_share_swegym": 0.5,
+    "task_share_swegym": 0.07520893322663406,
+    "rho_llm": 0.8,
+    "rate": 0.3559040696726705,
+    "llm_mean_service": 2.2881831513717104,
+    "llm_cv": 1.3215044996624146,
+    "tau2": {
+     "swegym": [
+      0.16572063211737514
+     ],
+     "agentinstruct": [
+      0.12222602931703393,
+      0.0,
+      0.0017755449348006904,
+      0.0,
+      0.0011292955092709245
+     ]
+    },
+    "replay_p99": {
+     "all": 147.7948730563506,
+     "swegym": 510.40217759802755,
+     "agentinstruct": 136.29019301001148
+    },
+    "replay_p99_seeds": {
+     "all": [
+      157.39178176119015,
+      169.72771423121256,
+      116.2651231766491
+     ],
+     "swegym": [
+      354.9900648565608,
+      590.0518997991655,
+      586.1645681383565
+     ],
+     "agentinstruct": [
+      144.68897552456292,
+      155.91519231635297,
+      108.2664111891185
+     ]
+    },
+    "check_seed0": [
+     157.39178176119015,
+     157.39178176119015
+    ],
+    "pred_p99": {
+     "pooled": {
+      "all": 170.45000000000002,
+      "swegym": 170.45000000000002,
+      "agentinstruct": 170.45000000000002
+     },
+     "class": {
+      "all": 325.65000000000003,
+      "swegym": 486.15000000000003,
+      "agentinstruct": 85.45
+     },
+     "class+run": {
+      "all": 316.45000000000005,
+      "swegym": 625.4000000000001,
+      "agentinstruct": 85.45
+     },
+     "class+run+corr": {
+      "all": 319.6,
+      "swegym": 627.1500000000001,
+      "agentinstruct": 99.4
+     }
+    },
+    "error_p99": {
+     "pooled": {
+      "all": 0.15328763762334008,
+      "swegym": -0.6660476630367365,
+      "agentinstruct": 0.2506402422328309
+     },
+     "class": {
+      "all": 1.2033917230392528,
+      "swegym": -0.04751581921566084,
+      "agentinstruct": -0.37302898974012677
+     },
+     "class+run": {
+      "all": 1.141143284986248,
+      "swegym": 0.22530825190275783,
+      "agentinstruct": -0.37302898974012677
+     },
+     "class+run+corr": {
+      "all": 1.1624566088848312,
+      "swegym": 0.2287369206600809,
+      "agentinstruct": -0.27067386284574146
+     }
+    },
+    "seconds": 4033.7097675800323
+   },
+   {
+    "work_share_swegym": 0.5,
+    "task_share_swegym": 0.07520893322663406,
+    "rho_llm": 0.9,
+    "rate": 0.40039207838175433,
+    "llm_mean_service": 2.2881831513717104,
+    "llm_cv": 1.3215044996624146,
+    "tau2": {
+     "swegym": [
+      0.16572063211737514
+     ],
+     "agentinstruct": [
+      0.12222602931703393,
+      0.0,
+      0.0017755449348006904,
+      0.0,
+      0.0011292955092709245
+     ]
+    },
+    "replay_p99": {
+     "all": 304.6094781921273,
+     "swegym": 720.6166625545633,
+     "agentinstruct": 294.8660458693337
+    },
+    "replay_p99_seeds": {
+     "all": [
+      317.034962638861,
+      293.84768563216295,
+      302.94578630535796
+     ],
+     "swegym": [
+      552.8503437561103,
+      798.3631879343958,
+      810.6364559731835
+     ],
+     "agentinstruct": [
+      307.145377301862,
+      286.0627733297195,
+      291.38998697641955
+     ]
+    },
+    "check_seed0": [
+     317.034962638861,
+     317.034962638861
+    ],
+    "pred_p99": {
+     "pooled": {
+      "all": 244.45000000000002,
+      "swegym": 244.45000000000002,
+      "agentinstruct": 244.45000000000002
+     },
+     "class": {
+      "all": 399.20000000000005,
+      "swegym": 593.7,
+      "agentinstruct": 144.25
+     },
+     "class+run": {
+      "all": 390.70000000000005,
+      "swegym": 722.5,
+      "agentinstruct": 144.25
+     },
+     "class+run+corr": {
+      "all": 407.25,
+      "swegym": 783.75,
+      "agentinstruct": 204.35000000000002
+     }
+    },
+    "error_p99": {
+     "pooled": {
+      "all": -0.19749706591264604,
+      "swegym": -0.6607766476930571,
+      "agentinstruct": -0.17097948907849136
+     },
+     "class": {
+      "all": 0.3105304613936253,
+      "swegym": -0.17612229795609735,
+      "agentinstruct": -0.5107948099798421
+     },
+     "class+run": {
+      "all": 0.2826258799260757,
+      "swegym": 0.0026135080456790583,
+      "agentinstruct": -0.5107948099798421
+     },
+     "class+run+corr": {
+      "all": 0.3369577414893634,
+      "swegym": 0.0876101549215238,
+      "agentinstruct": -0.30697344484839306
+     }
+    },
+    "seconds": 4017.6202359199524
+   }
+  ]
+ }
+}

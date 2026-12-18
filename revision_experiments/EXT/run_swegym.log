@@ -1,0 +1,21 @@
+gpt-4o tau2 {'run': [0.163]}
+  in  rho=0.5 base -21 run +3
+  in  rho=0.8 base -20 run -0
+  in  rho=0.9 base -31 run -20
+  out rho=0.5 base -20 run +5
+  out rho=0.8 base -24 run -6
+  out rho=0.9 base -36 run -27
+claude tau2 {'run': [0.081]}
+  in  rho=0.5 base -19 run +4
+  in  rho=0.8 base -23 run -6
+  in  rho=0.9 base -38 run -30
+  out rho=0.5 base -22 run -0
+  out rho=0.8 base -37 run -21
+  out rho=0.9 base -32 run -21
+all tau2 {'run': [0.165], 'class': [0.0, 0.0], 'class+run': [0.163, 0.081]}
+  in  rho=0.5 base -22 run +3 class -18 class+run +5
+  in  rho=0.8 base -30 run -12 class -27 class+run -11
+  in  rho=0.9 base -32 run -21 class -31 class+run -21
+  out rho=0.5 base -19 run +7 class -15 class+run +8
+  out rho=0.8 base -20 run +0 class -17 class+run +2
+  out rho=0.9 base -36 run -26 class -34 class+run -25

@@ -1,0 +1,6 @@
+0.2 0.5 {'swegym': 0.09022556390977443, 'agentinstruct': 1.0} {'class (obs. success)': -7, 'class+run (obs. success)': -7, 'class+run+corr (obs. success)': -7}
+0.2 0.8 {'swegym': 0.09022556390977443, 'agentinstruct': 1.0} {'class (obs. success)': -29, 'class+run (obs. success)': -29, 'class+run+corr (obs. success)': -23}
+0.2 0.9 {'swegym': 0.09022556390977443, 'agentinstruct': 1.0} {'class (obs. success)': -44, 'class+run (obs. success)': -44, 'class+run+corr (obs. success)': -27}
+0.5 0.5 {'swegym': 0.08577127659574468, 'agentinstruct': 1.0} {'class (obs. success)': -9, 'class+run (obs. success)': -9, 'class+run+corr (obs. success)': -9}
+0.5 0.8 {'swegym': 0.08577127659574468, 'agentinstruct': 1.0} {'class (obs. success)': -38, 'class+run (obs. success)': -38, 'class+run+corr (obs. success)': -26}
+0.5 0.9 {'swegym': 0.08577127659574468, 'agentinstruct': 1.0} {'class (obs. success)': -50, 'class+run (obs. success)': -50, 'class+run+corr (obs. success)': -27}

@@ -1,0 +1,29 @@
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{The planning rule (threshold fixed at 0.95) on three workloads, replayed with the real arrivals of the 35 hours of Tables~\ref{tab:rule} and~\ref{tab:rule-heldout} at $\rho_L\in\{0.7,0.8\}$ (3 seeds of 12,031 tasks), by band of $\rho_L$ times the peak-minute ratio. Arrival error: replayed p99 under the real hour against the replayed p99 under Poisson arrivals (reference~3 against reference~2). Total error: model p99 against the replay under the real hour, for the corrected model (empirical step law) and for the extended model (one class per environment for the pooled workload, the run factor for SWE-Gym; KG has no class or run structure, $\tau^2=0.002$). Within: number of points within $\pm20$\%. Row Poisson: model error against the Poisson replay at $\rho_L=0.7$ and 0.8.}\label{tab:rule-other}
+\setlength{\tabcolsep}{2.6pt}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrrrrrrr}
+\toprule
+ & & & \multicolumn{2}{c}{Arrival error} & \multicolumn{2}{c}{Total, corrected} & \multicolumn{2}{c}{Total, extended} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Workload & Band & Points & Within & Range (\%) & Within & Range (\%) & Within & Range (\%) \\
+\midrule
+Pooled & Poisson & -- & -- & -- & -- & +21, +15 & -- & $-$9, $-$12 \\
+ & $<0.95$ & 40 & 38/40 & $-$8 to +24 & 28/40 & $-$7 to +28 & 31/40 & $-$29 to $-$3 \\
+ & $[0.95,1)$ & 9 & 5/9 & +6 to +76 & 8/9 & $-$35 to +8 & 2/9 & $-$50 to $-$17 \\
+ & $\ge1$ & 21 & 0/21 & +23 to +1076 & 2/21 & $-$90 to $-$6 & 0/21 & $-$92 to $-$28 \\
+\addlinespace
+KG & Poisson & -- & -- & -- & -- & $-$17, $-$27 & -- & -- \\
+ & $<0.95$ & 40 & 31/40 & $-$20 to +59 & 16/40 & $-$48 to $-$9 & -- & -- \\
+ & $[0.95,1)$ & 9 & 1/9 & +17 to +146 & 0/9 & $-$70 to $-$38 & -- & -- \\
+ & $\ge1$ & 21 & 0/21 & +51 to +1880 & 0/21 & $-$96 to $-$52 & -- & -- \\
+\addlinespace
+SWE-Gym & Poisson & -- & -- & -- & -- & $-$25, $-$30 & -- & $-$3, $-$12 \\
+ & $<0.95$ & 40 & 39/40 & $-$19 to +68 & 8/40 & $-$58 to $-$14 & 39/40 & $-$48 to +8 \\
+ & $[0.95,1)$ & 9 & 5/9 & $-$3 to +63 & 0/9 & $-$57 to $-$28 & 4/9 & $-$46 to $-$10 \\
+ & $\ge1$ & 21 & 2/21 & +2 to +1015 & 0/21 & $-$94 to $-$31 & 1/21 & $-$92 to $-$14 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

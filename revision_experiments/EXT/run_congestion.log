@@ -1,0 +1,33 @@
+db in 0.5 {'base': -7, 'base_vs_sim': 0, 'corr': -6, 'corr_vs_sim': 1}
+db in 0.8 {'base': -11, 'base_vs_sim': -4, 'corr': 6, 'corr_vs_sim': 14}
+os in 0.5 {'base': 6, 'base_vs_sim': 0, 'corr': 6, 'corr_vs_sim': 0}
+db in 0.9 {'base': -26, 'base_vs_sim': -12, 'corr': 13, 'corr_vs_sim': 35}
+os in 0.8 {'base': -9, 'base_vs_sim': -10, 'corr': -3, 'corr_vs_sim': -3}
+alfworld in 0.5 {'base': -4, 'base_vs_sim': 0, 'corr': -4, 'corr_vs_sim': 0}
+kg in 0.5 {'base': -12, 'base_vs_sim': -1, 'corr': -12, 'corr_vs_sim': -1}
+os in 0.9 {'base': -33, 'base_vs_sim': -29, 'corr': -14, 'corr_vs_sim': -9}
+kg in 0.8 {'base': -26, 'base_vs_sim': -28, 'corr': -22, 'corr_vs_sim': -23}
+alfworld in 0.8 {'base': -10, 'base_vs_sim': -9, 'corr': -9, 'corr_vs_sim': -8}
+kg in 0.9 {'base': -50, 'base_vs_sim': -47, 'corr': -30, 'corr_vs_sim': -25}
+webshop in 0.5 {'base': -2, 'base_vs_sim': 0, 'corr': -2, 'corr_vs_sim': 0}
+alfworld in 0.9 {'base': -29, 'base_vs_sim': -31, 'corr': -23, 'corr_vs_sim': -24}
+webshop in 0.8 {'base': -9, 'base_vs_sim': -7, 'corr': -4, 'corr_vs_sim': -1}
+webshop in 0.9 {'base': -28, 'base_vs_sim': -27, 'corr': -10, 'corr_vs_sim': -8}
+mixed in 0.5 {'base': 26, 'base_vs_sim': 0, 'corr': 26, 'corr_vs_sim': 0, 'class+corr': -5, 'class+corr_vs_sim': -25}
+mixed in 0.8 {'base': 15, 'base_vs_sim': -7, 'corr': 16, 'corr_vs_sim': -6, 'class+corr': -9, 'class+corr_vs_sim': -26}
+mixed in 0.9 {'base': -8, 'base_vs_sim': -19, 'corr': -2, 'corr_vs_sim': -13, 'class+corr': -14, 'class+corr_vs_sim': -24}
+claude in 0.5 {'base': -19, 'run': 4, 'corr': -19, 'run+corr': 2}
+kg capacity {'1.1': {'target_s': 74.14015145807713, 'replay_k': 9, 'corr': 8}, '1.25': {'target_s': 84.25017211145126, 'replay_k': 9, 'corr': 8}}
+db capacity {'1.1': {'target_s': 27.463112546506732, 'replay_k': 9, 'corr': 9}, '1.25': {'target_s': 31.208082439212195, 'replay_k': 8, 'corr': 8}}
+os capacity {'1.1': {'target_s': 27.08685477803013, 'replay_k': 9, 'corr': 10}, '1.25': {'target_s': 30.780516793216055, 'replay_k': 9, 'corr': 8}}
+gpt-4o in 0.5 {'base': -21, 'run': 3, 'corr': -21, 'run+corr': 3}
+webshop capacity {'1.1': {'target_s': 23.816917716245175, 'replay_k': 9, 'corr': 9}, '1.25': {'target_s': 27.06467922300588, 'replay_k': 8, 'corr': 8}}
+all in 0.5 {'base': -22, 'run': 3, 'corr': -22, 'run+corr': 2}
+claude in 0.8 {'base': -23, 'run': -6, 'corr': -14, 'run+corr': -1}
+alfworld capacity {'1.1': {'target_s': 78.77051080763685, 'replay_k': 9, 'corr': 8}, '1.25': {'target_s': 89.51194409958732, 'replay_k': 8, 'corr': 8}}
+mixed capacity {'1.1': {'target_s': 67.72310031155455, 'replay_k': 9, 'corr': 9}, '1.25': {'target_s': 76.95806853585744, 'replay_k': 8, 'corr': 8}}
+claude in 0.9 {'base': -38, 'run': -30, 'corr': -8, 'run+corr': -5}
+gpt-4o in 0.8 {'base': -20, 'run': 0, 'corr': -15, 'run+corr': 3}
+all in 0.8 {'base': -30, 'run': -12, 'corr': -25, 'run+corr': -10}
+gpt-4o in 0.9 {'base': -31, 'run': -20, 'corr': -10, 'run+corr': -4}
+all in 0.9 {'base': -32, 'run': -21, 'corr': -11, 'run+corr': -5}

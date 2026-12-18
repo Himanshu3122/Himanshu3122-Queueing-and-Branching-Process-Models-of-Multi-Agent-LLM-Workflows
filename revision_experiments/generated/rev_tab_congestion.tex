@@ -1,0 +1,41 @@
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{The task-level congestion correction: p99 error (\%) at $\rho_L=0.8$ and 0.9. Base: corrected model (empirical step law). Ext.: the extension of Section~\ref{sec:ext} that suits the workload (one class per environment for the pooled workload, the run factor for SWE-Gym; none for single environments). +Corr.: Ext.\ with correlated waits within a task (Section~\ref{sec:model}). In sample: against the Poisson replay (reference~2). Held out: mean over the held-out halves (5 for AgentInstruct, 3 for SWE-Gym), model calibrated on the other half. Ref.~1: against the simulation under the model's own assumptions.}\label{tab:congestion}
+\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+ & & \multicolumn{3}{c}{In sample} & \multicolumn{3}{c}{Held out} & \multicolumn{2}{c}{Ref.~1} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-10}
+Workload & $\rho_L$ & Base & Ext. & +Corr. & Base & Ext. & +Corr. & Base & +Corr. \\
+\midrule
+OS & 0.8 & $-$9 & -- & $-$3 & $-$17 & -- & $-$11 & $-$10 & $-$3 \\
+ & 0.9 & $-$33 & -- & $-$14 & $-$48 & -- & $-$33 & $-$29 & $-$9 \\
+\addlinespace
+DB & 0.8 & $-$11 & -- & +6 & $-$23 & -- & $-$8 & $-$4 & +14 \\
+ & 0.9 & $-$26 & -- & +13 & $-$37 & -- & $-$3 & $-$12 & +35 \\
+\addlinespace
+ALFWorld & 0.8 & $-$10 & -- & $-$9 & $-$12 & -- & $-$11 & $-$9 & $-$8 \\
+ & 0.9 & $-$29 & -- & $-$23 & $-$41 & -- & $-$35 & $-$31 & $-$24 \\
+\addlinespace
+WebShop & 0.8 & $-$9 & -- & $-$4 & $-$6 & -- & $-$1 & $-$7 & $-$1 \\
+ & 0.9 & $-$28 & -- & $-$10 & $-$26 & -- & $-$9 & $-$27 & $-$8 \\
+\addlinespace
+KG & 0.8 & $-$26 & -- & $-$22 & $-$21 & -- & $-$16 & $-$28 & $-$23 \\
+ & 0.9 & $-$50 & -- & $-$30 & $-$41 & -- & $-$17 & $-$47 & $-$25 \\
+\addlinespace
+Pooled & 0.8 & +15 & $-$12 & $-$9 & +13 & $-$13 & $-$10 & $-$7 & $-$26 \\
+ & 0.9 & $-$8 & $-$26 & $-$14 & $-$15 & $-$32 & $-$20 & $-$19 & $-$24 \\
+\addlinespace
+SWE-Gym GPT-4o & 0.8 & $-$20 & 0 & +3 & $-$24 & $-$6 & $-$3 & -- & -- \\
+ & 0.9 & $-$31 & $-$20 & $-$4 & $-$36 & $-$27 & $-$11 & -- & -- \\
+\addlinespace
+SWE-Gym Claude & 0.8 & $-$23 & $-$6 & $-$1 & $-$37 & $-$21 & $-$17 & -- & -- \\
+ & 0.9 & $-$38 & $-$30 & $-$5 & $-$32 & $-$21 & +8 & -- & -- \\
+\addlinespace
+SWE-Gym both & 0.8 & $-$30 & $-$12 & $-$10 & $-$20 & 0 & +3 & -- & -- \\
+ & 0.9 & $-$32 & $-$21 & $-$5 & $-$36 & $-$26 & $-$10 & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

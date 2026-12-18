@@ -1,0 +1,25 @@
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{Capacity planning: the smallest LLM pool $k_L$ (from 7 to 16) whose p99 meets a target, by replay and by each predictor. The task arrival rate gives $\rho_L=0.8$ at $k_L=8$; $k_T=16$. The target is 1.10 or 1.25 times the replayed p99 at $k_L=16$. A predictor's $k_L$ is the smallest from which all larger pools meet the target. Geom.\ and Emp.: model with the geometric and the empirical step law; Class: empirical law with one service class per environment; Corr.: empirical law with the task-level congestion correction (one class per environment for the pooled workload); M/M/$k$: empirical law with exponential service; No queue: empirical law without waiting.}\label{tab:capacity}
+\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Workload & Target & p99 target (s) & Replay & Geom. & Emp. & Class & Corr. & M/M/$k$ & No queue \\
+\midrule
+OS & 1.10 & 27.1 & 9 & $>$16 & 9 & -- & 10 & 11 & 7 \\
+ & 1.25 & 30.8 & 9 & $>$16 & 8 & -- & 8 & 8 & 7 \\
+DB & 1.10 & 27.5 & 9 & $>$16 & 8 & -- & 9 & 8 & 7 \\
+ & 1.25 & 31.2 & 8 & $>$16 & 8 & -- & 8 & 8 & 7 \\
+ALFWorld & 1.10 & 78.8 & 9 & $>$16 & 8 & -- & 8 & 8 & 7 \\
+ & 1.25 & 89.5 & 8 & $>$16 & 7 & -- & 8 & 8 & 7 \\
+WebShop & 1.10 & 23.8 & 9 & $>$16 & 8 & -- & 9 & 8 & 7 \\
+ & 1.25 & 27.1 & 8 & $>$16 & 8 & -- & 8 & 8 & 7 \\
+KG & 1.10 & 74.1 & 9 & $>$16 & 8 & -- & 8 & 8 & 7 \\
+ & 1.25 & 84.3 & 9 & $>$16 & 7 & -- & 8 & 8 & 7 \\
+Pooled & 1.10 & 67.7 & 9 & $>$16 & $>$16 & 8 & 9 & $>$16 & $>$16 \\
+ & 1.25 & 77.0 & 8 & 10 & $>$16 & 8 & 8 & $>$16 & $>$16 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

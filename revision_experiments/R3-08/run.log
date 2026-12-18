@@ -1,0 +1,7 @@
+swegym gpt-4o 0.5 err vs replay -21%  vs counterfactual -20%
+swegym gpt-4o 0.8 err vs replay -20%  vs counterfactual -21%
+swegym claude 0.5 err vs replay -19%  vs counterfactual -19%
+swegym claude 0.8 err vs replay -23%  vs counterfactual -29%
+agentinstruct mixed 0.5 err vs replay +26%  vs counterfactual +1%
+agentinstruct mixed 0.8 err vs replay +15%  vs counterfactual -3%
+exit 0

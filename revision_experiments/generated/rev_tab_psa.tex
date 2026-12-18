@@ -1,0 +1,22 @@
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{Stationary prediction against a pointwise stationary approximation with backlog carryover (PSA) on the 210 real-hour replays of Table~\ref{tab:rule-other} (three workloads, 35 hours, $\rho_L\in\{0.7,0.8\}$), by band of $\rho_L$ times the peak-minute ratio. PSA $\rho_{\max}$: the model is evaluated at each trace minute's utilization, capped at $\rho_{\max}$, with the excess carried to the next minute. Open: the backlog adds a fluid delay to every LLM request of a task. Closed: it delays a task once, because a task issues its requests in sequence (designed after the open variant was seen). Within: points with p99 error within $\pm20$\%; $|e|$: median absolute p99 error (\%); range in \%.}\label{tab:psa}
+\setlength{\tabcolsep}{2.5pt}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrrrrrrrrrrrr}
+\toprule
+ & & \multicolumn{3}{c}{Stationary} & \multicolumn{3}{c}{PSA, $\rho_{\max}=0.90$} & \multicolumn{3}{c}{PSA, $\rho_{\max}=0.95$} & \multicolumn{3}{c}{PSA, $\rho_{\max}=0.98$} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}\cmidrule(lr){12-14}
+Carryover & Band & Within & $|e|$ & Range & Within & $|e|$ & Range & Within & $|e|$ & Range & Within & $|e|$ & Range \\
+\midrule
+Open & $<0.95$ & 52/120 & 21 & $-$58 to +28 & 57/120 & 20 & $-$47 to +1183 & 64/120 & 19 & $-$47 to +28 & 64/120 & 19 & $-$47 to +28 \\
+ & $[0.95,1)$ & 8/27 & 37 & $-$70 to +8 & 0/27 & 565 & +101 to +1259 & 7/27 & 46 & $-$38 to +330 & 15/27 & 18 & $-$41 to +119 \\
+ & $\ge1$ & 2/63 & 74 & $-$96 to $-$6 & 3/63 & 399 & +4 to +1836 & 3/63 & 241 & +4 to +1257 & 4/63 & 188 & +4 to +1257 \\
+\midrule
+Closed & $<0.95$ & 52/120 & 21 & $-$58 to +28 & 65/120 & 19 & $-$47 to +30 & 64/120 & 19 & $-$47 to +28 & 64/120 & 19 & $-$47 to +28 \\
+ & $[0.95,1)$ & 8/27 & 37 & $-$70 to +8 & 19/27 & 14 & $-$38 to +50 & 14/27 & 17 & $-$58 to +14 & 15/27 & 17 & $-$48 to +36 \\
+ & $\ge1$ & 2/63 & 74 & $-$96 to $-$6 & 23/63 & 37 & $-$61 to +219 & 29/63 & 25 & $-$61 to +97 & 20/63 & 32 & $-$58 to +161 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

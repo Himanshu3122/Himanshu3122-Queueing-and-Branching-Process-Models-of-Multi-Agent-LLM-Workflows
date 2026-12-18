@@ -1,0 +1,6 @@
+0.2 0.5 {'all': 63.5, 'swegym': 352.0, 'agentinstruct': 62.3} pooled {'all': 63.5, 'swegym': 490.4, 'agentinstruct': 62.4} sw succ/seed 18.4
+0.2 0.8 {'all': 112.4, 'swegym': 432.3, 'agentinstruct': 109.1} pooled {'all': 111.6, 'swegym': 580.6, 'agentinstruct': 107.6} sw succ/seed 18.4
+0.2 0.9 {'all': 224.3, 'swegym': 532.4, 'agentinstruct': 220.5} pooled {'all': 257.3, 'swegym': 727.2, 'agentinstruct': 252.8} sw succ/seed 18.4
+0.5 0.5 {'all': 68.8, 'swegym': 456.7, 'agentinstruct': 63.4} pooled {'all': 68.8, 'swegym': 497.3, 'agentinstruct': 63.4} sw succ/seed 68.0
+0.5 0.8 {'all': 151.1, 'swegym': 525.3, 'agentinstruct': 139.8} pooled {'all': 152.0, 'swegym': 595.2, 'agentinstruct': 138.6} sw succ/seed 68.0
+0.5 0.9 {'all': 296.8, 'swegym': 722.3, 'agentinstruct': 286.5} pooled {'all': 313.3, 'swegym': 837.1, 'agentinstruct': 302.2} sw succ/seed 68.0

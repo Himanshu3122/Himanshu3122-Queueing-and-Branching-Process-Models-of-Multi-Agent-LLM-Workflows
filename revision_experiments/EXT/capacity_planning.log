@@ -1,0 +1,12 @@
+os 1.1 {'target_s': 27.1, 'replay_k': 9, 'geometric': None, 'empirical': 9, 'mmk': 11, 'noqueue': 7}
+os 1.25 {'target_s': 30.8, 'replay_k': 9, 'geometric': None, 'empirical': 8, 'mmk': 8, 'noqueue': 7}
+db 1.1 {'target_s': 27.5, 'replay_k': 9, 'geometric': None, 'empirical': 8, 'mmk': 8, 'noqueue': 7}
+db 1.25 {'target_s': 31.2, 'replay_k': 8, 'geometric': None, 'empirical': 8, 'mmk': 8, 'noqueue': 7}
+alfworld 1.1 {'target_s': 78.8, 'replay_k': 9, 'geometric': None, 'empirical': 8, 'mmk': 8, 'noqueue': 7}
+alfworld 1.25 {'target_s': 89.5, 'replay_k': 8, 'geometric': None, 'empirical': 7, 'mmk': 8, 'noqueue': 7}
+webshop 1.1 {'target_s': 23.8, 'replay_k': 9, 'geometric': None, 'empirical': 8, 'mmk': 8, 'noqueue': 7}
+webshop 1.25 {'target_s': 27.1, 'replay_k': 8, 'geometric': None, 'empirical': 8, 'mmk': 8, 'noqueue': 7}
+kg 1.1 {'target_s': 74.1, 'replay_k': 9, 'geometric': None, 'empirical': 8, 'mmk': 8, 'noqueue': 7}
+kg 1.25 {'target_s': 84.3, 'replay_k': 9, 'geometric': None, 'empirical': 7, 'mmk': 8, 'noqueue': 7}
+mixed 1.1 {'target_s': 67.7, 'replay_k': 9, 'geometric': None, 'empirical': None, 'mmk': None, 'noqueue': None, 'class': 8}
+mixed 1.25 {'target_s': 77.0, 'replay_k': 8, 'geometric': 10, 'empirical': None, 'mmk': None, 'noqueue': None, 'class': 8}

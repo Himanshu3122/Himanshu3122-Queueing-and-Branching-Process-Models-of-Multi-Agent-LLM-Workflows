@@ -1,0 +1,128 @@
+{
+ "experiment": "multitenant_reweight",
+ "command": ".venv/Scripts/python.exe ../EXT/multitenant_reweight.py",
+ "created_utc": "2026-12-15T20:31:42Z",
+ "elapsed_seconds": 940.12,
+ "params": {
+  "design": "Multi-tenant predictions with class weights set by the observed success rate (no new replays).\n\nmultitenant.py weights the classes by share * P_s, with P_s from the retry formula. For SWE-Gym the formula\ngives P_s = 1 (no failed attempts are recorded; runs fail at the end, Sec. 7), whereas 8.1% of runs succeed, so\nSWE-Gym is over-weighted among successful tasks. Here each class share is multiplied by observed success rate /\nmodel P_s, both from the calibration sample. The replays are those stored in out/multitenant.json.\n\nRun (from revision_experiments/_repo):  .venv/Scripts/python.exe ../EXT/multitenant_reweight.py\n"
+ },
+ "environment": {
+  "python": "3.12.15",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 181 Stepping 0, GenuineIntel"
+ },
+ "results": {
+  "rows": [
+   {
+    "work_share_swegym": 0.2,
+    "rho_llm": 0.5,
+    "observed_success": {
+     "swegym": 0.09022556390977443,
+     "agentinstruct": 1.0
+    },
+    "pred_p99_all": {
+     "class (obs. success)": 59.900000000000006,
+     "class+run (obs. success)": 59.900000000000006,
+     "class+run+corr (obs. success)": 60.0
+    },
+    "error_p99_all": {
+     "class (obs. success)": -0.06911436487653899,
+     "class+run (obs. success)": -0.06911436487653899,
+     "class+run+corr (obs. success)": -0.06756029870771862
+    }
+   },
+   {
+    "work_share_swegym": 0.2,
+    "rho_llm": 0.8,
+    "observed_success": {
+     "swegym": 0.09022556390977443,
+     "agentinstruct": 1.0
+    },
+    "pred_p99_all": {
+     "class (obs. success)": 74.85000000000001,
+     "class+run (obs. success)": 74.8,
+     "class+run+corr (obs. success)": 81.15
+    },
+    "error_p99_all": {
+     "class (obs. success)": -0.2881664734701094,
+     "class+run (obs. success)": -0.28864198016785825,
+     "class+run+corr (obs. success)": -0.2282526295537659
+    }
+   },
+   {
+    "work_share_swegym": 0.2,
+    "rho_llm": 0.9,
+    "observed_success": {
+     "swegym": 0.09022556390977443,
+     "agentinstruct": 1.0
+    },
+    "pred_p99_all": {
+     "class (obs. success)": 109.30000000000001,
+     "class+run (obs. success)": 109.25,
+     "class+run+corr (obs. success)": 142.45000000000002
+    },
+    "error_p99_all": {
+     "class (obs. success)": -0.442518399070179,
+     "class+run (obs. success)": -0.442773422675362,
+     "class+run+corr (obs. success)": -0.2734377488339158
+    }
+   },
+   {
+    "work_share_swegym": 0.5,
+    "rho_llm": 0.5,
+    "observed_success": {
+     "swegym": 0.08577127659574468,
+     "agentinstruct": 1.0
+    },
+    "pred_p99_all": {
+     "class (obs. success)": 63.900000000000006,
+     "class+run (obs. success)": 63.800000000000004,
+     "class+run+corr (obs. success)": 64.15
+    },
+    "error_p99_all": {
+     "class (obs. success)": -0.08858855608528338,
+     "class+run (obs. success)": -0.09001486507419532,
+     "class+run+corr (obs. success)": -0.08502278361300364
+    }
+   },
+   {
+    "work_share_swegym": 0.5,
+    "rho_llm": 0.8,
+    "observed_success": {
+     "swegym": 0.08577127659574468,
+     "agentinstruct": 1.0
+    },
+    "pred_p99_all": {
+     "class (obs. success)": 91.60000000000001,
+     "class+run (obs. success)": 91.25,
+     "class+run+corr (obs. success)": 110.10000000000001
+    },
+    "error_p99_all": {
+     "class (obs. success)": -0.38022207329834,
+     "class+run (obs. success)": -0.3825902203981827,
+     "class+run+corr (obs. success)": -0.25504858373523187
+    }
+   },
+   {
+    "work_share_swegym": 0.5,
+    "rho_llm": 0.9,
+    "observed_success": {
+     "swegym": 0.08577127659574468,
+     "agentinstruct": 1.0
+    },
+    "pred_p99_all": {
+     "class (obs. success)": 153.25,
+     "class+run (obs. success)": 152.9,
+     "class+run+corr (obs. success)": 222.70000000000002
+    },
+    "error_p99_all": {
+     "class (obs. success)": -0.49689681059976687,
+     "class+run (obs. success)": -0.4980458227778425,
+     "class+run+corr (obs. success)": -0.26889996555019957
+    }
+   }
+  ]
+ }
+}

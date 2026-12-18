@@ -1,0 +1,47 @@
+{
+ "max_abs_diff_model_vs_stored_p99": 0.0,
+ "max_abs_diff_mean_value_vs_model_mean_error": 1.3147269893432068e-05,
+ "runtime": {
+  "model_prediction_s": 0.23714017999591305,
+  "replay_4seeds_s": 4.669228900049347,
+  "model_assumption_sim_4seeds_s": 8.526423300034367
+ },
+ "speedup_vs_replay": 19.689741738957178,
+ "speedup_vs_model_sim": 35.95520295287502,
+ "single_model_0.5": [
+  -0.12031904635814838,
+  0.05855543406627395
+ ],
+ "single_model_0.8": [
+  -0.26302134219719975,
+  -0.09101509769798566
+ ],
+ "single_model_0.9": [
+  -0.5038708823941505,
+  -0.26082595269162034
+ ],
+ "single_exponential_service_0.5": [
+  -0.11207571747529299,
+  0.08852219080724733
+ ],
+ "single_exponential_service_0.8": [
+  -0.20398925946956614,
+  -0.013088938128168914
+ ],
+ "single_exponential_service_0.9": [
+  -0.3927228891360999,
+  -0.15032304206878655
+ ],
+ "single_no_queueing_0.5": [
+  -0.12326309238773958,
+  0.05450587234452087
+ ],
+ "single_no_queueing_0.8": [
+  -0.3132908501449503,
+  -0.13792001258545616
+ ],
+ "single_no_queueing_0.9": [
+  -0.5992751526362299,
+  -0.39373786000356514
+ ]
+}

@@ -1,0 +1,33 @@
+db 0.5 1.17 -6 -7
+db 0.8 1.23 11 -9
+os 0.5 1.24 6 6
+db 0.9 1.35 29 -19
+os 0.8 1.32 3 -7
+os 0.9 1.48 6 -25
+kg 0.5 1.4 -12 -12
+alfworld 0.5 1.5 -4 -4
+mixed 0.5 1.47 -5 -5
+kg 0.8 1.5 -14 -24
+alfworld 0.8 1.54 -5 -7
+webshop 0.5 1.26 -2 -2
+webshop 0.8 1.34 2 -7
+kg 0.9 1.69 -3 -43
+webshop 0.9 1.47 10 -22
+alfworld 0.9 1.72 -9 -22
+mixed 0.8 1.57 -2 -7
+mixed 0.9 1.79 9 -13
+claude 0.5 1.67 3
+gpt-4o 0.5 1.68 3
+all 0.5 1.71 2
+claude 0.8 1.9 12
+kg capacity {'1.1': {'target_s': 74.14015145807713, 'replay_k': 9, 'ca2_corr': 9}, '1.25': {'target_s': 84.25017211145126, 'replay_k': 9, 'ca2_corr': 8}}
+claude 0.9 2.44 40
+mixed capacity {'1.1': {'target_s': 67.72310031155455, 'replay_k': 9, 'ca2_corr': 9}, '1.25': {'target_s': 76.95806853585744, 'replay_k': 8, 'ca2_corr': 8}}
+alfworld capacity {'1.1': {'target_s': 78.77051080763685, 'replay_k': 9, 'ca2_corr': 8}, '1.25': {'target_s': 89.51194409958732, 'replay_k': 8, 'ca2_corr': 8}}
+db capacity {'1.1': {'target_s': 27.463112546506732, 'replay_k': 9, 'ca2_corr': 9}, '1.25': {'target_s': 31.208082439212195, 'replay_k': 8, 'ca2_corr': 9}}
+os capacity {'1.1': {'target_s': 27.08685477803013, 'replay_k': 9, 'ca2_corr': 10}, '1.25': {'target_s': 30.780516793216055, 'replay_k': 9, 'ca2_corr': 9}}
+all 0.8 1.9 -1
+webshop capacity {'1.1': {'target_s': 23.816917716245175, 'replay_k': 9, 'ca2_corr': 9}, '1.25': {'target_s': 27.06467922300588, 'replay_k': 8, 'ca2_corr': 8}}
+gpt-4o 0.8 1.88 13
+all 0.9 2.32 31
+gpt-4o 0.9 2.28 31

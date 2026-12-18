@@ -1,0 +1,5 @@
+gpt-4o 0.5 err vs replay -21%  vs across-run draw +23%
+gpt-4o 0.8 err vs replay -20%  vs across-run draw -5%
+claude 0.5 err vs replay -19%  vs across-run draw +6%
+claude 0.8 err vs replay -23%  vs across-run draw -29%
+exit 0

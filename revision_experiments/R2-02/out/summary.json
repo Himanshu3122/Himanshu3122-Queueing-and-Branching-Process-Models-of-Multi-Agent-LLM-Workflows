@@ -1,0 +1,11 @@
+{
+ "heldout_mean": -0.036987694468200924,
+ "heldout_min": -0.22125717885740903,
+ "heldout_max": 0.11574113859145552,
+ "heldout_splits": 20,
+ "transfer_gpt4o_to_claude": 1.665868351671012,
+ "transfer_claude_to_gpt4o": -0.6248877033356943,
+ "R0_success_all_geometric": 0.342535498104882,
+ "R0_success_all_empirical": 0.3219038623753429,
+ "one_over_measured_success_all": 12.331975560081466
+}

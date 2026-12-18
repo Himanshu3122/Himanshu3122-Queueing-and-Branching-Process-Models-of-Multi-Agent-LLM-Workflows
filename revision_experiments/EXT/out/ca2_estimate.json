@@ -1,0 +1,403 @@
+{
+ "experiment": "ca2_estimate",
+ "command": ".venv/Scripts/python.exe ../EXT/ca2_estimate.py",
+ "created_utc": "2026-12-16T03:41:13Z",
+ "elapsed_seconds": 28.95,
+ "params": {
+  "design": "Can the arrival variability c_a^2 that Eq. (1) needs be estimated from the calibration data alone?\n\nSec. 6.8 measures, on the replays, the c_a^2 that makes Eq. (1) reproduce the replayed mean wait (1.31 to 1.82).\nHere we estimate it without the replay. A zero-load request stream is built from the calibration trajectories:\nPoisson task arrivals at the model's rate; each task issues its recorded LLM requests in sequence, separated by\nits recorded LLM service times and a tool join drawn from the tool pool's service law (no waiting anywhere).\nThe index of dispersion of request counts of this stream, IDC(t), is evaluated at two time scales fixed in advance:\n  delta   the model's mean time between two requests of a task (as in congestion.py)\n  tau     the integral correlation time of the M/M/k excess queue, int_0^inf r(t) dt (from congestion.mmk_excess_acf)\nEach candidate is compared with the needed c_a^2 of wait_diagnosis.json (AgentInstruct; measured on replays) and\nthen used in the model with the congestion correction.\n\nRun (from revision_experiments/_repo):  .venv/Scripts/python.exe ../EXT/ca2_estimate.py\n"
+ },
+ "environment": {
+  "python": "3.12.15",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 181 Stepping 0, GenuineIntel"
+ },
+ "results": {
+  "estimates": {
+   "os": [
+    {
+     "rho_llm": 0.5,
+     "rate": 0.6044051319303098,
+     "delta_s": 2.7330408571547617,
+     "tau_s": 1.8135682963119149,
+     "mean_service_s": 1.7184111850865513,
+     "ca2_delta": 1.2013130878295684,
+     "ca2_tau": 1.02774259829595
+    },
+    {
+     "rho_llm": 0.8,
+     "rate": 0.9670482110884957,
+     "delta_s": 3.001890496800357,
+     "tau_s": 11.066803412406948,
+     "mean_service_s": 1.7184111850865513,
+     "ca2_delta": 1.2650730132556092,
+     "ca2_tau": 2.672303597045109
+    },
+    {
+     "rho_llm": 0.9,
+     "rate": 1.0879292374745575,
+     "delta_s": 3.5875132132031693,
+     "tau_s": 42.76775306554653,
+     "mean_service_s": 1.7184111850865513,
+     "ca2_delta": 1.4072961056945084,
+     "ca2_tau": 3.871764174953648
+    }
+   ],
+   "db": [
+    {
+     "rho_llm": 0.5,
+     "rate": 0.6900666386456715,
+     "delta_s": 3.8484169262781145,
+     "tau_s": 2.967744531979063,
+     "mean_service_s": 2.812028313796213,
+     "ca2_delta": 1.1484010719721192,
+     "ca2_tau": 1.0753151770560816
+    },
+    {
+     "rho_llm": 0.8,
+     "rate": 1.1041066218330744,
+     "delta_s": 4.5171365527674725,
+     "tau_s": 18.109847520189295,
+     "mean_service_s": 2.812028313796213,
+     "ca2_delta": 1.1952143762166971,
+     "ca2_tau": 1.8019079282467627
+    },
+    {
+     "rho_llm": 0.9,
+     "rate": 1.2421199495622088,
+     "delta_s": 5.973776664638764,
+     "tau_s": 69.98565511065885,
+     "mean_service_s": 2.812028313796213,
+     "ca2_delta": 1.3179942494213535,
+     "ca2_tau": 2.0463029561638244
+    }
+   ],
+   "alfworld": [
+    {
+     "rho_llm": 0.5,
+     "rate": 0.38715097340703153,
+     "delta_s": 1.7713601075961138,
+     "tau_s": 0.8066397437928505,
+     "mean_service_s": 0.76431571994716,
+     "ca2_delta": 1.5052918185640822,
+     "ca2_tau": 1.0391125225089133
+    },
+    {
+     "rho_llm": 0.8,
+     "rate": 0.6194415574512505,
+     "delta_s": 1.9033387097702041,
+     "tau_s": 4.922297929084706,
+     "mean_service_s": 0.76431571994716,
+     "ca2_delta": 1.5738010961767532,
+     "ca2_tau": 3.1535756672370185
+    },
+    {
+     "rho_llm": 0.9,
+     "rate": 0.6968717521326567,
+     "delta_s": 2.190620477215652,
+     "tau_s": 19.022260945750766,
+     "mean_service_s": 0.76431571994716,
+     "ca2_delta": 1.728764602465815,
+     "ca2_tau": 8.56928704622881
+    }
+   ],
+   "webshop": [
+    {
+     "rho_llm": 0.5,
+     "rate": 0.7680530206037333,
+     "delta_s": 2.4267183781602095,
+     "tau_s": 1.4943643154599406,
+     "mean_service_s": 1.415955693261038,
+     "ca2_delta": 1.2322260795504034,
+     "ca2_tau": 1.0050912374004568
+    },
+    {
+     "rho_llm": 0.8,
+     "rate": 1.2288848329659734,
+     "delta_s": 2.6245060074119078,
+     "tau_s": 9.118948616019992,
+     "mean_service_s": 1.415955693261038,
+     "ca2_delta": 1.2888069286095272,
+     "ca2_tau": 2.5938684073425424
+    },
+    {
+     "rho_llm": 0.9,
+     "rate": 1.38249543708672,
+     "delta_s": 3.0553403870455242,
+     "tau_s": 35.24025213912867,
+     "mean_service_s": 1.415955693261038,
+     "ca2_delta": 1.4075652411333843,
+     "ca2_tau": 3.474245498165915
+    }
+   ],
+   "kg": [
+    {
+     "rho_llm": 0.5,
+     "rate": 0.17688478380311892,
+     "delta_s": 2.6229842279002265,
+     "tau_s": 1.6998297029735419,
+     "mean_service_s": 1.6106404044845022,
+     "ca2_delta": 1.3802168938763808,
+     "ca2_tau": 1.0659784004163577
+    },
+    {
+     "rho_llm": 0.8,
+     "rate": 0.2830156540849903,
+     "delta_s": 2.8498265128339497,
+     "tau_s": 10.37274482335946,
+     "mean_service_s": 1.6106404044845022,
+     "ca2_delta": 1.4705196808505019,
+     "ca2_tau": 4.141318936308373
+    },
+    {
+     "rho_llm": 0.9,
+     "rate": 0.3183926108456141,
+     "delta_s": 3.3439469964925053,
+     "tau_s": 40.085557923618595,
+     "mean_service_s": 1.6106404044845022,
+     "ca2_delta": 1.6496234687534073,
+     "ca2_tau": 10.186740302037837
+    }
+   ],
+   "mixed": [
+    {
+     "rho_llm": 0.5,
+     "rate": 0.4095004527692004,
+     "delta_s": 2.4072182726292803,
+     "tau_s": 1.4686101815787926,
+     "mean_service_s": 1.3915528671785657,
+     "ca2_delta": 1.4350507800899694,
+     "ca2_tau": 1.1274216662148715
+    },
+    {
+     "rho_llm": 0.8,
+     "rate": 0.6552007244307206,
+     "delta_s": 2.695105296885367,
+     "tau_s": 8.961791073456508,
+     "mean_service_s": 1.3915528671785657,
+     "ca2_delta": 1.5442713586705727,
+     "ca2_tau": 3.706063336387282
+    },
+    {
+     "rho_llm": 0.9,
+     "rate": 0.7371008149845607,
+     "delta_s": 3.3221994937993333,
+     "tau_s": 34.632915519662525,
+     "mean_service_s": 1.3915528671785657,
+     "ca2_delta": 1.7887734962535644,
+     "ca2_tau": 8.479183418954774
+    }
+   ],
+   "swegym/gpt-4o": [
+    {
+     "rho_llm": 0.5,
+     "rate": 0.03497773955356712,
+     "delta_s": 7.244437904289268,
+     "tau_s": 6.507237673360657,
+     "mean_service_s": 6.165805845117347,
+     "ca2_delta": 1.6855697950253683,
+     "ca2_tau": 1.5936742113362374
+    },
+    {
+     "rho_llm": 0.8,
+     "rate": 0.0559643832857074,
+     "delta_s": 8.688071160419188,
+     "tau_s": 39.70863420767631,
+     "mean_service_s": 6.165805845117347,
+     "ca2_delta": 1.8766997344755108,
+     "ca2_tau": 5.447239504852
+    },
+    {
+     "rho_llm": 0.9,
+     "rate": 0.06295993119642082,
+     "delta_s": 11.832668721794262,
+     "tau_s": 153.45434440990846,
+     "mean_service_s": 6.165805845117347,
+     "ca2_delta": 2.2767500475393714,
+     "ca2_tau": 14.479668817258679
+    }
+   ],
+   "swegym/claude": [
+    {
+     "rho_llm": 0.5,
+     "rate": 0.015013273280476245,
+     "delta_s": 10.649195299548117,
+     "tau_s": 10.053629239409142,
+     "mean_service_s": 9.526119843871976,
+     "ca2_delta": 1.643884856819649,
+     "ca2_tau": 1.5843620747577083
+    },
+    {
+     "rho_llm": 0.8,
+     "rate": 0.024021237248761994,
+     "delta_s": 12.909577520248721,
+     "tau_s": 61.349516640774354,
+     "mean_service_s": 9.526119843871976,
+     "ca2_delta": 1.886112888809396,
+     "ca2_tau": 6.513004015749039
+    },
+    {
+     "rho_llm": 0.9,
+     "rate": 0.027023891904857242,
+     "delta_s": 17.833260449281354,
+     "tau_s": 237.0857130652343,
+     "mean_service_s": 9.526119843871976,
+     "ca2_delta": 2.4031481280365967,
+     "ca2_tau": 16.804297014126927
+    }
+   ],
+   "swegym/all": [
+    {
+     "rho_llm": 0.5,
+     "rate": 0.03330275703900452,
+     "delta_s": 7.436202724376284,
+     "tau_s": 6.705686384978922,
+     "mean_service_s": 6.353842042267672,
+     "ca2_delta": 1.6950986160412818,
+     "ca2_tau": 1.600307093495227
+    },
+    {
+     "rho_llm": 0.8,
+     "rate": 0.05328441126240723,
+     "delta_s": 8.948357946925395,
+     "tau_s": 40.91961307370162,
+     "mean_service_s": 6.353842042267672,
+     "ca2_delta": 1.8923409009713572,
+     "ca2_tau": 5.555469292180415
+    },
+    {
+     "rho_llm": 0.9,
+     "rate": 0.059944962670208136,
+     "delta_s": 12.242213644040596,
+     "tau_s": 158.1341822257172,
+     "mean_service_s": 6.353842042267672,
+     "ca2_delta": 2.3135325137374334,
+     "ca2_tau": 14.730916310681932
+    }
+   ]
+  },
+  "compare_needed": {
+   "os": [
+    {
+     "rho_llm": 0.5,
+     "needed": 1.6942007248856412,
+     "delta": 1.2013130878295684,
+     "tau": 1.02774259829595
+    },
+    {
+     "rho_llm": 0.8,
+     "needed": 1.671787823952889,
+     "delta": 1.2650730132556092,
+     "tau": 2.672303597045109
+    },
+    {
+     "rho_llm": 0.9,
+     "needed": 1.7863869767076248,
+     "delta": 1.4072961056945084,
+     "tau": 3.871764174953648
+    }
+   ],
+   "db": [
+    {
+     "rho_llm": 0.5,
+     "needed": 1.3112492944320868,
+     "delta": 1.1484010719721192,
+     "tau": 1.0753151770560816
+    },
+    {
+     "rho_llm": 0.8,
+     "needed": 1.4151467947730243,
+     "delta": 1.1952143762166971,
+     "tau": 1.8019079282467627
+    },
+    {
+     "rho_llm": 0.9,
+     "needed": 1.464645861247316,
+     "delta": 1.3179942494213535,
+     "tau": 2.0463029561638244
+    }
+   ],
+   "alfworld": [
+    {
+     "rho_llm": 0.5,
+     "needed": 1.4789597552475142,
+     "delta": 1.5052918185640822,
+     "tau": 1.0391125225089133
+    },
+    {
+     "rho_llm": 0.8,
+     "needed": 1.5711093605423043,
+     "delta": 1.5738010961767532,
+     "tau": 3.1535756672370185
+    },
+    {
+     "rho_llm": 0.9,
+     "needed": 1.6631873201450433,
+     "delta": 1.728764602465815,
+     "tau": 8.56928704622881
+    }
+   ],
+   "webshop": [
+    {
+     "rho_llm": 0.5,
+     "needed": 1.639706860811002,
+     "delta": 1.2322260795504034,
+     "tau": 1.0050912374004568
+    },
+    {
+     "rho_llm": 0.8,
+     "needed": 1.6274352121037905,
+     "delta": 1.2888069286095272,
+     "tau": 2.5938684073425424
+    },
+    {
+     "rho_llm": 0.9,
+     "needed": 1.6587229745431564,
+     "delta": 1.4075652411333843,
+     "tau": 3.474245498165915
+    }
+   ],
+   "kg": [
+    {
+     "rho_llm": 0.5,
+     "needed": 1.7573524686887836,
+     "delta": 1.3802168938763808,
+     "tau": 1.0659784004163577
+    },
+    {
+     "rho_llm": 0.8,
+     "needed": 1.789662554439305,
+     "delta": 1.4705196808505019,
+     "tau": 4.141318936308373
+    },
+    {
+     "rho_llm": 0.9,
+     "needed": 1.8232338782227746,
+     "delta": 1.6496234687534073,
+     "tau": 10.186740302037837
+    }
+   ],
+   "mixed": [
+    {
+     "rho_llm": 0.5,
+     "needed": 1.3700062978208503,
+     "delta": 1.4350507800899694,
+     "tau": 1.1274216662148715
+    },
+    {
+     "rho_llm": 0.8,
+     "needed": 1.3206310906972485,
+     "delta": 1.5442713586705727,
+     "tau": 3.706063336387282
+    },
+    {
+     "rho_llm": 0.9,
+     "needed": 1.3146719400949167,
+     "delta": 1.7887734962535644,
+     "tau": 8.479183418954774
+    }
+   ]
+  }
+ }
+}

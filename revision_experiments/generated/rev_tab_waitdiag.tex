@@ -1,0 +1,38 @@
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{The LLM request stream in the replays of Table~\ref{tab:wait} (Poisson task arrivals). $c^2_{\mathrm{ia}}$: squared CV of request inter-arrival times; IDC: index of dispersion of request counts in windows of 100 mean service times; $W$ ratio: replayed mean wait over Eq.~(\ref{eq:wait}) with $c_a^2=1$; $c_a^2$ needed: the value that makes Eq.~(\ref{eq:wait}) reproduce the replayed mean wait; $E[C^2]/E[C]$: arrival variability of a compound-Poisson stream of tasks with $C$ LLM calls each; Dep$_W$: the variance ratio Dep.\ of Section~\ref{sec:mast-method} applied to the waits of a task; p99 ratio: p99 of a task's total wait over its value with the waits shuffled across requests. Last three columns: model p99 error with $c_a^2$ at the LLM pool set to 1, to the needed value, and to $E[C^2]/E[C]$.}\label{tab:waitdiag}
+\setlength{\tabcolsep}{2.4pt}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrrrrrrr}
+\toprule
+ & & & & & & & & & \multicolumn{3}{c}{p99 error (\%), $c_a^2=$} \\
+\cmidrule(lr){10-12}
+Workload & $\frac{E[C^2]}{E[C]}$ & $\rho_L$ & $c^2_{\mathrm{ia}}$ & IDC & $W$ ratio & $c_a^2$ needed & Dep$_W$ & p99 ratio & 1 & needed & $\frac{E[C^2]}{E[C]}$ \\
+\midrule
+OS & 4.3 & 0.5 & 1.02 & 4.4 & 1.60 & 1.69 & 1.8 & 1.34 & +6 & +6 & +7 \\
+ &  & 0.8 & 0.96 & 4.5 & 1.58 & 1.67 & 2.7 & 1.93 & $-$9 & $-$5 & +20 \\
+ &  & 0.9 & 0.94 & 3.6 & 1.68 & 1.79 & 3.1 & 1.86 & $-$33 & $-$20 & +27 \\
+\addlinespace
+DB & 2.2 & 0.5 & 1.01 & 2.3 & 1.18 & 1.31 & 1.3 & 1.10 & $-$7 & $-$7 & $-$6 \\
+ &  & 0.8 & 0.98 & 2.2 & 1.24 & 1.42 & 1.8 & 1.44 & $-$11 & $-$8 & $-$1 \\
+ &  & 0.9 & 0.96 & 2.1 & 1.27 & 1.46 & 1.9 & 1.44 & $-$26 & $-$17 & $-$3 \\
+\addlinespace
+ALFWorld & 19.0 & 0.5 & 1.01 & 15.6 & 1.38 & 1.48 & 2.7 & 1.77 & $-$4 & $-$4 & +2 \\
+ &  & 0.8 & 0.97 & 12.4 & 1.46 & 1.57 & 6.2 & 2.42 & $-$10 & $-$7 & +93 \\
+ &  & 0.9 & 0.95 & 8.1 & 1.53 & 1.66 & 7.8 & 2.41 & $-$29 & $-$22 & +184 \\
+\addlinespace
+WebShop & 3.9 & 0.5 & 1.00 & 3.9 & 1.62 & 1.64 & 1.7 & 1.19 & $-$2 & $-$2 & $-$1 \\
+ &  & 0.8 & 0.97 & 3.6 & 1.61 & 1.63 & 2.8 & 1.90 & $-$9 & $-$6 & +11 \\
+ &  & 0.9 & 0.95 & 3.4 & 1.64 & 1.66 & 3.2 & 1.83 & $-$28 & $-$19 & +22 \\
+\addlinespace
+KG & 14.6 & 0.5 & 1.06 & 13.1 & 1.73 & 1.76 & 5.7 & 2.20 & $-$12 & $-$12 & $-$4 \\
+ &  & 0.8 & 0.95 & 11.1 & 1.76 & 1.79 & 10.4 & 2.92 & $-$26 & $-$22 & +83 \\
+ &  & 0.9 & 0.91 & 7.9 & 1.79 & 1.82 & 12.2 & 2.71 & $-$50 & $-$41 & +131 \\
+\addlinespace
+Pooled & 13.4 & 0.5 & 1.07 & 12.0 & 1.24 & 1.37 & 1.8 & 1.63 & +26 & +26 & +33 \\
+ &  & 0.8 & 0.97 & 11.2 & 1.21 & 1.32 & 2.9 & 2.02 & +15 & +17 & +125 \\
+ &  & 0.9 & 0.95 & 8.4 & 1.21 & 1.31 & 3.3 & 1.94 & $-$8 & $-$3 & +209 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

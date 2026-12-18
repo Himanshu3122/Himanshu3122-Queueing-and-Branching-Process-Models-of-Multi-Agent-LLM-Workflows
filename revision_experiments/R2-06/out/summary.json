@@ -1,0 +1,188 @@
+{
+ "geometric|azure2024": {
+  "below": {
+   "n": 19,
+   "within_tol": 18,
+   "underestimated": 3,
+   "p99_err_min": -0.05282471079592699,
+   "p99_err_max": 0.20438224222689017,
+   "mean_err_abs_max": 0.05729500722594494
+  },
+  "between": {
+   "n": 3,
+   "within_tol": 3,
+   "underestimated": 0,
+   "p99_err_min": 0.008638287964387814,
+   "p99_err_max": 0.026261493111258805,
+   "mean_err_abs_max": 0.03105110905584496
+  },
+  "above": {
+   "n": 6,
+   "within_tol": 1,
+   "underestimated": 6,
+   "p99_err_min": -0.8366169117031329,
+   "p99_err_max": -0.10610386557032947,
+   "mean_err_abs_max": 0.6284719275156515
+  },
+  "spearman_x_vs_p99_err": {
+   "rho": -0.9490968801313627,
+   "p": 1.4682044908016807e-14,
+   "n": 28
+  }
+ },
+ "geometric|burstgpt": {
+  "below": {
+   "n": 4,
+   "within_tol": 2,
+   "underestimated": 0,
+   "p99_err_min": 0.01496564483289542,
+   "p99_err_max": 0.24871569991572984,
+   "mean_err_abs_max": 0.10890827493952426
+  },
+  "between": {
+   "n": 1,
+   "within_tol": 1,
+   "underestimated": 1,
+   "p99_err_min": -0.16730468103796592,
+   "p99_err_max": -0.16730468103796592,
+   "mean_err_abs_max": 0.12076190849918134
+  },
+  "above": {
+   "n": 9,
+   "within_tol": 0,
+   "underestimated": 9,
+   "p99_err_min": -0.9039890340391751,
+   "p99_err_max": -0.41861828291527914,
+   "mean_err_abs_max": 0.8984831890465046
+  },
+  "spearman_x_vs_p99_err": {
+   "rho": -0.9472527472527472,
+   "p": 2.7738827125447993e-07,
+   "n": 14
+  }
+ },
+ "geometric|all": {
+  "below": {
+   "n": 23,
+   "within_tol": 20,
+   "underestimated": 3,
+   "p99_err_min": -0.05282471079592699,
+   "p99_err_max": 0.24871569991572984,
+   "mean_err_abs_max": 0.10890827493952426
+  },
+  "between": {
+   "n": 4,
+   "within_tol": 4,
+   "underestimated": 1,
+   "p99_err_min": -0.16730468103796592,
+   "p99_err_max": 0.026261493111258805,
+   "mean_err_abs_max": 0.12076190849918134
+  },
+  "above": {
+   "n": 15,
+   "within_tol": 1,
+   "underestimated": 15,
+   "p99_err_min": -0.9039890340391751,
+   "p99_err_max": -0.10610386557032947,
+   "mean_err_abs_max": 0.8984831890465046
+  },
+  "spearman_x_vs_p99_err": {
+   "rho": -0.9649947330038086,
+   "p": 7.291319303540315e-25,
+   "n": 42
+  }
+ },
+ "empirical|azure2024": {
+  "below": {
+   "n": 19,
+   "within_tol": 13,
+   "underestimated": 1,
+   "p99_err_min": -0.02779317884905208,
+   "p99_err_max": 0.23387607648490794,
+   "mean_err_abs_max": 0.05729500532191201
+  },
+  "between": {
+   "n": 3,
+   "within_tol": 3,
+   "underestimated": 0,
+   "p99_err_min": 0.035294137009223014,
+   "p99_err_max": 0.051393370120042414,
+   "mean_err_abs_max": 0.031051107101846664
+  },
+  "above": {
+   "n": 6,
+   "within_tol": 1,
+   "underestimated": 6,
+   "p99_err_min": -0.8322990953064249,
+   "p99_err_max": -0.08248037169205602,
+   "mean_err_abs_max": 0.6284719267652559
+  },
+  "spearman_x_vs_p99_err": {
+   "rho": -0.9490968801313627,
+   "p": 1.4682044908016807e-14,
+   "n": 28
+  }
+ },
+ "empirical|burstgpt": {
+  "below": {
+   "n": 4,
+   "within_tol": 2,
+   "underestimated": 0,
+   "p99_err_min": 0.039820900462481434,
+   "p99_err_max": 0.2792952058212652,
+   "mean_err_abs_max": 0.10890827717924711
+  },
+  "between": {
+   "n": 1,
+   "within_tol": 1,
+   "underestimated": 1,
+   "p99_err_min": -0.1452985753929099,
+   "p99_err_max": -0.1452985753929099,
+   "mean_err_abs_max": 0.12076190672333609
+  },
+  "above": {
+   "n": 9,
+   "within_tol": 0,
+   "underestimated": 9,
+   "p99_err_min": -0.901451698459276,
+   "p99_err_max": -0.40325378260534794,
+   "mean_err_abs_max": 0.8984831888414656
+  },
+  "spearman_x_vs_p99_err": {
+   "rho": -0.9472527472527472,
+   "p": 2.7738827125447993e-07,
+   "n": 14
+  }
+ },
+ "empirical|all": {
+  "below": {
+   "n": 23,
+   "within_tol": 15,
+   "underestimated": 1,
+   "p99_err_min": -0.02779317884905208,
+   "p99_err_max": 0.2792952058212652,
+   "mean_err_abs_max": 0.10890827717924711
+  },
+  "between": {
+   "n": 4,
+   "within_tol": 4,
+   "underestimated": 1,
+   "p99_err_min": -0.1452985753929099,
+   "p99_err_max": 0.051393370120042414,
+   "mean_err_abs_max": 0.12076190672333609
+  },
+  "above": {
+   "n": 15,
+   "within_tol": 1,
+   "underestimated": 15,
+   "p99_err_min": -0.901451698459276,
+   "p99_err_max": -0.08248037169205602,
+   "mean_err_abs_max": 0.8984831888414656
+  },
+  "spearman_x_vs_p99_err": {
+   "rho": -0.9651567944250872,
+   "p": 6.654989796724704e-25,
+   "n": 42
+  }
+ }
+}

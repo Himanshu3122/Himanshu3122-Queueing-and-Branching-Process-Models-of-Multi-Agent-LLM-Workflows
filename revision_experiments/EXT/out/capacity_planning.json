@@ -1,0 +1,904 @@
+{
+ "experiment": "capacity_planning",
+ "command": ".venv/Scripts/python.exe ../EXT/capacity_planning.py",
+ "created_utc": "2026-12-15T15:11:51Z",
+ "elapsed_seconds": 198.45,
+ "params": {
+  "k_llm": [
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "slo_factors": [
+   1.1,
+   1.25
+  ],
+  "design": "Capacity-planning case study: the smallest LLM pool k_L that meets a p99 target, per predictor vs replay.\n\nFor each AgentInstruct workload the task arrival rate is fixed at the rate that gives rho_L = 0.8 with\nk_L = 8 (the paper's setting); the tool pool stays at k_T = 16. The p99 target is SLO_FACTOR times the\nreplayed p99 with k_L = 16 (about the unloaded tail). For k_L = 7..16 we replay the real trajectories\n(Poisson arrivals, 4 seeds of 19,366 tasks, as in Table 8) and evaluate each predictor:\n  geometric   original model (geometric step law)\n  empirical   corrected model (empirical step law)\n  class       empirical + one service class per environment (pooled workload only)\n  mmk         corrected model with exponential service (M/M/k)\n  noqueue     corrected model without queueing\nThe \"true\" k is the smallest k whose replayed p99 meets the target. All predictors are calibrated in sample.\n\nRun (from revision_experiments/_repo):  .venv/Scripts/python.exe ../EXT/capacity_planning.py\n"
+ },
+ "environment": {
+  "python": "3.12.15",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 181 Stepping 0, GenuineIntel"
+ },
+ "results": {
+  "os": {
+   "rate": 0.9670482110884957,
+   "rows": [
+    {
+     "k": 7,
+     "rho_llm": 0.9215360820254856,
+     "replay_p99": 61.40836393301887,
+     "replay_p99_ci": 9.710864429146923,
+     "pred_p99": {
+      "geometric": 65.52,
+      "empirical": 36.78,
+      "mmk": 47.2,
+      "noqueue": 26.04
+     }
+    },
+    {
+     "k": 8,
+     "rho_llm": 0.8063440717722999,
+     "replay_p99": 31.086894437894518,
+     "replay_p99_ci": 1.7674653562006597,
+     "pred_p99": {
+      "geometric": 49.68,
+      "empirical": 28.14,
+      "mmk": 30.68,
+      "noqueue": 26.04
+     }
+    },
+    {
+     "k": 9,
+     "rho_llm": 0.7167502860198222,
+     "replay_p99": 26.454997442728697,
+     "replay_p99_ci": 0.7522019061570132,
+     "pred_p99": {
+      "geometric": 46.800000000000004,
+      "empirical": 26.740000000000002,
+      "mmk": 28.0,
+      "noqueue": 26.04
+     }
+    },
+    {
+     "k": 10,
+     "rho_llm": 0.64507525741784,
+     "replay_p99": 25.20742712433902,
+     "replay_p99_ci": 0.48742708765401327,
+     "pred_p99": {
+      "geometric": 45.84,
+      "empirical": 26.3,
+      "mmk": 27.18,
+      "noqueue": 26.04
+     }
+    },
+    {
+     "k": 11,
+     "rho_llm": 0.5864320521980364,
+     "replay_p99": 24.91398835839498,
+     "replay_p99_ci": 0.27185441025178997,
+     "pred_p99": {
+      "geometric": 45.480000000000004,
+      "empirical": 26.14,
+      "mmk": 26.88,
+      "noqueue": 26.04
+     }
+    },
+    {
+     "k": 12,
+     "rho_llm": 0.5375627145148666,
+     "replay_p99": 24.8229587489706,
+     "replay_p99_ci": 0.49378381364022444,
+     "pred_p99": {
+      "geometric": 45.34,
+      "empirical": 26.080000000000002,
+      "mmk": 26.76,
+      "noqueue": 26.04
+     }
+    },
+    {
+     "k": 13,
+     "rho_llm": 0.4962117364752615,
+     "replay_p99": 24.722027723745946,
+     "replay_p99_ci": 0.31658325754551553,
+     "pred_p99": {
+      "geometric": 45.28,
+      "empirical": 26.060000000000002,
+      "mmk": 26.72,
+      "noqueue": 26.04
+     }
+    },
+    {
+     "k": 14,
+     "rho_llm": 0.4607680410127428,
+     "replay_p99": 24.82947427444257,
+     "replay_p99_ci": 0.2538137056755502,
+     "pred_p99": {
+      "geometric": 45.26,
+      "empirical": 26.04,
+      "mmk": 26.7,
+      "noqueue": 26.04
+     }
+    },
+    {
+     "k": 15,
+     "rho_llm": 0.4300501716118933,
+     "replay_p99": 24.67344855062872,
+     "replay_p99_ci": 0.28754643307013344,
+     "pred_p99": {
+      "geometric": 45.26,
+      "empirical": 26.04,
+      "mmk": 26.7,
+      "noqueue": 26.04
+     }
+    },
+    {
+     "k": 16,
+     "rho_llm": 0.40317203588614997,
+     "replay_p99": 24.624413434572844,
+     "replay_p99_ci": 0.35800391622222194,
+     "pred_p99": {
+      "geometric": 45.26,
+      "empirical": 26.04,
+      "mmk": 26.7,
+      "noqueue": 26.04
+     }
+    }
+   ],
+   "plans": {
+    "1.1": {
+     "target_s": 27.08685477803013,
+     "replay_k": 9,
+     "geometric": null,
+     "empirical": 9,
+     "mmk": 11,
+     "noqueue": 7
+    },
+    "1.25": {
+     "target_s": 30.780516793216055,
+     "replay_k": 9,
+     "geometric": null,
+     "empirical": 8,
+     "mmk": 8,
+     "noqueue": 7
+    }
+   }
+  },
+  "db": {
+   "rate": 1.1041066218330744,
+   "rows": [
+    {
+     "k": 7,
+     "rho_llm": 0.9158741676714794,
+     "replay_p99": 54.57645741923339,
+     "replay_p99_ci": 16.848665830600915,
+     "pred_p99": {
+      "geometric": 58.94,
+      "empirical": 38.660000000000004,
+      "mmk": 41.5,
+      "noqueue": 23.3
+     }
+    },
+    {
+     "k": 8,
+     "rho_llm": 0.8013898967125446,
+     "replay_p99": 28.903385333092906,
+     "replay_p99_ci": 1.276560823399734,
+     "pred_p99": {
+      "geometric": 38.58,
+      "empirical": 25.8,
+      "mmk": 25.6,
+      "noqueue": 23.3
+     }
+    },
+    {
+     "k": 9,
+     "rho_llm": 0.7123465748555953,
+     "replay_p99": 25.85182283482101,
+     "replay_p99_ci": 0.43254304541447647,
+     "pred_p99": {
+      "geometric": 35.160000000000004,
+      "empirical": 24.1,
+      "mmk": 23.5,
+      "noqueue": 23.3
+     }
+    },
+    {
+     "k": 10,
+     "rho_llm": 0.6411119173700357,
+     "replay_p99": 25.223371045693792,
+     "replay_p99_ci": 0.29324001453878057,
+     "pred_p99": {
+      "geometric": 34.08,
+      "empirical": 23.6,
+      "mmk": 22.900000000000002,
+      "noqueue": 23.3
+     }
+    },
+    {
+     "k": 11,
+     "rho_llm": 0.5828290157909415,
+     "replay_p99": 25.04558566047403,
+     "replay_p99_ci": 0.3426706429012393,
+     "pred_p99": {
+      "geometric": 33.68,
+      "empirical": 23.42,
+      "mmk": 22.68,
+      "noqueue": 23.3
+     }
+    },
+    {
+     "k": 12,
+     "rho_llm": 0.5342599311416963,
+     "replay_p99": 25.01656005144582,
+     "replay_p99_ci": 0.32630665309723533,
+     "pred_p99": {
+      "geometric": 33.52,
+      "empirical": 23.34,
+      "mmk": 22.6,
+      "noqueue": 23.3
+     }
+    },
+    {
+     "k": 13,
+     "rho_llm": 0.49316301336156587,
+     "replay_p99": 24.994556313454176,
+     "replay_p99_ci": 0.30613358586961015,
+     "pred_p99": {
+      "geometric": 33.46,
+      "empirical": 23.32,
+      "mmk": 22.56,
+      "noqueue": 23.3
+     }
+    },
+    {
+     "k": 14,
+     "rho_llm": 0.4579370838357397,
+     "replay_p99": 24.98153612111021,
+     "replay_p99_ci": 0.298493229118314,
+     "pred_p99": {
+      "geometric": 33.42,
+      "empirical": 23.3,
+      "mmk": 22.56,
+      "noqueue": 23.3
+     }
+    },
+    {
+     "k": 15,
+     "rho_llm": 0.42740794491335715,
+     "replay_p99": 24.966465951369756,
+     "replay_p99_ci": 0.24898585329784897,
+     "pred_p99": {
+      "geometric": 33.42,
+      "empirical": 23.3,
+      "mmk": 22.56,
+      "noqueue": 23.3
+     }
+    },
+    {
+     "k": 16,
+     "rho_llm": 0.4006949483562723,
+     "replay_p99": 24.966465951369756,
+     "replay_p99_ci": 0.24898585329784897,
+     "pred_p99": {
+      "geometric": 33.42,
+      "empirical": 23.3,
+      "mmk": 22.54,
+      "noqueue": 23.3
+     }
+    }
+   ],
+   "plans": {
+    "1.1": {
+     "target_s": 27.463112546506732,
+     "replay_k": 9,
+     "geometric": null,
+     "empirical": 8,
+     "mmk": 8,
+     "noqueue": 7
+    },
+    "1.25": {
+     "target_s": 31.208082439212195,
+     "replay_k": 8,
+     "geometric": null,
+     "empirical": 8,
+     "mmk": 8,
+     "noqueue": 7
+    }
+   }
+  },
+  "alfworld": {
+   "rate": 0.6194415574512505,
+   "rows": [
+    {
+     "k": 7,
+     "rho_llm": 0.9174424899948402,
+     "replay_p99": 141.5148068887314,
+     "replay_p99_ci": 29.485707890147186,
+     "pred_p99": {
+      "geometric": 145.52,
+      "empirical": 89.44,
+      "mmk": 101.56,
+      "noqueue": 68.68
+     }
+    },
+    {
+     "k": 8,
+     "rho_llm": 0.802762178745485,
+     "replay_p99": 81.13469321539095,
+     "replay_p99_ci": 4.375951982557681,
+     "pred_p99": {
+      "geometric": 117.56,
+      "empirical": 73.28,
+      "mmk": 74.06,
+      "noqueue": 68.68
+     }
+    },
+    {
+     "k": 9,
+     "rho_llm": 0.713566381107098,
+     "replay_p99": 74.29290620286997,
+     "replay_p99_ci": 2.1409574693512443,
+     "pred_p99": {
+      "geometric": 112.32000000000001,
+      "empirical": 70.34,
+      "mmk": 69.08,
+      "noqueue": 68.68
+     }
+    },
+    {
+     "k": 10,
+     "rho_llm": 0.6422097429963881,
+     "replay_p99": 72.28037584271078,
+     "replay_p99_ci": 2.446083468613672,
+     "pred_p99": {
+      "geometric": 110.60000000000001,
+      "empirical": 69.4,
+      "mmk": 67.46000000000001,
+      "noqueue": 68.68
+     }
+    },
+    {
+     "k": 11,
+     "rho_llm": 0.5838270390876256,
+     "replay_p99": 71.72805991193206,
+     "replay_p99_ci": 1.2426597593479296,
+     "pred_p99": {
+      "geometric": 109.92,
+      "empirical": 69.02,
+      "mmk": 66.84,
+      "noqueue": 68.68
+     }
+    },
+    {
+     "k": 12,
+     "rho_llm": 0.5351747858303234,
+     "replay_p99": 71.56918756699115,
+     "replay_p99_ci": 0.8390564132701225,
+     "pred_p99": {
+      "geometric": 109.66,
+      "empirical": 68.88,
+      "mmk": 66.6,
+      "noqueue": 68.68
+     }
+    },
+    {
+     "k": 13,
+     "rho_llm": 0.4940074946126062,
+     "replay_p99": 71.16235098520605,
+     "replay_p99_ci": 1.071221627165368,
+     "pred_p99": {
+      "geometric": 109.56,
+      "empirical": 68.82000000000001,
+      "mmk": 66.5,
+      "noqueue": 68.68
+     }
+    },
+    {
+     "k": 14,
+     "rho_llm": 0.4587212449974201,
+     "replay_p99": 71.63824114019029,
+     "replay_p99_ci": 1.1583996127773326,
+     "pred_p99": {
+      "geometric": 109.5,
+      "empirical": 68.8,
+      "mmk": 66.46000000000001,
+      "noqueue": 68.68
+     }
+    },
+    {
+     "k": 15,
+     "rho_llm": 0.4281398286642588,
+     "replay_p99": 71.55974621658413,
+     "replay_p99_ci": 0.676563472336163,
+     "pred_p99": {
+      "geometric": 109.5,
+      "empirical": 68.78,
+      "mmk": 66.44,
+      "noqueue": 68.68
+     }
+    },
+    {
+     "k": 16,
+     "rho_llm": 0.40138108937274264,
+     "replay_p99": 71.60955527966986,
+     "replay_p99_ci": 0.5523792699604074,
+     "pred_p99": {
+      "geometric": 109.48,
+      "empirical": 68.78,
+      "mmk": 66.44,
+      "noqueue": 68.68
+     }
+    }
+   ],
+   "plans": {
+    "1.1": {
+     "target_s": 78.77051080763685,
+     "replay_k": 9,
+     "geometric": null,
+     "empirical": 8,
+     "mmk": 8,
+     "noqueue": 7
+    },
+    "1.25": {
+     "target_s": 89.51194409958732,
+     "replay_k": 8,
+     "geometric": null,
+     "empirical": 7,
+     "mmk": 8,
+     "noqueue": 7
+    }
+   }
+  },
+  "webshop": {
+   "rate": 1.2288848329659734,
+   "rows": [
+    {
+     "k": 7,
+     "rho_llm": 0.9187261893943024,
+     "replay_p99": 43.041520346112684,
+     "replay_p99_ci": 13.717124739762557,
+     "pred_p99": {
+      "geometric": 52.480000000000004,
+      "empirical": 27.18,
+      "mmk": 34.92,
+      "noqueue": 21.32
+     }
+    },
+    {
+     "k": 8,
+     "rho_llm": 0.8038854157200146,
+     "replay_p99": 24.730883805736653,
+     "replay_p99_ci": 1.4096384781328934,
+     "pred_p99": {
+      "geometric": 41.6,
+      "empirical": 22.48,
+      "mmk": 23.14,
+      "noqueue": 21.32
+     }
+    },
+    {
+     "k": 9,
+     "rho_llm": 0.7145648139733464,
+     "replay_p99": 22.465385937783168,
+     "replay_p99_ci": 0.34568302180870775,
+     "pred_p99": {
+      "geometric": 39.6,
+      "empirical": 21.72,
+      "mmk": 21.36,
+      "noqueue": 21.32
+     }
+    },
+    {
+     "k": 10,
+     "rho_llm": 0.6431083325760116,
+     "replay_p99": 21.912050000159727,
+     "replay_p99_ci": 0.4456510155405667,
+     "pred_p99": {
+      "geometric": 38.96,
+      "empirical": 21.48,
+      "mmk": 20.82,
+      "noqueue": 21.32
+     }
+    },
+    {
+     "k": 11,
+     "rho_llm": 0.5846439387054652,
+     "replay_p99": 21.608745555128966,
+     "replay_p99_ci": 0.24501471982350415,
+     "pred_p99": {
+      "geometric": 38.7,
+      "empirical": 21.38,
+      "mmk": 20.62,
+      "noqueue": 21.32
+     }
+    },
+    {
+     "k": 12,
+     "rho_llm": 0.5359236104800096,
+     "replay_p99": 21.93502043903963,
+     "replay_p99_ci": 0.2645201753978505,
+     "pred_p99": {
+      "geometric": 38.6,
+      "empirical": 21.36,
+      "mmk": 20.56,
+      "noqueue": 21.32
+     }
+    },
+    {
+     "k": 13,
+     "rho_llm": 0.49469871736616283,
+     "replay_p99": 21.70285778078085,
+     "replay_p99_ci": 0.2844550403599284,
+     "pred_p99": {
+      "geometric": 38.56,
+      "empirical": 21.34,
+      "mmk": 20.52,
+      "noqueue": 21.32
+     }
+    },
+    {
+     "k": 14,
+     "rho_llm": 0.45936309469715114,
+     "replay_p99": 21.591688228731144,
+     "replay_p99_ci": 0.220193445745944,
+     "pred_p99": {
+      "geometric": 38.56,
+      "empirical": 21.34,
+      "mmk": 20.52,
+      "noqueue": 21.32
+     }
+    },
+    {
+     "k": 15,
+     "rho_llm": 0.42873888838400764,
+     "replay_p99": 21.710892692268548,
+     "replay_p99_ci": 0.225511967303076,
+     "pred_p99": {
+      "geometric": 38.54,
+      "empirical": 21.34,
+      "mmk": 20.5,
+      "noqueue": 21.32
+     }
+    },
+    {
+     "k": 16,
+     "rho_llm": 0.4019427078600072,
+     "replay_p99": 21.651743378404703,
+     "replay_p99_ci": 0.31727956951091774,
+     "pred_p99": {
+      "geometric": 38.54,
+      "empirical": 21.34,
+      "mmk": 20.5,
+      "noqueue": 21.32
+     }
+    }
+   ],
+   "plans": {
+    "1.1": {
+     "target_s": 23.816917716245175,
+     "replay_k": 9,
+     "geometric": null,
+     "empirical": 8,
+     "mmk": 8,
+     "noqueue": 7
+    },
+    "1.25": {
+     "target_s": 27.06467922300588,
+     "replay_k": 8,
+     "geometric": null,
+     "empirical": 8,
+     "mmk": 8,
+     "noqueue": 7
+    }
+   }
+  },
+  "kg": {
+   "rate": 0.2830156540849903,
+   "rows": [
+    {
+     "k": 7,
+     "rho_llm": 0.9166008673235786,
+     "replay_p99": 184.63189044538825,
+     "replay_p99_ci": 75.68934256037083,
+     "pred_p99": {
+      "geometric": 232.46,
+      "empirical": 80.64,
+      "mmk": 105.18,
+      "noqueue": 59.56
+     }
+    },
+    {
+     "k": 8,
+     "rho_llm": 0.8020257589081312,
+     "replay_p99": 86.73249804895114,
+     "replay_p99_ci": 6.759483558069217,
+     "pred_p99": {
+      "geometric": 180.78,
+      "empirical": 63.92,
+      "mmk": 69.04,
+      "noqueue": 59.56
+     }
+    },
+    {
+     "k": 9,
+     "rho_llm": 0.7129117856961166,
+     "replay_p99": 72.58354105945227,
+     "replay_p99_ci": 1.7741106132753899,
+     "pred_p99": {
+      "geometric": 171.06,
+      "empirical": 61.06,
+      "mmk": 62.96,
+      "noqueue": 59.56
+     }
+    },
+    {
+     "k": 10,
+     "rho_llm": 0.6416206071265049,
+     "replay_p99": 68.96311489706454,
+     "replay_p99_ci": 1.024921731493501,
+     "pred_p99": {
+      "geometric": 167.84,
+      "empirical": 60.14,
+      "mmk": 61.06,
+      "noqueue": 59.56
+     }
+    },
+    {
+     "k": 11,
+     "rho_llm": 0.5832914610240953,
+     "replay_p99": 67.96615433919857,
+     "replay_p99_ci": 1.149228239052958,
+     "pred_p99": {
+      "geometric": 166.6,
+      "empirical": 59.78,
+      "mmk": 60.34,
+      "noqueue": 59.56
+     }
+    },
+    {
+     "k": 12,
+     "rho_llm": 0.5346838392720874,
+     "replay_p99": 67.68208191743938,
+     "replay_p99_ci": 1.0736494742680258,
+     "pred_p99": {
+      "geometric": 166.1,
+      "empirical": 59.64,
+      "mmk": 60.06,
+      "noqueue": 59.56
+     }
+    },
+    {
+     "k": 13,
+     "rho_llm": 0.4935543131742346,
+     "replay_p99": 66.97839927667606,
+     "replay_p99_ci": 0.7629057329299187,
+     "pred_p99": {
+      "geometric": 165.9,
+      "empirical": 59.58,
+      "mmk": 59.94,
+      "noqueue": 59.56
+     }
+    },
+    {
+     "k": 14,
+     "rho_llm": 0.4583004336617893,
+     "replay_p99": 67.51614105148538,
+     "replay_p99_ci": 0.818130520114769,
+     "pred_p99": {
+      "geometric": 165.82,
+      "empirical": 59.56,
+      "mmk": 59.9,
+      "noqueue": 59.56
+     }
+    },
+    {
+     "k": 15,
+     "rho_llm": 0.42774707141767,
+     "replay_p99": 67.55063699032206,
+     "replay_p99_ci": 0.4683641545873744,
+     "pred_p99": {
+      "geometric": 165.8,
+      "empirical": 59.56,
+      "mmk": 59.88,
+      "noqueue": 59.56
+     }
+    },
+    {
+     "k": 16,
+     "rho_llm": 0.4010128794540656,
+     "replay_p99": 67.40013768916101,
+     "replay_p99_ci": 0.8724556615957995,
+     "pred_p99": {
+      "geometric": 165.78,
+      "empirical": 59.56,
+      "mmk": 59.88,
+      "noqueue": 59.56
+     }
+    }
+   ],
+   "plans": {
+    "1.1": {
+     "target_s": 74.14015145807713,
+     "replay_k": 9,
+     "geometric": null,
+     "empirical": 8,
+     "mmk": 8,
+     "noqueue": 7
+    },
+    "1.25": {
+     "target_s": 84.25017211145126,
+     "replay_k": 9,
+     "geometric": null,
+     "empirical": 7,
+     "mmk": 8,
+     "noqueue": 7
+    }
+   }
+  },
+  "mixed": {
+   "rate": 0.6552007244307206,
+   "rows": [
+    {
+     "k": 7,
+     "rho_llm": 0.9157560937240821,
+     "replay_p99": 147.10065450510695,
+     "replay_p99_ci": 27.213516996597573,
+     "pred_p99": {
+      "geometric": 116.86,
+      "empirical": 120.28,
+      "mmk": 133.86,
+      "noqueue": 77.4,
+      "class": 98.34
+     }
+    },
+    {
+     "k": 8,
+     "rho_llm": 0.8012865820085717,
+     "replay_p99": 75.82306695546393,
+     "replay_p99_ci": 1.6339825739620673,
+     "pred_p99": {
+      "geometric": 84.76,
+      "empirical": 87.0,
+      "mmk": 89.98,
+      "noqueue": 77.4,
+      "class": 66.76
+     }
+    },
+    {
+     "k": 9,
+     "rho_llm": 0.7122547395631749,
+     "replay_p99": 66.1836096010305,
+     "replay_p99_ci": 0.9680005511446264,
+     "pred_p99": {
+      "geometric": 78.82000000000001,
+      "empirical": 80.76,
+      "mmk": 81.76,
+      "noqueue": 77.4,
+      "class": 61.120000000000005
+     }
+    },
+    {
+     "k": 10,
+     "rho_llm": 0.6410292656068572,
+     "replay_p99": 63.14402263215901,
+     "replay_p99_ci": 0.9977306538231774,
+     "pred_p99": {
+      "geometric": 76.88,
+      "empirical": 78.72,
+      "mmk": 79.04,
+      "noqueue": 77.4,
+      "class": 59.32
+     }
+    },
+    {
+     "k": 11,
+     "rho_llm": 0.5827538778244159,
+     "replay_p99": 62.25190765269697,
+     "replay_p99_ci": 0.9994799371147236,
+     "pred_p99": {
+      "geometric": 76.14,
+      "empirical": 77.92,
+      "mmk": 78.0,
+      "noqueue": 77.4,
+      "class": 58.64
+     }
+    },
+    {
+     "k": 12,
+     "rho_llm": 0.5341910546723811,
+     "replay_p99": 61.66075193151856,
+     "replay_p99_ci": 1.6034797500077311,
+     "pred_p99": {
+      "geometric": 75.84,
+      "empirical": 77.62,
+      "mmk": 77.58,
+      "noqueue": 77.4,
+      "class": 58.36
+     }
+    },
+    {
+     "k": 13,
+     "rho_llm": 0.49309943508219795,
+     "replay_p99": 61.692773433400376,
+     "replay_p99_ci": 1.4793667194639792,
+     "pred_p99": {
+      "geometric": 75.72,
+      "empirical": 77.48,
+      "mmk": 77.42,
+      "noqueue": 77.4,
+      "class": 58.26
+     }
+    },
+    {
+     "k": 14,
+     "rho_llm": 0.457878046862041,
+     "replay_p99": 62.019534348110234,
+     "replay_p99_ci": 1.136859379912023,
+     "pred_p99": {
+      "geometric": 75.66,
+      "empirical": 77.44,
+      "mmk": 77.36,
+      "noqueue": 77.4,
+      "class": 58.22
+     }
+    },
+    {
+     "k": 15,
+     "rho_llm": 0.42735284373790494,
+     "replay_p99": 61.26285766795989,
+     "replay_p99_ci": 0.95822123302647,
+     "pred_p99": {
+      "geometric": 75.64,
+      "empirical": 77.42,
+      "mmk": 77.32000000000001,
+      "noqueue": 77.4,
+      "class": 58.2
+     }
+    },
+    {
+     "k": 16,
+     "rho_llm": 0.40064329100428586,
+     "replay_p99": 61.56645482868595,
+     "replay_p99_ci": 1.7638992689909803,
+     "pred_p99": {
+      "geometric": 75.64,
+      "empirical": 77.42,
+      "mmk": 77.32000000000001,
+      "noqueue": 77.4,
+      "class": 58.2
+     }
+    }
+   ],
+   "plans": {
+    "1.1": {
+     "target_s": 67.72310031155455,
+     "replay_k": 9,
+     "geometric": null,
+     "empirical": null,
+     "mmk": null,
+     "noqueue": null,
+     "class": 8
+    },
+    "1.25": {
+     "target_s": 76.95806853585744,
+     "replay_k": 8,
+     "geometric": 10,
+     "empirical": null,
+     "mmk": null,
+     "noqueue": null,
+     "class": 8
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,192 @@
+OK   in-sample test-half range: between $-25$\% and $+6$\% when the same test halves
+OK   held-out minus in-sample: by $-7$ to $+4$ points
+OK   geometric held-out range: overestimates p99 by $+17$\% to $+155$\%
+OK   calibration sample sizes: one calibration on 97 to 269 trajectories
+OK   KG geometric 0.5: $+124$\% to $+151$\% at $\rho_L=0.5$
+OK   KG geometric 0.8: $+88$\% to $+128$\% at $\rho_L=0.8$
+OK   KG empirical: between $-23$\% and $+3$\% and between $-38$\% and $-11$\%
+OK   pooled 0.5: by $+18$\% to $+30$\% at $\rho_L=0.5$
+OK   pooled 0.8: by $+8$\% to $+21$\% at $\rho_L=0.8$
+OK   tool mean: from $-38$\% (mean 0.5~s) to $-11$\% (mean 2~s)
+OK   pool (4,8): with $(k_L,k_T)=(4,8)$ the empirical-law error for KG at $\rho_L=0.8$ is $-47$\%
+OK   pool (32,64): with $(32,64)$ it is $-12$\%
+OK   decode KG: from $+108$\% to $+122$\% and $+91$\% for KG
+OK   decode pooled: from $+12$\% to $+8$\% and $+12$\% for the pooled
+OK   P(wait) diff: within 0.024 of Erlang-C
+OK   cond CV: CV between 0.92 and 1.03
+OK   cond mean: by 8\% to 43\%
+OK   shuffle: ($-20$\% and $-21$\% for GPT-4o, $-19$\% and $-29$\% for Claude
+OK   across 0.5: error at $\rho_L=0.5$ into $+23$\% (GPT-4o) and $+6$\% (Claude)
+OK   across 0.8: this test gives $-5$\% and $-29$\%
+OK   pooled draw: falls from $+26$\% to $+1$\% at $\rho_L=0.5$ and from $+15$\% to $-3$\%
+OK   resolved-only calib: ($p=0.079$, $R=8$, $\bar n=17.7$ steps)
+OK   resolved-only value: 17.7/(1-0.079)=19.2$
+OK   all-runs calib: ($p=0.102$, $R=46$, the longest run of consecutive failed attempts, $\bar n=17.0$)
+OK   all-runs value: it predicts 18.9, a factor of 12.3
+OK   measured: so 233.1 LLM calls are spent
+OK   per-model factors: (13.5 for GPT-4o, 4.4 for Claude)
+OK   R0: gives $P_s=0.34$ (0.32 with the empirical step law), against a measured 0.081
+OK   held-out outcome: by $-3.7$\% on average (range $-22$\% to $+12$\%)
+OK   transfer: by 167\%, and calibrated on Claude it underestimates GPT-4o by 62\%
+OK   detected count: Of these 2,380 runs, 2,039 end in an abort
+OK   abort tail: median of four identical consecutive actions (90th percentile also four)
+OK   detected calls: They use 6.5 LLM calls on average (median 4), against 19.2 for resolved runs
+OK   silent calls: use 28.1 calls on average (median 26)
+OK   context growth: from 907 tokens at the first LLM call to 14,642 at the last
+OK   per rho: ($-0.85$ and $-0.87$)
+OK   per service: ($-0.95$ and $-0.80$)
+OK   loho tau: between 0.990 and 0.992
+OK   loho counts: 20 of the 21 held-out points below it
+OK   heldout above: all 15 new points underestimate p99, by 11\% to 90\%
+OK   heldout below: 20 of 23 points are within $\pm20$\%
+OK   heldout mean: the mean error stays within 11\%
+OK   heldout spearman: is $-0.95$ on the new Azure 2024 hours and $-0.95$ on BurstGPT
+OK   simpler predictors: all are weaker, with correlations of $-0.30$ to $-0.67$
+OK   baseline model 0.5: $-12$\% to $+6$\% for the model
+OK   baseline exponential_service 0.5: $-11$\% to $+9$\% for M/M/$k$ pools
+OK   no-queue: underestimates p99 by 14\% to 31\% at $\rho_L=0.8$ and by 39\% to 60\% at $\rho_L=0.9$
+OK   mmk high: ($-20$\% to $-1$\% at $\rho_L=0.8$ and $-39$\% to $-15$\% at $\rho_L=0.9$, against $-26$\% to $-9$\% and $-50$\% to $-26$\%)
+OK   runtime: One prediction takes 0.24~s on one CPU core, against 4.7~s for a replay
+OK   speedup: about 20 times faster than the replay
+OK   rule sec pooled: below about 0.95 a stationary prediction of p99 was within 25\% in all 40 points tested, and at 1.0 or more it was optimistic in all 21
+OK   abstract rule: real arrivals raised the replayed p99 in all 63 replays of three workloads, and below 0.95 they changed it by at most 20\% in 108 of 120
+OK   rule arr above: real arrivals raised the replayed p99 in all 63 points, by 2\% to 1,880\%
+OK   rule arr below: the arrival error was within $\pm20$\% in 108 of 120 points ($-20$\% to $+68$\%)
+OK   rule spearman: arrival error is 0.86 to 0.93 within each workload
+OK   rule totals: it is $-58$\% to $-14$\% for SWE-Gym and $-48$\% to $-9$\% for KG, whose Poisson errors are $-25$\% to $-30$\% and $-17$\% to $-27$\%
+OK   rule ext: 39 of the 40 SWE-Gym points below 0.95 are within
+OK   pooled poisson: is positive ($+15$\% to $+26$\%)
+OK   mast geo: underestimates the median by 23\% to 35\% and overestimates p99 by 64\% to 214\%
+OK   mast emp: fall to within 12\% at the median and within 24\% at p99
+OK   mast meas ci: spans 58 to 146~s for MetaGPT with Claude
+OK   mast widest: (the widest is $-48$\% to $+12$\%)
+OK   mast codellama: overestimated by 19\% to 27\% (MetaGPT) and 7\% to 26\% (ChatDev)
+OK   mast heldout: ($-4$\% to $+24$\%), but single splits range from $-47$\% to $+56$\%
+OK   mast vc: median errors within 9\% and p99 errors of $-10$\% to $+30$\%
+OK   mast dep: 5.6 and 10.1 times its value under independent steps (Dep., with intervals of 5.1 to 6.0 and 6.6 to 12.2)
+OK   mast null: ratios of only 0.73 to 1.32 in every group
+OK   mast chatdev p99: underestimates p99 by 41\% and 47\% (intervals $-52$\% to $-27$\% and $-71$\% to $-40$\%) while overestimating the median by 184\% and 32\%
+OK   mast chatdev vc: Variant (c) gives p99 errors of $-47$\% and $-48$\%
+OK   mast metagpt dep: (1.3 to 2.2, $P\le0.017$; 1.2 with $P=0.052$ for GPT-4o)
+OK   mast transfer: the median error is $-77$\% to $+1{,}131$\%
+OK   mast transfer cq: the median errors are $-6$\% and $+35$\% and the p99 errors $+7$\% and $-45$\%
+OK   mast metagpt transfer: reproduces each group's own errors within 2 percentage points
+OK   ext pooled class: the p99 error falls from $+26$\% to $-5$\% at $\rho_L=0.5$ and from $+15$\% to $-12$\% at $\rho_L=0.8$, and the held-out halves give $-5$\% and $-13$\%
+OK   ext pooled run: The run factor alone makes this workload worse ($+52$\% and $+34$\%)
+OK   ext pooled tau: ($\tau^2=0.59$)
+OK   ext swegym tau: ($\tau^2=0.16$ for GPT-4o and 0.08 for Claude)
+OK   ext swegym in: at $\rho_L=0.5$ the error moves from $-21$\% to $+3$\% (GPT-4o) and from $-19$\% to $+4$\% (Claude)
+OK   ext swegym in 0.8: and at $\rho_L=0.8$ from $-20$\% to 0 and from $-23$\% to $-6$\%
+OK   ext swegym out: the errors with the factor are $+5$\% and 0 at $\rho_L=0.5$ and $-6$\% and $-21$\% at $\rho_L=0.8$, against $-37$\% to $-20$\% without it
+OK   ext db: ($\tau^2=0.12$), which moves its error from $-7$\% to $-3$\% at $\rho_L=0.5$ and from $-11$\% to $-7$\% at $\rho_L=0.8$
+OK   ext others tau: have $\tau^2\le0.002$ and are unchanged
+OK   ext 0.9: still underestimates p99 by 20\% to 30\% (SWE-Gym, DB and the pooled workload)
+OK   selftest: to a relative difference below $2\times10^{-12}$
+OK   ext mast chatdev: the p99 error moves from $-41$\% to $+17$\% for GPT-4o ($\tau^2=1.06$) and from $-47$\% to $+12$\% for Qwen ($\tau^2=0.44$), with held-out means of $+13$\% and $+16$\%, and the median error falls from $+184$\% to $+86$\% and from $+32$\% to $+7$\%
+OK   ext mast metagpt: $\tau^2$ is 0.03 to 0.09, the factor raises the p99 error by 6 to 25 points
+OK   ext mast claude: (from 0 to $+25$\% for Claude and from $+22$\% to $+33$\% for CodeLlama)
+OK   ext mast codellama: ChatDev with CodeLlama has $\tau^2=0$ and is unchanged
+OK   wait scv: squared CV of 0.91 to 1.07
+OK   wait idc: index of dispersion of 2.1 to 15.6
+OK   wait needed: reproduce the replayed mean wait is 1.31 to 1.82
+OK   wait batch: (2.2 to 19.0)
+OK   wait batch err: overestimates p99 by up to 209\%
+OK   wait oracle: moves from $-26$\% to $-50$\% to between $-17$\% and $-41$\%
+OK   wait dep: is 1.8 to 12.2 at $\rho_L\ge0.8$, and the p99 of a task's total wait is 1.4 to 2.9 times
+OK   cap emp: chooses the replay's pool size in 3 of the 10 single-environment cases, one server fewer in 6 and two fewer in one (KG at 1.25 times)
+OK   cap mmk: M/M/$k$ pools choose the replay's size in 3 cases, one server fewer in 6 and two servers more in one (OS at 1.10 times)
+OK   cap plus one: One server added to its choice met the target in 9 of the 10 cases
+OK   cap class: the class model chooses 8 servers against the replay's 9 and 8
+OK   cong 0.9 in: from $-50$\% to $-26$\% to between $-30$\% and $+13$\% in sample
+OK   cong 0.9 held: from $-48$\% to $-26$\% to between $-35$\% and $-3$\% as held-out means
+OK   cong 0.8: from $-26$\% to $-9$\% to between $-22$\% and $+6$\% in sample, and to between $-16$\% and $-1$\% held out
+OK   cong ref1: from $-47$\% to $-12$\% to between $-25$\% and $+35$\%
+OK   cong db: is now overestimated ($+13$\%)
+OK   cong kg alf: keep the largest underestimates ($-30$\% and $-23$\%)
+OK   cong pooled: from $-26$\% with classes alone to $-14$\% (from $-32$\% to $-20$\% held out)
+OK   cong swegym: between $-30$\% and $-20$\% with the run factor alone to between $-5$\% and $-4$\% (held-out means $-11$\% to $+8$\%)
+OK   cong swegym splits: from $-98$\% to $+71$\% with the correction and from $-99$\% to $+6$\% without it
+OK   cong 0.5: changes no single-environment p99 error by more than one point
+OK   probe close: (3.01 against 3.13, 1.90 against 1.93 and 3.10 against 3.19)
+OK   probe below: pooled workload (2.90 against 3.30), ALFWorld (5.75 against 7.77) and KG (9.02 against 12.23)
+OK   probe 0.5: (1.23 to 1.52 against 1.33 to 5.73)
+OK   cap corr: chooses the replay's pool size in 5 of the 10 single-environment cases, one server fewer in 4 and one more in one (OS at 1.10 times)
+OK   cap corr pooled: it chooses the replay's 9 and 8. It is thus never more than one server off in the 12 cases
+OK   abs cong: reduces this to $-30$\% to $+13$\%
+OK   concl cong: from $-50$\% to $-26$\% to between $-30$\% and $+13$\%.
+
+For capacity planning
+OK   mt shares: (2.0\% or 7.5\% of the tasks; its mean LLM service time is 6.4~s, against 1.4~s)
+OK   mt pooled sw: underestimates the SWE-Gym tenant by 71\% to 81\%
+OK   mt pooled ai: overestimates the AgentInstruct tenant by up to 116\%
+OK   mt class ai: underestimates it by 32\% to 38\% at 0.8 and by 52\% to 57\% at 0.9
+OK   mt alone: against $-12$\% and $-26$\% for the AgentInstruct workload alone
+OK   mt corr ai: $-28$\% to $-26$\% at 0.8 and $-45$\% to $-32$\% at 0.9
+OK   mt seed ci: 95\% half-width of 16\% to 24\% of the mean
+OK   mt n succ: has about 18 or 68 successful tasks per seed
+OK   mt sw class: underestimates it by 12\% to 29\%
+OK   mt sw corr: between $-9$\% and $+16$\% in all six cases
+OK   mt obs success: whereas 8.6\% to 9.0\% of the sampled runs succeed
+OK   mt 325: overestimates the p99 over all tasks by up to 325\%
+OK   psa factor: raises the stationary p99 by 0\% to 32\%
+OK   psa spearman: Spearman correlation of 0.88 to 0.95
+OK   psa below: 64 of 120 points are within $\pm20$\%, against 52 for the stationary
+OK   psa above: by a median of 188\% to 399\% depending on $\rho_{\max}$ and by up to 1,836\%
+OK   gpu p99 range: predicted p99 within $-24$\% to $+15$\% at all four loads
+OK   gpu concl: predicted p99 within $-24$\% to $+15$\% up to 90\% of saturation
+OK   gpu p50: underestimated by 32\% to 43\% at 60\% to 90\%
+OK   gpu p50 abs: where a fixed pool underestimated the median by up to 43\%
+OK   gpu p50 disc: underestimated the median by up to 43\%
+OK   gpu class: to errors of $-5$\% to $-34$\%
+OK   gpu fit: gave the service time $0.085$~ms per context token plus $12.5$~ms per output token ($R^2=0.9998$; the fitted intercept of $-0.02$~s
+OK   gpu sat: saturation throughput of 11.9 requests/s
+OK   gpu k: 0.56~s, this throughput equals 6.6 servers of single-request speed, which we rounded to $k_L=7$
+OK   gpu rate: saturation task rate of 1.69 tasks/s
+OK   gpu n30: (760 tasks at 30\%)
+OK   ld class p99: p99 was within $-8$\% to $+8$\% at all four loads
+OK   ld abs: predicted p99 within 8\% up to 90\% of saturation
+OK   ld class p50 90: At 90\% load the median was 46\% too high
+OK   ld pooled p50: predicted the median within $-6$\% to $+10$\% up to 80\% load
+OK   ld pooled p99: overestimated p99 by 24\% to 64\%
+OK   ld EN80: 9\% too high at 80\% (18.5 against 16.9)
+OK   ld EN90: predicted 32.6 requests in the engine against a measured 19.8
+OK   ld rate90: was 7\% below the offered one
+OK   ld slowdown: it rose from 0.97 at $n=1$ to 4.96 at 32 and 36.1 at 256
+OK   closed above: it brings 29 of the 63 points at 1.0 or more within $\pm20$\%, against 2 for the stationary prediction and 3 for the open variant, with a median absolute error of 25\% and errors from $-61$\% to $+97$\%
+OK   closed above caps: it brings 23 and 20 of them within
+OK   closed between: it brings 14 of 27 points within $\pm20$\% (19 and 15 with caps of 0.90 and 0.98), against 8
+OK   closed recipe: (29 of 63 points within $\pm20$\%)
+OK   ca2 delta: within $-29$\% to $+36$\% of the needed value (median absolute deviation 16\%)
+OK   ca2 range: The estimate is 1.17 to 1.79 in the AgentInstruct workloads and 1.67 to 2.44 in SWE-Gym
+OK   ca2 0.9: lies between $-9$\% and $+29$\% in sample and between $-23$\% and $+14$\% as held-out means
+OK   ca2 pooled: moves from $-14$\% to $+9$\% at $\rho_L=0.9$ ($+2$\% held out)
+OK   ca2 db: rises to $+29$\%
+OK   ca2 swegym: by 31\% to 40\% at $\rho_L=0.9$ (held-out means $+22$\% to $+60$\%)
+OK   ca2 capacity: pool size in 8 of the 12 cases, against 7 with
+OK   gpu2 class p99: its p99 error was $-27$\% to $+32$\%
+OK   gpu2 class p99: predicted p99 within $-27$\% to $+32$\% at all twelve
+OK   gpu2 class p99: within 20\% at 7 of them
+OK   gpu2 class p99: gave p99 errors of $-27$\% to $+32$\%
+OK   gpu2 class p99: this variant predicted p99 within $-27$\% to $+32$\%
+OK   gpu2 3b: For the 3B model the error was $+2$\% to $+17$\% at all four loads
+OK   gpu2 fixed p50: by 30\% to 68\%, and on this GPU
+OK   gpu2 fixed p99: p99 errors of $-38$\% to $-52$\% at 90\% load
+OK   gpu2 fixed p99 disc: underestimated p99 at 90\% load by 38\% to 52\%
+OK   gpu2 rep 80: (116.6~s and 173.3~s at 80\% load)
+OK   gpu2 rep low: their measured p99 differed by 37\% to 49\%
+OK   gpu2 rep 90: At 90\% load the sweeps differed by 10\%
+OK   gpu2 rep diff: differed in p99 by up to 49\%
+OK   gpu2 p50 90: here by 27\% to 77\%
+OK   gpu2 cap exceed: the measured p99 exceeded the latency target by 26\%
+OK   gpu2 cap err: underestimated p99 there by 11\% to 21\%
+OK   gpu2 slo: at 30\% load, 79.3~s, and the model put the largest rate meeting it, $\lambda^*$, at 53\% of saturation
+OK   gpu2 cap meas: The measured p99 was 88.0~s, 100.3~s and 96.3~s
+OK   gpu2 sat: saturated at 3.61 requests/s with the 7B model and at 6.73 with the 3B model
+OK   gpu2 recal: within 0.3\% of the first
+OK   gpu2 ntasks: which gave 219 to 1,228 tasks per load
+OK   gpu2 failed: Of the 61,424 LLM requests, 3 failed
+OK   gpu2 sw: a single request took 26~s at 16,384 context tokens and 83~s at 30,000
+OK   gpu2 n7: of 219 to 714 tasks, differed in p99 by 10\% to 49\% depending on the load
+OK   gpu2 miss: the measured p99 exceeded its target by 26\%
+OK   claude p: $p=0.0376$ and $R=3$
+OK   arrival requests: 50.9 million

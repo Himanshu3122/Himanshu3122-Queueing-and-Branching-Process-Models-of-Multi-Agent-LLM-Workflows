@@ -1,0 +1,37 @@
+nohup: ignoring input
+[Tue Dec 15 11:07:35 PM PST 2026] starting vLLM server
+[Tue Dec 15 11:09:55 PM PST 2026] server up
+smoke: single requests
+  wrote results/smoke_single.csv (28 rows)
+smoke: 30 tasks at 0.1 tasks/s
+  wrote results/smoke_tasks.csv (424 rows)
+smoke: 30 tasks finished, 0 failed requests
+wrote results/smoke_meta.json
+[Tue Dec 15 11:13:57 PM PST 2026] calibration
+calib: single-request grid
+  wrote results/calib_single.csv (84 rows)
+calib: concurrency ramp
+  ramp n=   1:    1.98 req/s, p50   0.54 s (179 requests)
+  ramp n=   2:    3.20 req/s, p50   0.64 s (289 requests)
+  ramp n=   4:    5.40 req/s, p50   0.72 s (488 requests)
+  ramp n=   8:    7.58 req/s, p50   0.99 s (712 requests)
+  ramp n=  16:    9.62 req/s, p50   1.57 s (881 requests)
+  ramp n=  32:   11.44 req/s, p50   2.61 s (1053 requests)
+  ramp n=  64:   11.07 req/s, p50   5.21 s (1094 requests)
+  ramp n= 128:   11.89 req/s, p50  10.33 s (1140 requests)
+  ramp n= 256:   11.51 req/s, p50  20.75 s (1232 requests)
+  wrote results/calib_ramp.csv (7068 rows)
+calib: saturation 11.89 req/s = 1.6944 tasks/s
+wrote results/calib_meta.json
+[Tue Dec 15 11:29:49 PM PST 2026] load sweep
+sweep: rho=0.30, 0.5083 tasks/s, up to 1500 tasks or 25.0 min
+  sweep_rho30_rep0: time cap reached after 760 arrivals
+  wrote results/sweep_rho30_rep0.csv (10326 rows)
+sweep: rho=0.60, 1.0166 tasks/s, up to 1500 tasks or 25.0 min
+  wrote results/sweep_rho60_rep0.csv (21021 rows)
+sweep: rho=0.80, 1.3555 tasks/s, up to 1500 tasks or 25.0 min
+  wrote results/sweep_rho80_rep0.csv (20570 rows)
+sweep: rho=0.90, 1.5250 tasks/s, up to 1500 tasks or 25.0 min
+  wrote results/sweep_rho90_rep0.csv (20698 rows)
+wrote results/sweep_meta.json
+[Wed Dec 16 12:56:14 AM PST 2026] packing results

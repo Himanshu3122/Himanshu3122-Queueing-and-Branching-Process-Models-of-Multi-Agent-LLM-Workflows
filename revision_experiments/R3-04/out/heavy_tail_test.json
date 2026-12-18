@@ -1,0 +1,99 @@
+{
+ "experiment": "heavy_tail_test",
+ "command": ".venv/Scripts/python.exe ../R3-04/heavy_tail_test.py",
+ "created_utc": "2026-12-15T13:30:25Z",
+ "elapsed_seconds": 118.66,
+ "params": {
+  "tail_quantile": 0.9
+ },
+ "environment": {
+  "python": "3.12.15",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 181 Stepping 0, GenuineIntel"
+ },
+ "results": {
+  "BurstGPT ChatGPT response time": {
+   "n_tail": 12772,
+   "x_min": 6.2582907196490005,
+   "alpha_powerlaw": 3.766227638980743,
+   "loglik_ratio_lognormal_minus_powerlaw": -7.763331650000273,
+   "vuong_z": -2.302709623404176,
+   "p_value": 0.021295186380481484,
+   "favored": "power law"
+  },
+  "BurstGPT GPT-4 response time": {
+   "n_tail": 7140,
+   "x_min": 26.44730101069302,
+   "alpha_powerlaw": 2.814335609312918,
+   "loglik_ratio_lognormal_minus_powerlaw": 34.593927737509134,
+   "vuong_z": 5.308623902449423,
+   "p_value": 1.1045598716831815e-07,
+   "favored": "lognormal"
+  },
+  "MAST ChatDev/CodeLlama step time": {
+   "n_tail": 543,
+   "x_min": 55.631557394323124,
+   "alpha_powerlaw": 3.2069901398157588,
+   "loglik_ratio_lognormal_minus_powerlaw": 293.1868357035759,
+   "vuong_z": 12.796514885006895,
+   "p_value": 1.7147569119812154e-37,
+   "favored": "lognormal"
+  },
+  "MAST ChatDev/GPT-4o step time": {
+   "n_tail": 180,
+   "x_min": 42.2321039439028,
+   "alpha_powerlaw": 2.0861384885626366,
+   "loglik_ratio_lognormal_minus_powerlaw": 69.1929429488554,
+   "vuong_z": 6.991516677891459,
+   "p_value": 2.7193029264000545e-12,
+   "favored": "lognormal"
+  },
+  "MAST ChatDev/Qwen step time": {
+   "n_tail": 529,
+   "x_min": 41.04860219980019,
+   "alpha_powerlaw": 2.962100709039741,
+   "loglik_ratio_lognormal_minus_powerlaw": 0.13871080654011259,
+   "vuong_z": 0.28453799835780913,
+   "p_value": 0.775998118377778,
+   "favored": "neither"
+  },
+  "MAST MetaGPT/Claude step time": {
+   "n_tail": 50,
+   "x_min": 12.506853762200416,
+   "alpha_powerlaw": 6.281896917159037,
+   "loglik_ratio_lognormal_minus_powerlaw": -0.4369529097742304,
+   "vuong_z": -1.999390782844085,
+   "p_value": 0.04556608843170915,
+   "favored": "power law"
+  },
+  "MAST MetaGPT/CodeLlama step time": {
+   "n_tail": 50,
+   "x_min": 55.61865692987414,
+   "alpha_powerlaw": 19.619588936904453,
+   "loglik_ratio_lognormal_minus_powerlaw": 0.9868109081660972,
+   "vuong_z": 0.9380183317882734,
+   "p_value": 0.34823498935707375,
+   "favored": "neither"
+  },
+  "MAST MetaGPT/GPT-4o step time": {
+   "n_tail": 65,
+   "x_min": 21.09466811396222,
+   "alpha_powerlaw": 4.533793689345664,
+   "loglik_ratio_lognormal_minus_powerlaw": 0.10711228284731633,
+   "vuong_z": 0.3108002408409643,
+   "p_value": 0.755952486581229,
+   "favored": "neither"
+  },
+  "MAST MetaGPT/Qwen step time": {
+   "n_tail": 50,
+   "x_min": 32.08924911218904,
+   "alpha_powerlaw": 5.239099190973146,
+   "loglik_ratio_lognormal_minus_powerlaw": -0.44124451480938154,
+   "vuong_z": -2.4186529540701205,
+   "p_value": 0.015578094742571795,
+   "favored": "power law"
+  }
+ }
+}

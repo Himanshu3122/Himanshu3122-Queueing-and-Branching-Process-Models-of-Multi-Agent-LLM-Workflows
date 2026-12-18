@@ -1,0 +1,47 @@
+INFO downloading https://huggingface.co/datasets/zai-org/AgentInstruct/resolve/main/data/os-00000-of-00001-971539c34fcc7500.parquet
+INFO downloading https://huggingface.co/datasets/zai-org/AgentInstruct/resolve/main/data/db-00000-of-00001-916a87c4725da8c0.parquet
+INFO downloading https://huggingface.co/datasets/zai-org/AgentInstruct/resolve/main/data/alfworld-00000-of-00001-302ad687bb3817a4.parquet
+INFO downloading https://huggingface.co/datasets/zai-org/AgentInstruct/resolve/main/data/webshop-00000-of-00001-9f2ae60445e11b4e.parquet
+INFO downloading https://huggingface.co/datasets/zai-org/AgentInstruct/resolve/main/data/kg-00000-of-00001-9e159f6d0557d229.parquet
+INFO downloading https://raw.githubusercontent.com/Azure/AzurePublicDataset/master/data/AzureLLMInferenceTrace_conv.csv
+INFO downloading https://raw.githubusercontent.com/kvcache-ai/Mooncake/main/FAST25-release/traces/toolagent_trace.jsonl
+INFO downloading https://raw.githubusercontent.com/kvcache-ai/Mooncake/main/FAST25-release/traces/conversation_trace.jsonl
+INFO downloading https://huggingface.co/datasets/gorilla-llm/Berkeley-Function-Calling-Leaderboard/resolve/main/possible_answer/BFCL_v3_live_simple.json
+INFO downloading https://huggingface.co/datasets/gorilla-llm/Berkeley-Function-Calling-Leaderboard/resolve/main/possible_answer/BFCL_v3_live_multiple.json
+INFO downloading https://huggingface.co/datasets/gorilla-llm/Berkeley-Function-Calling-Leaderboard/resolve/main/possible_answer/BFCL_v3_live_parallel.json
+INFO downloading https://huggingface.co/datasets/gorilla-llm/Berkeley-Function-Calling-Leaderboard/resolve/main/possible_answer/BFCL_v3_live_parallel_multiple.json
+INFO downloading https://huggingface.co/datasets/gorilla-llm/Berkeley-Function-Calling-Leaderboard/resolve/main/possible_answer/BFCL_v3_parallel.json
+INFO downloading https://huggingface.co/datasets/gorilla-llm/Berkeley-Function-Calling-Leaderboard/resolve/main/possible_answer/BFCL_v3_parallel_multiple.json
+INFO downloading https://huggingface.co/datasets/SWE-Gym/OpenHands-Sampled-Trajectories/resolve/baf3a4e4bff514d48ddc08a93a2ade5c126212c7/data/train.raw-00000-of-00003.parquet
+INFO downloading https://huggingface.co/datasets/SWE-Gym/OpenHands-Sampled-Trajectories/resolve/baf3a4e4bff514d48ddc08a93a2ade5c126212c7/data/train.raw-00001-of-00003.parquet
+INFO downloading https://huggingface.co/datasets/SWE-Gym/OpenHands-Sampled-Trajectories/resolve/baf3a4e4bff514d48ddc08a93a2ade5c126212c7/data/train.raw-00002-of-00003.parquet
+INFO downloading https://github.com/HPMLL/BurstGPT/releases/download/v2.0/BurstGPT_1.csv
+INFO downloading https://github.com/HPMLL/BurstGPT/releases/download/v2.0/BurstGPT_3.csv
+INFO downloading https://huggingface.co/datasets/mcemri/MAST-Data/resolve/95118ac951421753cf1deb87ddea3b01e693c41b/MAD_full_dataset.json
+INFO downloading https://github.com/Azure/AzurePublicDataset/releases/download/dataset-llm-2024/AzureLLMInferenceTrace_code_1week.csv
+INFO downloading https://github.com/Azure/AzurePublicDataset/releases/download/dataset-llm-2024/AzureLLMInferenceTrace_conv_1week.csv
+INFO downloading https://codeload.github.com/ag2ai/Agents_Failure_Attribution/zip/1bcbbd96ba563400cededae6189833b8ea59dcae
+ok  data\raw\agentinstruct\os.parquet
+ok  data\raw\agentinstruct\db.parquet
+ok  data\raw\agentinstruct\alfworld.parquet
+ok  data\raw\agentinstruct\webshop.parquet
+ok  data\raw\agentinstruct\kg.parquet
+ok  data\raw\azure\AzureLLMInferenceTrace_conv.csv
+ok  data\raw\mooncake\toolagent_trace.jsonl
+ok  data\raw\mooncake\conversation_trace.jsonl
+ok  data\raw\bfcl\possible_answer\BFCL_v3_live_simple.json
+ok  data\raw\bfcl\possible_answer\BFCL_v3_live_multiple.json
+ok  data\raw\bfcl\possible_answer\BFCL_v3_live_parallel.json
+ok  data\raw\bfcl\possible_answer\BFCL_v3_live_parallel_multiple.json
+ok  data\raw\bfcl\possible_answer\BFCL_v3_parallel.json
+ok  data\raw\bfcl\possible_answer\BFCL_v3_parallel_multiple.json
+ok  data\raw\swegym\train.raw-00000-of-00003.parquet
+ok  data\raw\swegym\train.raw-00001-of-00003.parquet
+ok  data\raw\swegym\train.raw-00002-of-00003.parquet
+ok  data\raw\burstgpt\BurstGPT_1.csv
+ok  data\raw\burstgpt\BurstGPT_3.csv
+ok  data\raw\mast\MAD_full_dataset.json
+ok  data\raw\azure2024\AzureLLMInferenceTrace_code_1week.csv
+ok  data\raw\azure2024\AzureLLMInferenceTrace_conv_1week.csv
+ok  data\raw\whowhen\Who&When
+exit 0

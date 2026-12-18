@@ -1,0 +1,201 @@
+{
+ "experiment": "service_structure_tests",
+ "command": ".venv/Scripts/python.exe ../R3-08/service_structure_tests.py",
+ "created_utc": "2026-12-15T13:55:03Z",
+ "elapsed_seconds": 119.48,
+ "params": {
+  "specs": [
+   [
+    "swegym",
+    "gpt-4o",
+    0.5
+   ],
+   [
+    "swegym",
+    "gpt-4o",
+    0.8
+   ],
+   [
+    "swegym",
+    "claude",
+    0.5
+   ],
+   [
+    "swegym",
+    "claude",
+    0.8
+   ],
+   [
+    "agentinstruct",
+    "mixed",
+    0.5
+   ],
+   [
+    "agentinstruct",
+    "mixed",
+    0.8
+   ]
+  ]
+ },
+ "environment": {
+  "python": "3.12.15",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 181 Stepping 0, GenuineIntel"
+ },
+ "results": {
+  "rows": [
+   {
+    "kind": "swegym",
+    "env": "gpt-4o",
+    "rho_llm": 0.5,
+    "counterfactual": "shuffle service times within each run",
+    "model_p99": 433.6,
+    "replay_p99": [
+     551.1179723734869,
+     21.642299890500855
+    ],
+    "counterfactual_p99": [
+     545.3507758928602,
+     11.592280970565932
+    ],
+    "error_vs_replay": -0.21323560156707455,
+    "error_vs_counterfactual": -0.20491540643707595,
+    "replay_mean": [
+     118.75803978147275,
+     13.352169877067972
+    ],
+    "counterfactual_mean": [
+     118.77186498651393,
+     13.241445693127996
+    ]
+   },
+   {
+    "kind": "swegym",
+    "env": "gpt-4o",
+    "rho_llm": 0.8,
+    "counterfactual": "shuffle service times within each run",
+    "model_p99": 516.5,
+    "replay_p99": [
+     643.8539041580503,
+     195.06093745405278
+    ],
+    "counterfactual_p99": [
+     656.4336964348267,
+     235.7315637459065
+    ],
+    "error_vs_replay": -0.19779938171624112,
+    "error_vs_counterfactual": -0.213172628393125,
+    "replay_mean": [
+     149.9421419137113,
+     12.981254786246792
+    ],
+    "counterfactual_mean": [
+     154.24395218971117,
+     11.56994014187661
+    ]
+   },
+   {
+    "kind": "swegym",
+    "env": "claude",
+    "rho_llm": 0.5,
+    "counterfactual": "shuffle service times within each run",
+    "model_p99": 644.2,
+    "replay_p99": [
+     796.5985301139744,
+     14.828570001828407
+    ],
+    "counterfactual_p99": [
+     797.4613928383068,
+     14.682096204256046
+    ],
+    "error_vs_replay": -0.19131158840095996,
+    "error_vs_counterfactual": -0.19218659889329837,
+    "replay_mean": [
+     198.6905179528859,
+     3.986712801590097
+    ],
+    "counterfactual_mean": [
+     198.97451429341368,
+     4.119620269181597
+    ]
+   },
+   {
+    "kind": "swegym",
+    "env": "claude",
+    "rho_llm": 0.8,
+    "counterfactual": "shuffle service times within each run",
+    "model_p99": 770.9000000000001,
+    "replay_p99": [
+     1001.1392016806058,
+     195.63792144154166
+    ],
+    "counterfactual_p99": [
+     1089.7393286158313,
+     254.58635256440826
+    ],
+    "error_vs_replay": -0.2299772112550429,
+    "error_vs_counterfactual": -0.2925831162034095,
+    "replay_mean": [
+     251.9240400454919,
+     20.11888263153864
+    ],
+    "counterfactual_mean": [
+     259.9057846727248,
+     23.519226172993697
+    ]
+   },
+   {
+    "kind": "agentinstruct",
+    "env": "mixed",
+    "rho_llm": 0.5,
+    "counterfactual": "draw service times from the pooled distribution",
+    "model_p99": 77.9,
+    "replay_p99": [
+     61.97599211687823,
+     0.6651429633895924
+    ],
+    "counterfactual_p99": [
+     77.23655366001684,
+     0.8516098522764768
+    ],
+    "error_vs_replay": 0.2569383294920278,
+    "error_vs_counterfactual": 0.00858979729861531,
+    "replay_mean": [
+     15.827818158021502,
+     0.20620201407857702
+    ],
+    "counterfactual_mean": [
+     15.770262363898546,
+     0.27560991223382875
+    ]
+   },
+   {
+    "kind": "agentinstruct",
+    "env": "mixed",
+    "rho_llm": 0.8,
+    "counterfactual": "draw service times from the pooled distribution",
+    "model_p99": 87.0,
+    "replay_p99": [
+     75.82306695546393,
+     1.6339825739620673
+    ],
+    "counterfactual_p99": [
+     89.35517030350803,
+     2.217620711294999
+    ],
+    "error_vs_replay": 0.14740808428523544,
+    "error_vs_counterfactual": -0.02635740377986351,
+    "replay_mean": [
+     18.264718558668488,
+     0.33930713290476316
+    ],
+    "counterfactual_mean": [
+     18.130694457652403,
+     0.41781102873757536
+    ]
+   }
+  ]
+ }
+}

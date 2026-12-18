@@ -1,0 +1,58 @@
+nohup: ignoring input
+[2026-12-16 03:11:39] starting vLLM: Qwen/Qwen2.5-7B-Instruct, max-model-len 8192, extra: --dtype half
+[2026-12-16 03:14:19] server up
+smoke: single requests
+  wrote results2/ai7b/smoke_single.csv (28 rows)
+smoke: 30 tasks at 0.1 tasks/s
+  wrote results2/ai7b/smoke_tasks.csv (424 rows)
+smoke: 30 tasks finished, 0 failed requests
+wrote results2/ai7b/smoke_meta.json
+calib: single-request grid
+  wrote results2/ai7b/calib_single.csv (84 rows)
+calib: concurrency ramp
+  ramp n=   1:    1.02 req/s, p50   1.07 s (92 requests)
+  ramp n=   2:    1.40 req/s, p50   1.43 s (128 requests)
+  ramp n=   4:    2.04 req/s, p50   1.81 s (185 requests)
+  ramp n=   8:    2.70 req/s, p50   2.66 s (255 requests)
+  ramp n=  16:    3.02 req/s, p50   4.93 s (278 requests)
+  ramp n=  32:    3.61 req/s, p50   8.90 s (338 requests)
+  ramp n=  64:    3.50 req/s, p50  16.25 s (340 requests)
+  ramp n= 128:    3.53 req/s, p50  31.01 s (403 requests)
+  ramp n= 256:    3.58 req/s, p50  59.18 s (532 requests)
+  wrote results2/ai7b/calib_ramp.csv (2551 rows)
+calib: saturation 3.61 req/s = 0.5148 tasks/s
+wrote results2/ai7b/calib_meta.json
+[2026-12-16 03:38:40] stage ai7b_calib finished
+[2026-12-16 03:38:45] starting vLLM: Qwen/Qwen2.5-3B-Instruct, max-model-len 8192, extra: --dtype half
+[2026-12-16 03:40:35] server up
+smoke: single requests
+  wrote results2/ai3b/smoke_single.csv (28 rows)
+smoke: 30 tasks at 0.1 tasks/s
+  wrote results2/ai3b/smoke_tasks.csv (424 rows)
+smoke: 30 tasks finished, 0 failed requests
+wrote results2/ai3b/smoke_meta.json
+calib: single-request grid
+  wrote results2/ai3b/calib_single.csv (84 rows)
+calib: concurrency ramp
+  ramp n=   1:    1.93 req/s, p50   0.54 s (174 requests)
+  ramp n=   2:    2.63 req/s, p50   0.76 s (238 requests)
+  ramp n=   4:    3.90 req/s, p50   0.95 s (353 requests)
+  ramp n=   8:    5.00 req/s, p50   1.43 s (460 requests)
+  ramp n=  16:    5.45 req/s, p50   2.65 s (517 requests)
+  ramp n=  32:    6.44 req/s, p50   4.74 s (595 requests)
+  ramp n=  64:    6.73 req/s, p50   8.77 s (631 requests)
+  ramp n= 128:    6.60 req/s, p50  17.92 s (667 requests)
+  ramp n= 256:    6.25 req/s, p50  36.30 s (784 requests)
+  wrote results2/ai3b/calib_ramp.csv (4419 rows)
+calib: saturation 6.73 req/s = 0.9584 tasks/s
+wrote results2/ai3b/calib_meta.json
+[2026-12-16 04:01:36] stage ai3b_calib finished
+[2026-12-16 04:01:41] starting vLLM: Qwen/Qwen2.5-7B-Instruct, max-model-len 32768, extra: --dtype half
+[2026-12-16 04:02:51] server up
+smoke: single requests
+  wrote results2/sw7b/smoke_single.csv (28 rows)
+smoke: 30 tasks at 0.1 tasks/s
+  wrote results2/sw7b/smoke_tasks.csv (424 rows)
+smoke: 30 tasks finished, 0 failed requests
+wrote results2/sw7b/smoke_meta.json
+Terminated

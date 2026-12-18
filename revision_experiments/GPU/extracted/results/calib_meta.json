@@ -1,0 +1,94 @@
+{
+ "args": {
+  "mode": "calib",
+  "url": "http://127.0.0.1:8000/v1/completions",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "workload": "workload.json",
+  "envs": [
+   "os",
+   "db",
+   "alfworld",
+   "webshop",
+   "kg"
+  ],
+  "out": "results",
+  "max_len": 8192,
+  "ramp_seconds": 90.0,
+  "levels": [
+   0.3,
+   0.6,
+   0.8,
+   0.9
+  ],
+  "tasks": 1500,
+  "max_minutes": 25.0,
+  "rep": 0
+ },
+ "n_tasks_in_pool": 1744,
+ "mean_calls_per_task": 7.019495412844036,
+ "tool": {
+  "mean": 1.0,
+  "cv": 1.5,
+  "workers": 16
+ },
+ "started": "2026-12-15 23:13:57",
+ "ramp": [
+  {
+   "concurrency": 1,
+   "req_per_s": 1.975760297480838,
+   "p50_s": 0.5416278364136815,
+   "n": 179
+  },
+  {
+   "concurrency": 2,
+   "req_per_s": 3.199118301328873,
+   "p50_s": 0.6360476212576032,
+   "n": 289
+  },
+  {
+   "concurrency": 4,
+   "req_per_s": 5.396162530390888,
+   "p50_s": 0.7179691642522812,
+   "n": 488
+  },
+  {
+   "concurrency": 8,
+   "req_per_s": 7.5803359686304495,
+   "p50_s": 0.9924909779801965,
+   "n": 712
+  },
+  {
+   "concurrency": 16,
+   "req_per_s": 9.621785174924005,
+   "p50_s": 1.5703484676778316,
+   "n": 881
+  },
+  {
+   "concurrency": 32,
+   "req_per_s": 11.440874855441727,
+   "p50_s": 2.6064485842362046,
+   "n": 1053
+  },
+  {
+   "concurrency": 64,
+   "req_per_s": 11.072604610039203,
+   "p50_s": 5.206803439185023,
+   "n": 1094
+  },
+  {
+   "concurrency": 128,
+   "req_per_s": 11.89391581998177,
+   "p50_s": 10.327192151919007,
+   "n": 1140
+  },
+  {
+   "concurrency": 256,
+   "req_per_s": 11.505139798030473,
+   "p50_s": 20.74927913490683,
+   "n": 1232
+  }
+ ],
+ "sat_req_per_s": 11.89391581998177,
+ "sat_task_rate": 1.6944117946453363,
+ "finished": "2026-12-15 23:29:49"
+}

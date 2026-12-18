@@ -1,0 +1,37 @@
+{
+ "args": {
+  "mode": "sweep",
+  "url": "http://127.0.0.1:8000/v1/completions",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "workload": "workload.json",
+  "envs": [
+   "os",
+   "db",
+   "alfworld",
+   "webshop",
+   "kg"
+  ],
+  "out": "results",
+  "max_len": 8192,
+  "ramp_seconds": 90.0,
+  "levels": [
+   0.3,
+   0.6,
+   0.8,
+   0.9
+  ],
+  "tasks": 1500,
+  "max_minutes": 25.0,
+  "rep": 0
+ },
+ "n_tasks_in_pool": 1744,
+ "mean_calls_per_task": 7.019495412844036,
+ "tool": {
+  "mean": 1.0,
+  "cv": 1.5,
+  "workers": 16
+ },
+ "started": "2026-12-15 23:29:49",
+ "sat_task_rate": 1.6944117946453363,
+ "finished": "2026-12-16 00:56:14"
+}

@@ -1,0 +1,19 @@
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{Loaded vLLM engine (one A100 40~GB, Qwen2.5-7B-Instruct): measured task latency and the model's p50 and p99 errors (\%). All model parameters come from the calibration runs only. Load: task arrival rate as a fraction of the measured saturation rate. Measured: seconds, 95\% bootstrap interval of the p99 in brackets. Fixed pool: corrected model with $k_L=7$ servers of single-request speed ($\rho_L$: its utilization). Load-dep.: the engine as one load-dependent processor-sharing server with the slowdown measured in the calibration ramp. +Class: load-dependent server with one service class per environment.}\label{tab:gpu}
+\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{rrrrrrrrrrr}
+\toprule
+ & & & \multicolumn{2}{c}{Measured (s)} & \multicolumn{2}{c}{Fixed pool} & \multicolumn{2}{c}{Load-dep.} & \multicolumn{2}{c}{+Class} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+Load & $\rho_L$ & Tasks & p50 & p99 & p50 & p99 & p50 & p99 & p50 & p99 \\
+\midrule
+30\% & 0.28 & 760 & 6.3 & 44.7 [40.3, 50.5] & $-$2 & +15 & +10 & +27 & +17 & +1 \\
+60\% & 0.57 & 1,500 & 9.2 & 56.9 [51.4, 59.4] & $-$32 & $-$8 & $-$6 & +24 & +3 & $-$8 \\
+80\% & 0.76 & 1,500 & 11.8 & 64.3 [59.1, 72.9] & $-$43 & $-$14 & +1 & +49 & +12 & +2 \\
+90\% & 0.85 & 1,500 & 12.7 & 80.6 [74.9, 87.3] & $-$41 & $-$24 & +30 & +64 & +46 & +8 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

@@ -1,0 +1,26 @@
+ChatDev/CodeLlama boot meas p99 CI [1146, 1308] emp p99 err CI [7, 26] geo p99 err CI [186, 236] | heldout mean emp p99 18
+ChatDev/GPT-4o boot meas p99 CI [938, 1496] emp p99 err CI [-52, -27] geo p99 err CI [-25, 21] | heldout mean emp p99 -42
+ChatDev/Qwen boot meas p99 CI [2508, 5565] emp p99 err CI [-71, -40] geo p99 err CI [-25, 61] | heldout mean emp p99 -46
+MetaGPT/Claude boot meas p99 CI [58, 146] emp p99 err CI [-48, 12] geo p99 err CI [21, 193] | heldout mean emp p99 4
+MetaGPT/CodeLlama boot meas p99 CI [238, 251] emp p99 err CI [19, 27] geo p99 err CI [200, 234] | heldout mean emp p99 24
+MetaGPT/GPT-4o boot meas p99 CI [98, 154] emp p99 err CI [-26, 8] geo p99 err CI [66, 161] | heldout mean emp p99 -4
+MetaGPT/Qwen boot meas p99 CI [133, 254] emp p99 err CI [-31, 14] geo p99 err CI [55, 174] | heldout mean emp p99 -1
+MetaGPT/Claude -> MetaGPT/CodeLlama p50 -12 p99 +22
+MetaGPT/Claude -> MetaGPT/GPT-4o p50 +4 p99 -5
+MetaGPT/Claude -> MetaGPT/Qwen p50 -1 p99 -24
+MetaGPT/CodeLlama -> MetaGPT/Claude p50 +5 p99 +0
+MetaGPT/CodeLlama -> MetaGPT/GPT-4o p50 +4 p99 -5
+MetaGPT/CodeLlama -> MetaGPT/Qwen p50 -1 p99 -24
+MetaGPT/GPT-4o -> MetaGPT/Claude p50 +4 p99 -0
+MetaGPT/GPT-4o -> MetaGPT/CodeLlama p50 -12 p99 +22
+MetaGPT/GPT-4o -> MetaGPT/Qwen p50 -1 p99 -24
+MetaGPT/Qwen -> MetaGPT/Claude p50 +5 p99 +0
+MetaGPT/Qwen -> MetaGPT/CodeLlama p50 -12 p99 +22
+MetaGPT/Qwen -> MetaGPT/GPT-4o p50 +4 p99 -5
+ChatDev/CodeLlama -> ChatDev/GPT-4o p50 +1131 p99 +46
+ChatDev/CodeLlama -> ChatDev/Qwen p50 +35 p99 -45
+ChatDev/GPT-4o -> ChatDev/CodeLlama p50 -77 p99 -57
+ChatDev/GPT-4o -> ChatDev/Qwen p50 -68 p99 -79
+ChatDev/Qwen -> ChatDev/CodeLlama p50 -6 p99 +7
+ChatDev/Qwen -> ChatDev/GPT-4o p50 +1097 p99 +43
+exit 0

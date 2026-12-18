@@ -1,0 +1,164 @@
+{
+ "experiment": "congestion_probe",
+ "command": ".venv/Scripts/python.exe ../EXT/congestion_probe.py",
+ "created_utc": "2026-12-15T20:18:04Z",
+ "elapsed_seconds": 14.98,
+ "params": {
+  "design": "Probe: does the exact M/M/k autocorrelation of the excess queue predict the measured within-task wait\ndependence (Dep_W of wait_diagnosis.json)? Predicted vs measured Dep_W per workload and rho, with the same\ncorrelation (congestion.mmk_excess_acf) and the same time between requests (Delta) as congestion.py.\nWrites out/congestion_probe.json.\nRun (from revision_experiments/_repo):  .venv/Scripts/python.exe ../EXT/congestion_probe.py\n"
+ },
+ "environment": {
+  "python": "3.12.15",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 181 Stepping 0, GenuineIntel"
+ },
+ "results": {
+  "rows": [
+   {
+    "env": "os",
+    "rho_llm": 0.5,
+    "delta_s": 2.7330408571547617,
+    "acf_lag1": 0.22000504614322325,
+    "dep_w_pred": 1.3401168896220528,
+    "dep_w_measured": 1.7515573950425862
+   },
+   {
+    "env": "os",
+    "rho_llm": 0.8,
+    "delta_s": 3.001890496800357,
+    "acf_lag1": 0.724206386184055,
+    "dep_w_pred": 2.4858643843883117,
+    "dep_w_measured": 2.719950978981628
+   },
+   {
+    "env": "os",
+    "rho_llm": 0.9,
+    "delta_s": 3.5875132132031693,
+    "acf_lag1": 0.8898211832198507,
+    "dep_w_pred": 3.0091625009671694,
+    "dep_w_measured": 3.1306642380126033
+   },
+   {
+    "env": "db",
+    "rho_llm": 0.5,
+    "delta_s": 3.8484169262781145,
+    "acf_lag1": 0.26609136015283974,
+    "dep_w_pred": 1.2641555317698019,
+    "dep_w_measured": 1.3272911337436966
+   },
+   {
+    "env": "db",
+    "rho_llm": 0.8,
+    "delta_s": 4.5171365527674725,
+    "acf_lag1": 0.741981432761305,
+    "dep_w_pred": 1.7449905690681113,
+    "dep_w_measured": 1.7790554107167327
+   },
+   {
+    "env": "db",
+    "rho_llm": 0.9,
+    "delta_s": 5.973776664638764,
+    "acf_lag1": 0.8880976071621668,
+    "dep_w_pred": 1.8954401280922497,
+    "dep_w_measured": 1.9269957330158562
+   },
+   {
+    "env": "alfworld",
+    "rho_llm": 0.5,
+    "delta_s": 1.7713601075961138,
+    "acf_lag1": 0.12003270515536216,
+    "dep_w_pred": 1.2342127513589438,
+    "dep_w_measured": 2.6608454220924735
+   },
+   {
+    "env": "alfworld",
+    "rho_llm": 0.8,
+    "delta_s": 1.9033387097702041,
+    "acf_lag1": 0.6387059282141136,
+    "dep_w_pred": 3.3888400738516173,
+    "dep_w_measured": 6.188662795150024
+   },
+   {
+    "env": "alfworld",
+    "rho_llm": 0.9,
+    "delta_s": 2.190620477215652,
+    "acf_lag1": 0.8544146233478953,
+    "dep_w_pred": 5.7484612665768795,
+    "dep_w_measured": 7.77434051636208
+   },
+   {
+    "env": "webshop",
+    "rho_llm": 0.5,
+    "delta_s": 2.4267183781602095,
+    "acf_lag1": 0.19817011440014543,
+    "dep_w_pred": 1.3230466917676111,
+    "dep_w_measured": 1.6810152156844829
+   },
+   {
+    "env": "webshop",
+    "rho_llm": 0.8,
+    "delta_s": 2.6245060074119078,
+    "acf_lag1": 0.7110863920139047,
+    "dep_w_pred": 2.540249903899896,
+    "dep_w_measured": 2.7560783158218216
+   },
+   {
+    "env": "webshop",
+    "rho_llm": 0.9,
+    "delta_s": 3.0553403870455242,
+    "acf_lag1": 0.8865315711819354,
+    "dep_w_pred": 3.104164110924979,
+    "dep_w_measured": 3.189331470648357
+   },
+   {
+    "env": "kg",
+    "rho_llm": 0.5,
+    "delta_s": 2.6229842279002265,
+    "acf_lag1": 0.21300121873313632,
+    "dep_w_pred": 1.5226744603256839,
+    "dep_w_measured": 5.7282656515460815
+   },
+   {
+    "env": "kg",
+    "rho_llm": 0.8,
+    "delta_s": 2.8498265128339497,
+    "acf_lag1": 0.7214149813325694,
+    "dep_w_pred": 5.210474123716287,
+    "dep_w_measured": 10.368104312701352
+   },
+   {
+    "env": "kg",
+    "rho_llm": 0.9,
+    "delta_s": 3.3439469964925053,
+    "acf_lag1": 0.8903643534817769,
+    "dep_w_pred": 9.01821409353669,
+    "dep_w_measured": 12.225713895334994
+   },
+   {
+    "env": "mixed",
+    "rho_llm": 0.5,
+    "delta_s": 2.4072182726292803,
+    "acf_lag1": 0.19550698481546705,
+    "dep_w_pred": 1.261915421175925,
+    "dep_w_measured": 1.8051431621375076
+   },
+   {
+    "env": "mixed",
+    "rho_llm": 0.8,
+    "delta_s": 2.695105296885367,
+    "acf_lag1": 0.7010551612456224,
+    "dep_w_pred": 2.277110504368085,
+    "dep_w_measured": 2.906035973612657
+   },
+   {
+    "env": "mixed",
+    "rho_llm": 0.9,
+    "delta_s": 3.3221994937993333,
+    "acf_lag1": 0.8759010421032977,
+    "dep_w_pred": 2.9023571418541434,
+    "dep_w_measured": 3.3001340581992946
+   }
+  ]
+ }
+}

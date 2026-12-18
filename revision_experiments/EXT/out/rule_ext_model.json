@@ -1,0 +1,111 @@
+{
+ "experiment": "rule_ext_model",
+ "command": ".venv/Scripts/python.exe ../EXT/rule_ext_model.py",
+ "created_utc": "2026-12-15T18:18:10Z",
+ "elapsed_seconds": 44.52,
+ "params": {
+  "tolerance": 0.2,
+  "threshold": 0.95,
+  "design": "Total error of the extended model on the rule replays (no new replays).\n\nFor the pooled AgentInstruct workload (one service class per environment) and SWE-Gym (both models; run-level\nfactor, and classes = models with run factor), the extended model's p99 at each (workload, rho_L) rate of\nrule_arrival_error.json is compared with the stored replays driven by the 35 real arrival hours and with the\nPoisson replay. KG is left out: its run factor is tau2 = 0.002 and it pools no classes, so its extended model\nequals the corrected model.\n\nRun (from revision_experiments/_repo):  .venv/Scripts/python.exe ../EXT/rule_ext_model.py\n"
+ },
+ "environment": {
+  "python": "3.12.15",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 181 Stepping 0, GenuineIntel"
+ },
+ "results": {
+  "pooled": {
+   "class": {
+    "poisson_error_p99": {
+     "0.7": -0.08620050873792295,
+     "0.8": -0.11814264621921033
+    },
+    "bands": {
+     "below": {
+      "n": 40,
+      "within_tol": 31,
+      "under": 40,
+      "min": -0.2889299322358002,
+      "max": -0.030913390168908372
+     },
+     "between": {
+      "n": 9,
+      "within_tol": 2,
+      "under": 9,
+      "min": -0.499557145623419,
+      "max": -0.17079372485915467
+     },
+     "above": {
+      "n": 21,
+      "within_tol": 0,
+      "under": 21,
+      "min": -0.9249849094993705,
+      "max": -0.2820311768919552
+     }
+    }
+   }
+  },
+  "swegym": {
+   "run": {
+    "poisson_error_p99": {
+     "0.7": -0.025701813622559966,
+     "0.8": -0.12258209118511043
+    },
+    "bands": {
+     "below": {
+      "n": 40,
+      "within_tol": 39,
+      "under": 23,
+      "min": -0.4790631471548742,
+      "max": 0.08127090633783984
+     },
+     "between": {
+      "n": 9,
+      "within_tol": 4,
+      "under": 9,
+      "min": -0.4618518874934878,
+      "max": -0.09932319538067325
+     },
+     "above": {
+      "n": 21,
+      "within_tol": 1,
+      "under": 21,
+      "min": -0.9213004702783335,
+      "max": -0.14047484416147005
+     }
+    }
+   },
+   "class+run": {
+    "poisson_error_p99": {
+     "0.7": -0.009489743639219506,
+     "0.8": -0.11090767140868274
+    },
+    "bands": {
+     "below": {
+      "n": 40,
+      "within_tol": 39,
+      "under": 21,
+      "min": -0.4721318599814228,
+      "max": 0.09926297473086043
+     },
+     "between": {
+      "n": 9,
+      "within_tol": 5,
+      "under": 9,
+      "min": -0.4546915971641292,
+      "max": -0.08733930606820195
+     },
+     "above": {
+      "n": 21,
+      "within_tol": 1,
+      "under": 21,
+      "min": -0.9202533394448414,
+      "max": -0.12903849510038035
+     }
+    }
+   }
+  }
+ }
+}

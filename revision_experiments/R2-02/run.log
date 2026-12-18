@@ -1,0 +1,5 @@
+all {'A_resolved_only': (19.25, 12.11, 1.0, 8), 'B_all_runs_geometric': (18.9, 12.33, 1.0, 46), 'B_all_runs_empirical': (18.9, 12.33, 1.0, 46), 'C_R_matched_geometric': (18.9, 12.33, 1.0, 100), 'C_R_matched_empirical': (18.9, 12.33, 1.0, 100), 'R0_geometric': (18.9, 12.33, 0.3425, 0), 'R0_empirical': (20.75, 11.24, 0.3219, 0)} meas 233.1
+gpt-4o {'A_resolved_only': (18.89, 13.49, 1.0, 8), 'B_all_runs_geometric': (18.55, 13.74, 1.0, 46), 'B_all_runs_empirical': (18.55, 13.74, 1.0, 46), 'C_R_matched_geometric': (18.55, 13.74, 1.0, 100), 'C_R_matched_empirical': (18.55, 13.74, 1.0, 100), 'R0_geometric': (18.55, 13.74, 0.3386, 0), 'R0_empirical': (20.11, 12.67, 0.3207, 0)} meas 254.8
+claude {'A_resolved_only': (21.52, 4.44, 0.9996, 2), 'B_all_runs_geometric': (27.97, 3.42, 0.9999, 3), 'B_all_runs_empirical': (27.97, 3.42, 0.9999, 3), 'C_R_matched_geometric': (27.97, 3.42, 1.0, 100), 'C_R_matched_empirical': (27.97, 3.42, 1.0, 100), 'R0_geometric': (27.97, 3.42, 0.4872, 0), 'R0_empirical': (39.59, 2.41, 0.4016, 0)} meas 95.6
+D held-out: -0.036987694468200924 -0.22125717885740903 0.11574113859145552
+exit 0

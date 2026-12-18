@@ -1,0 +1,105 @@
+{
+ "experiment": "across_runs",
+ "command": ".venv/Scripts/python.exe ../R3-08/across_runs.py",
+ "created_utc": "2026-12-15T13:57:44Z",
+ "elapsed_seconds": 48.91,
+ "params": {
+  "specs": [
+   [
+    "gpt-4o",
+    0.5
+   ],
+   [
+    "gpt-4o",
+    0.8
+   ],
+   [
+    "claude",
+    0.5
+   ],
+   [
+    "claude",
+    0.8
+   ]
+  ]
+ },
+ "environment": {
+  "python": "3.12.15",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 181 Stepping 0, GenuineIntel"
+ },
+ "results": {
+  "rows": [
+   {
+    "kind": "swegym",
+    "env": "gpt-4o",
+    "rho_llm": 0.5,
+    "counterfactual": "draw service times from the pooled distribution of all attempts",
+    "model_p99": 433.6,
+    "replay_p99": [
+     551.1179723734869,
+     21.642299890500855
+    ],
+    "counterfactual_p99": [
+     353.3001441689726,
+     27.00582480050078
+    ],
+    "error_vs_replay": -0.21323560156707455,
+    "error_vs_counterfactual": 0.22728509216974002
+   },
+   {
+    "kind": "swegym",
+    "env": "gpt-4o",
+    "rho_llm": 0.8,
+    "counterfactual": "draw service times from the pooled distribution of all attempts",
+    "model_p99": 516.5,
+    "replay_p99": [
+     643.8539041580503,
+     195.06093745405278
+    ],
+    "counterfactual_p99": [
+     543.0664335660548,
+     144.0629374629142
+    ],
+    "error_vs_replay": -0.19779938171624112,
+    "error_vs_counterfactual": -0.048919306965090614
+   },
+   {
+    "kind": "swegym",
+    "env": "claude",
+    "rho_llm": 0.5,
+    "counterfactual": "draw service times from the pooled distribution of all attempts",
+    "model_p99": 644.2,
+    "replay_p99": [
+     796.5985301139744,
+     14.828570001828407
+    ],
+    "counterfactual_p99": [
+     606.8226037606709,
+     9.459067624585781
+    ],
+    "error_vs_replay": -0.19131158840095996,
+    "error_vs_counterfactual": 0.06159526030785556
+   },
+   {
+    "kind": "swegym",
+    "env": "claude",
+    "rho_llm": 0.8,
+    "counterfactual": "draw service times from the pooled distribution of all attempts",
+    "model_p99": 770.9000000000001,
+    "replay_p99": [
+     1001.1392016806058,
+     195.63792144154166
+    ],
+    "counterfactual_p99": [
+     1079.8777147322683,
+     259.92079882754285
+    ],
+    "error_vs_replay": -0.2299772112550429,
+    "error_vs_counterfactual": -0.2861228734670873
+   }
+  ]
+ }
+}

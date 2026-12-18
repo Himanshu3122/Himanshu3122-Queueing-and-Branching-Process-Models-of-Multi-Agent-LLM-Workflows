@@ -1,0 +1,93 @@
+{
+ "swegym_all_runs_steps": {
+  "mean": 16.984145334434352,
+  "var": 190.21877732938648,
+  "geometric_var": 271.47704740675385,
+  "var_ratio_to_geometric": 0.7006808831406725,
+  "p99": 49.460000000000036,
+  "geometric_p99": 76.0,
+  "ks_distance_to_geometric": 0.11412505852893591,
+  "min": 2,
+  "max": 50
+ },
+ "failures": {
+  "AgentInstruct OS (action errors)": {
+   "p": 0.02663115845539281,
+   "fail_after_fail": [
+    4,
+    20
+   ],
+   "fail_after_ok": [
+    10,
+    536
+   ],
+   "odds_ratio": 13.15,
+   "fisher_p": 0.0009732316430722355
+  },
+  "AgentInstruct DB (action errors)": {
+   "p": 0.028854824165915238,
+   "fail_after_fail": [
+    13,
+    32
+   ],
+   "fail_after_ok": [
+    0,
+    539
+   ],
+   "odds_ratio": Infinity,
+   "fisher_p": 3.61885441012018e-18
+  },
+  "AgentInstruct KG (action errors)": {
+   "p": 0.06858650252802814,
+   "fail_after_fail": [
+    215,
+    312
+   ],
+   "fail_after_ok": [
+    97,
+    3913
+   ],
+   "odds_ratio": 87.19736422574131,
+   "fisher_p": 6.703934715933408e-204
+  },
+  "SWE-Gym (tool-usage errors)": {
+   "p": 0.10153676798210744,
+   "fail_after_fail": [
+    3013,
+    11622
+   ],
+   "fail_after_ok": [
+    7330,
+    96784
+   ],
+   "odds_ratio": 4.27112433655125,
+   "fisher_p": 0.0
+  },
+  "SWE-Gym (incl.\\ non-zero exits)": {
+   "p": 0.18535571067874648,
+   "fail_after_fail": [
+    4121,
+    21216
+   ],
+   "fail_after_ok": [
+    15816,
+    87190
+   ],
+   "odds_ratio": 1.0878697223392204,
+   "fisher_p": 1.6470709785007058e-05
+  },
+  "Who\\&When CaptainAgent (code exec.)": {
+   "p": 0.3813559322033898,
+   "fail_after_fail": [
+    16,
+    60
+   ],
+   "fail_after_ok": [
+    23,
+    75
+   ],
+   "odds_ratio": 0.8221343873517787,
+   "fisher_p": 0.7033871189484515
+  }
+ }
+}

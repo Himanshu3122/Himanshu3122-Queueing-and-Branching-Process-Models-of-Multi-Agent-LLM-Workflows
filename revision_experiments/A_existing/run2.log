@@ -1,0 +1,86 @@
+{
+ "aic_counts": {
+  "groups": 20,
+  "lognormal": 17,
+  "lognormal_measured": 7,
+  "measured": 9
+ },
+ "rule_predictors": {
+  "rho_x_peak": {
+   "rho": -0.9047619047619048,
+   "p": 3.915936939748189e-11,
+   "n": 28
+  },
+  "peak_only": {
+   "rho": -0.6657538997639557,
+   "p": 0.0001104047526934486,
+   "n": 28
+  },
+  "surge_share_only": {
+   "rho": -0.5690222626358536,
+   "p": 0.001578159378090237,
+   "n": 28
+  },
+  "rho_only": {
+   "rho": -0.618984460590173,
+   "p": 0.00044537495239604957,
+   "n": 28
+  },
+  "rho_x_peak_at_0.7_only": {
+   "rho": -0.8505494505494505,
+   "p": 0.00011565615890988969,
+   "n": 14
+  },
+  "rho_x_peak_at_0.8_only": {
+   "rho": -0.8725274725274725,
+   "p": 4.680621207250763e-05,
+   "n": 14
+  },
+  "rho_x_peak_code_only": {
+   "rho": -0.9516483516483516,
+   "p": 1.6616136985679422e-07,
+   "n": 14
+  },
+  "rho_x_peak_conversation_only": {
+   "rho": -0.7978021978021977,
+   "p": 0.0006282758224581754,
+   "n": 14
+  },
+  "rho_x_peak_hour_means": {
+   "rho": -0.8725274725274725,
+   "p": 4.680621207250763e-05,
+   "n": 14
+  },
+  "hour_permutation_pvalue": 9.99950002499875e-05
+ },
+ "replay_ci_halfwidth_rel_range": [
+  0.006976423068442594,
+  0.33052013055001067
+ ],
+ "mooncake_max_abs_mean_error_upto_0.8": 0.1416870203143219,
+ "rule_replay_ci_rel_range": [
+  0.03013192266425351,
+  0.9877862179839404
+ ]
+}
+{
+ "tau_range": [
+  0.9897864438254409,
+  0.9919006888199228
+ ],
+ "points_below": 21,
+ "below_within_20pct": 20,
+ "points_above": 7,
+ "above_within_20pct": 1
+}
+{'tau_range': [0.7703225630016545, 0.7920268550616525], 'points_below': 1, 'below_within': 0, 'points_above': 27, 'above_within': 13}
+{
+ "p_strict": 0.07925925925925927,
+ "R_max_observed": 8,
+ "n_bar": 17.720977596741346,
+ "model_success_prob": 0.9999999978125519,
+ "model_calls_per_success": 19.246435845213853,
+ "measured_success_prob": 0.08109000825763832,
+ "measured_calls_per_success": 233.11812627291243,
+ "cost_understatement_factor": 12.11227513227513
+}

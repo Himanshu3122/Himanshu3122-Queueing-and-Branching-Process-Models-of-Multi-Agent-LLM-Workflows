@@ -1,0 +1,149 @@
+db 0.5 {'rho_llm': 0.5, 'rate': 0.69, 'delta_s': 3.848, 'tau_s': 2.968, 'mean_service_s': 2.812, 'ca2_delta': 1.148, 'ca2_tau': 1.075}
+db 0.8 {'rho_llm': 0.8, 'rate': 1.104, 'delta_s': 4.517, 'tau_s': 18.11, 'mean_service_s': 2.812, 'ca2_delta': 1.195, 'ca2_tau': 1.802}
+webshop 0.5 {'rho_llm': 0.5, 'rate': 0.768, 'delta_s': 2.427, 'tau_s': 1.494, 'mean_service_s': 1.416, 'ca2_delta': 1.232, 'ca2_tau': 1.005}
+db 0.9 {'rho_llm': 0.9, 'rate': 1.242, 'delta_s': 5.974, 'tau_s': 69.986, 'mean_service_s': 2.812, 'ca2_delta': 1.318, 'ca2_tau': 2.046}
+os 0.5 {'rho_llm': 0.5, 'rate': 0.604, 'delta_s': 2.733, 'tau_s': 1.814, 'mean_service_s': 1.718, 'ca2_delta': 1.201, 'ca2_tau': 1.028}
+mixed 0.5 {'rho_llm': 0.5, 'rate': 0.41, 'delta_s': 2.407, 'tau_s': 1.469, 'mean_service_s': 1.392, 'ca2_delta': 1.435, 'ca2_tau': 1.127}
+webshop 0.8 {'rho_llm': 0.8, 'rate': 1.229, 'delta_s': 2.625, 'tau_s': 9.119, 'mean_service_s': 1.416, 'ca2_delta': 1.289, 'ca2_tau': 2.594}
+os 0.8 {'rho_llm': 0.8, 'rate': 0.967, 'delta_s': 3.002, 'tau_s': 11.067, 'mean_service_s': 1.718, 'ca2_delta': 1.265, 'ca2_tau': 2.672}
+webshop 0.9 {'rho_llm': 0.9, 'rate': 1.382, 'delta_s': 3.055, 'tau_s': 35.24, 'mean_service_s': 1.416, 'ca2_delta': 1.408, 'ca2_tau': 3.474}
+os 0.9 {'rho_llm': 0.9, 'rate': 1.088, 'delta_s': 3.588, 'tau_s': 42.768, 'mean_service_s': 1.718, 'ca2_delta': 1.407, 'ca2_tau': 3.872}
+kg 0.5 {'rho_llm': 0.5, 'rate': 0.177, 'delta_s': 2.623, 'tau_s': 1.7, 'mean_service_s': 1.611, 'ca2_delta': 1.38, 'ca2_tau': 1.066}
+alfworld 0.5 {'rho_llm': 0.5, 'rate': 0.387, 'delta_s': 1.771, 'tau_s': 0.807, 'mean_service_s': 0.764, 'ca2_delta': 1.505, 'ca2_tau': 1.039}
+mixed 0.8 {'rho_llm': 0.8, 'rate': 0.655, 'delta_s': 2.695, 'tau_s': 8.962, 'mean_service_s': 1.392, 'ca2_delta': 1.544, 'ca2_tau': 3.706}
+mixed 0.9 {'rho_llm': 0.9, 'rate': 0.737, 'delta_s': 3.322, 'tau_s': 34.633, 'mean_service_s': 1.392, 'ca2_delta': 1.789, 'ca2_tau': 8.479}
+kg 0.8 {'rho_llm': 0.8, 'rate': 0.283, 'delta_s': 2.85, 'tau_s': 10.373, 'mean_service_s': 1.611, 'ca2_delta': 1.471, 'ca2_tau': 4.141}
+swegym/gpt-4o 0.5 {'rho_llm': 0.5, 'rate': 0.035, 'delta_s': 7.244, 'tau_s': 6.507, 'mean_service_s': 6.166, 'ca2_delta': 1.686, 'ca2_tau': 1.594}
+alfworld 0.8 {'rho_llm': 0.8, 'rate': 0.619, 'delta_s': 1.903, 'tau_s': 4.922, 'mean_service_s': 0.764, 'ca2_delta': 1.574, 'ca2_tau': 3.154}
+swegym/all 0.5 {'rho_llm': 0.5, 'rate': 0.033, 'delta_s': 7.436, 'tau_s': 6.706, 'mean_service_s': 6.354, 'ca2_delta': 1.695, 'ca2_tau': 1.6}
+kg 0.9 {'rho_llm': 0.9, 'rate': 0.318, 'delta_s': 3.344, 'tau_s': 40.086, 'mean_service_s': 1.611, 'ca2_delta': 1.65, 'ca2_tau': 10.187}
+swegym/claude 0.5 {'rho_llm': 0.5, 'rate': 0.015, 'delta_s': 10.649, 'tau_s': 10.054, 'mean_service_s': 9.526, 'ca2_delta': 1.644, 'ca2_tau': 1.584}
+alfworld 0.9 {'rho_llm': 0.9, 'rate': 0.697, 'delta_s': 2.191, 'tau_s': 19.022, 'mean_service_s': 0.764, 'ca2_delta': 1.729, 'ca2_tau': 8.569}
+swegym/gpt-4o 0.8 {'rho_llm': 0.8, 'rate': 0.056, 'delta_s': 8.688, 'tau_s': 39.709, 'mean_service_s': 6.166, 'ca2_delta': 1.877, 'ca2_tau': 5.447}
+swegym/all 0.8 {'rho_llm': 0.8, 'rate': 0.053, 'delta_s': 8.948, 'tau_s': 40.92, 'mean_service_s': 6.354, 'ca2_delta': 1.892, 'ca2_tau': 5.555}
+swegym/gpt-4o 0.9 {'rho_llm': 0.9, 'rate': 0.063, 'delta_s': 11.833, 'tau_s': 153.454, 'mean_service_s': 6.166, 'ca2_delta': 2.277, 'ca2_tau': 14.48}
+swegym/claude 0.8 {'rho_llm': 0.8, 'rate': 0.024, 'delta_s': 12.91, 'tau_s': 61.35, 'mean_service_s': 9.526, 'ca2_delta': 1.886, 'ca2_tau': 6.513}
+swegym/all 0.9 {'rho_llm': 0.9, 'rate': 0.06, 'delta_s': 12.242, 'tau_s': 158.134, 'mean_service_s': 6.354, 'ca2_delta': 2.314, 'ca2_tau': 14.731}
+swegym/claude 0.9 {'rho_llm': 0.9, 'rate': 0.027, 'delta_s': 17.833, 'tau_s': 237.086, 'mean_service_s': 9.526, 'ca2_delta': 2.403, 'ca2_tau': 16.804}
+{
+ "os": [
+  {
+   "rho_llm": 0.5,
+   "needed": 1.6942007248856412,
+   "delta": 1.2013130878295684,
+   "tau": 1.02774259829595
+  },
+  {
+   "rho_llm": 0.8,
+   "needed": 1.671787823952889,
+   "delta": 1.2650730132556092,
+   "tau": 2.672303597045109
+  },
+  {
+   "rho_llm": 0.9,
+   "needed": 1.7863869767076248,
+   "delta": 1.4072961056945084,
+   "tau": 3.871764174953648
+  }
+ ],
+ "db": [
+  {
+   "rho_llm": 0.5,
+   "needed": 1.3112492944320868,
+   "delta": 1.1484010719721192,
+   "tau": 1.0753151770560816
+  },
+  {
+   "rho_llm": 0.8,
+   "needed": 1.4151467947730243,
+   "delta": 1.1952143762166971,
+   "tau": 1.8019079282467627
+  },
+  {
+   "rho_llm": 0.9,
+   "needed": 1.464645861247316,
+   "delta": 1.3179942494213535,
+   "tau": 2.0463029561638244
+  }
+ ],
+ "alfworld": [
+  {
+   "rho_llm": 0.5,
+   "needed": 1.4789597552475142,
+   "delta": 1.5052918185640822,
+   "tau": 1.0391125225089133
+  },
+  {
+   "rho_llm": 0.8,
+   "needed": 1.5711093605423043,
+   "delta": 1.5738010961767532,
+   "tau": 3.1535756672370185
+  },
+  {
+   "rho_llm": 0.9,
+   "needed": 1.6631873201450433,
+   "delta": 1.728764602465815,
+   "tau": 8.56928704622881
+  }
+ ],
+ "webshop": [
+  {
+   "rho_llm": 0.5,
+   "needed": 1.639706860811002,
+   "delta": 1.2322260795504034,
+   "tau": 1.0050912374004568
+  },
+  {
+   "rho_llm": 0.8,
+   "needed": 1.6274352121037905,
+   "delta": 1.2888069286095272,
+   "tau": 2.5938684073425424
+  },
+  {
+   "rho_llm": 0.9,
+   "needed": 1.6587229745431564,
+   "delta": 1.4075652411333843,
+   "tau": 3.474245498165915
+  }
+ ],
+ "kg": [
+  {
+   "rho_llm": 0.5,
+   "needed": 1.7573524686887836,
+   "delta": 1.3802168938763808,
+   "tau": 1.0659784004163577
+  },
+  {
+   "rho_llm": 0.8,
+   "needed": 1.789662554439305,
+   "delta": 1.4705196808505019,
+   "tau": 4.141318936308373
+  },
+  {
+   "rho_llm": 0.9,
+   "needed": 1.8232338782227746,
+   "delta": 1.6496234687534073,
+   "tau": 10.186740302037837
+  }
+ ],
+ "mixed": [
+  {
+   "rho_llm": 0.5,
+   "needed": 1.3700062978208503,
+   "delta": 1.4350507800899694,
+   "tau": 1.1274216662148715
+  },
+  {
+   "rho_llm": 0.8,
+   "needed": 1.3206310906972485,
+   "delta": 1.5442713586705727,
+   "tau": 3.706063336387282
+  },
+  {
+   "rho_llm": 0.9,
+   "needed": 1.3146719400949167,
+   "delta": 1.7887734962535644,
+   "tau": 8.479183418954774
+  }
+ ]
+}
