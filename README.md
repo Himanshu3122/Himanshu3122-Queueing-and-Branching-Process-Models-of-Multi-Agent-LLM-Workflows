@@ -4,7 +4,7 @@
 
 <br />
 
-[![CI](https://img.shields.io/github/actions/workflow/status/Himanshu3122/Queueing-and-Branching-Process-Models-of-Multi-Agent-LLM-Workflows/ci.yml?style=for-the-badge&logo=githubactions&logoColor=white&label=CI)](.github/workflows/ci.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/Himanshu3122/Himanshu3122-Queueing-and-Branching-Process-Models-of-Multi-Agent-LLM-Workflows/ci.yml?style=for-the-badge&logo=githubactions&logoColor=white&label=CI)](.github/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/downloads/)
 [![Tests 83 Passing](https://img.shields.io/badge/Tests-83%20Passing-10B981?style=for-the-badge&logo=pytest&logoColor=white)](#development)
 [![License: MIT](https://img.shields.io/badge/License-MIT-6366F1?style=for-the-badge&logo=opensourceinitiative&logoColor=white)](LICENSE)
@@ -179,7 +179,7 @@ Further design notes: [docs/architecture.md](docs/architecture.md).
 <summary><strong>🐧 Linux / macOS Setup</strong></summary>
 
 ```bash
-git clone https://github.com/Himanshu3122/Queueing-and-Branching-Process-Models-of-Multi-Agent-LLM-Workflows.git agentq
+git clone https://github.com/Himanshu3122/Himanshu3122-Queueing-and-Branching-Process-Models-of-Multi-Agent-LLM-Workflows.git agentq
 cd agentq
 python3 -m venv .venv
 source .venv/bin/activate
@@ -198,7 +198,7 @@ pip install -e ".[api,dev,real]"  # + real-dataset loaders (pyarrow, tiktoken, p
 <summary><strong>🪟 Windows (PowerShell) Setup</strong></summary>
 
 ```powershell
-git clone https://github.com/Himanshu3122/Queueing-and-Branching-Process-Models-of-Multi-Agent-LLM-Workflows.git agentq
+git clone https://github.com/Himanshu3122/Himanshu3122-Queueing-and-Branching-Process-Models-of-Multi-Agent-LLM-Workflows.git agentq
 cd agentq
 python -m venv .venv
 .venv\Scripts\Activate.ps1
@@ -558,7 +558,7 @@ If you use `agentq` in academic research or capacity benchmarks, please cite:
   author  = {Author Name},
   journal = {Manuscript},
   year    = {2026},
-  note    = {Reference implementation available at https://github.com/Himanshu3122/Queueing-and-Branching-Process-Models-of-Multi-Agent-LLM-Workflows}
+  note    = {Reference implementation available at https://github.com/Himanshu3122/Himanshu3122-Queueing-and-Branching-Process-Models-of-Multi-Agent-LLM-Workflows}
 }
 ```
 
