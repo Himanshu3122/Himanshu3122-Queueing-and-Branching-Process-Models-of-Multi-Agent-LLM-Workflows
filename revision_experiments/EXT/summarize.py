@@ -28,7 +28,7 @@ def pc(x) -> str:
     if x is None:
         return "--"
     v = round(100 * x)
-    return "0" if v == 0 else (f"$-${-v}" if v < 0 else f"+{v}")
+    return "0" if v == 0 else (f"$-${-v:,}" if v < 0 else f"+{v:,}")
 
 
 def write(name, text):

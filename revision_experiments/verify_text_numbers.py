@@ -166,7 +166,7 @@ checks.append(("heldout three", f"the three others overestimate p99 by {100*min(
 RS = J("EXT/out/summary.json")["rule_split"]
 aa, tt = RS["all_arrival"], RS["total"]
 assert aa["above"]["n"] == 63 and aa["above"]["under"] == 0 and all(tt[w]["above"]["under"] == tt[w]["above"]["n"] == 21 for w in tt)
-checks.append(("abstract rule", f"at 1.0 or more they raised replayed p99 at all {aa['above']['n']} points, and below 0.95 they changed it by at most 20\\% at {aa['below']['within_tol']} of {aa['below']['n']}"))
+checks.append(("abstract rule", f"at 1.0 or more they raised replayed p99 at all {aa['above']['n']} points, and below 0.95 changed it by at most 20\\% at {aa['below']['within_tol']} of {aa['below']['n']}"))
 checks.append(("rule arr above", f"real arrivals raised the replayed p99 in all {aa['above']['n']} points, by {u(aa['above']['min'])}\\% to {u(aa['above']['max']):s}\\%".replace("1880", "1,880")))
 checks.append(("rule arr below", f"the arrival error was within $\\pm20$\\% in {aa['below']['within_tol']} of {aa['below']['n']} points (${s(aa['below']['min'])}$\\% to ${s(aa['below']['max'])}$\\%)"))
 sp = RS["spearman_arrival"].values()
@@ -276,7 +276,7 @@ checks.append(("wait needed", f"reproduce the replayed mean wait is {min(x['ca2_
 checks.append(("wait batch", f"({min(x['batch'] for x in allr):.1f} to {max(x['batch'] for x in allr):.1f})"))
 checks.append(("wait batch err", f"overestimates p99 by up to {u(max(x['err']['ca2_batch'] for x in allr))}\\%"))
 s9 = [W[e]['0.9'] for e in SINGLE]
-checks.append(("wait oracle", f"moves from ${s(max(x['err']['ca2_1'] for x in s9))}$\\% to ${s(min(x['err']['ca2_1'] for x in s9))}$\\% to between ${s(max(x['err']['ca2_needed'] for x in s9))}$\\% and ${s(min(x['err']['ca2_needed'] for x in s9))}$\\%"))
+checks.append(("wait oracle", f"is ${s(min(x['err']['ca2_needed'] for x in s9))}$\\% to ${s(max(x['err']['ca2_needed'] for x in s9))}$\\% instead of ${s(min(x['err']['ca2_1'] for x in s9))}$\\% to ${s(max(x['err']['ca2_1'] for x in s9))}$\\%"))
 checks.append(("wait dep", f"is {min(x['dep_w'] for x in hi):.1f} to {max(x['dep_w'] for x in hi):.1f} at $\\rho_L\\ge0.8$, and the p99 of a task's total wait is {min(x['twp_ratio'] for x in hi):.1f} to {max(x['twp_ratio'] for x in hi):.1f} times"))
 assert max(SINGLE, key=lambda e: W[e]['0.9']['dep_w']) == "kg" == min(SINGLE, key=lambda e: W[e]['0.9']['err']['ca2_1'])
 CT = E["capacity_tally"]
@@ -311,16 +311,18 @@ k9 = [f"{e}/0.9" for e in SINGLE]
 k8 = [f"{e}/0.8" for e in SINGLE]
 def between(lo, hi):
     return f"between ${s(lo)}$\\% and ${s(hi)}$\\%"
+def to_(lo, hi):
+    return f"${s(lo)}$\\% to ${s(hi)}$\\%"
 def fromto(lo, hi):
     return f"from ${s(lo)}$\\% to ${s(hi)}$\\%"
 b9, c9 = rng_(k9, "base"), rng_(k9, "corr")
 hb9, hc9 = rng_(k9, "h_base"), rng_(k9, "h_corr")
 b8, c8, hc8 = rng_(k8, "base"), rng_(k8, "corr"), rng_(k8, "h_corr")
 r1b9, r1c9 = rng_(k9, "r1_base"), rng_(k9, "r1_corr")
-checks.append(("cong 0.9 in", f"{fromto(*b9)} to {between(*c9)} in sample"))
-checks.append(("cong 0.9 held", f"{fromto(*hb9)} to {between(*hc9)} as held-out means"))
-checks.append(("cong 0.8", f"{fromto(*b8)} to {between(*c8)} in sample, and to {between(*hc8)} held out"))
-checks.append(("cong ref1", f"{fromto(*r1b9)} to {between(*r1c9)}"))
+checks.append(("cong 0.9 in", f"is {to_(*c9)} with the correction instead of {to_(*b9)} in sample"))
+checks.append(("cong 0.9 held", f"and {to_(*hc9)} instead of {to_(*hb9)} as held-out means"))
+checks.append(("cong 0.8", f"it is {to_(*c8)} instead of {to_(*b8)} in sample, and {to_(*hc8)} held out"))
+checks.append(("cong ref1", f"is {to_(*r1c9)} instead of {to_(*r1b9)}"))
 checks.append(("cong db", f"is now overestimated (${s(CG['db/0.9']['corr'])}$\\%)"))
 checks.append(("cong kg alf", f"keep the largest underestimates (${s(CG['kg/0.9']['corr'])}$\\% and ${s(CG['alfworld/0.9']['corr'])}$\\%)"))
 assert sorted(SINGLE, key=lambda e: CG[f"{e}/0.9"]["corr"])[:2] == ["kg", "alfworld"]
@@ -348,7 +350,7 @@ assert [C["mixed"][f]["corr"] for f in ("1.1", "1.25")] == [9, 8]
 checks.append(("cap corr", "chooses the replay's pool size in 5 of the 10 single-environment cases, one server fewer in 4 and one more in one (OS at 1.10 times)"))
 checks.append(("cap corr pooled", "it chooses the replay's 9 and 8 servers. It is thus never more than one server off in the 12 cases"))
 checks.append(("abs cong", f"(${s(c9[0])}$\\% to ${s(c9[1])}$\\% with a parameter-free correction)"))
-checks.append(("concl cong", f"{fromto(*b9)} to {between(*c9)} with $c_{{a,L}}^2=1$, and to between"))
+checks.append(("concl cong", f"p99 error at utilization 0.9 is {to_(*b9)}. Correlating the waits through the autocorrelation of the M/M/$k$ queue, without a fitted parameter, gives {to_(*c9)} with $c_{{a,L}}^2=1$, and "))
 
 
 # ---- multi-tenant shared pool (EXT/multitenant.py, multitenant_reweight.py, multitenant_seeds.py)
@@ -504,7 +506,7 @@ cl = [lv["err"][r]["ld_little+class"]["p99"] / 100 for n in ("ai7b", "ai3b") for
 assert len(cl) == 12
 w20 = sum(abs(x) <= 0.20 for x in cl)
 for txt in (f"predicted p99 within ${s(min(cl))}$\\% to ${s(max(cl))}$\\% at all twelve",
-            f"within 20\\% at {w20} of them", f"its p99 errors were ${s(min(cl))}$\\% to ${s(max(cl))}$\\%", f"this variant predicted p99 within ${s(min(cl))}$\\% to ${s(max(cl))}$\\%"):
+            f"within 20\\% at {w20} of them", f"it had p99 errors of ${s(min(cl))}$\\% to ${s(max(cl))}$\\%", f"it predicted p99 within ${s(min(cl))}$\\% to ${s(max(cl))}$\\%"):
     checks.append(("gpu2 class p99", txt))
 b3 = [lv["err"]["rep0"]["ld_little+class"]["p99"] / 100 for lv in G2["ai3b"]["levels"]]
 checks.append(("gpu2 3b", f"For the 3B model the error was ${s(min(b3))}$\\% to ${s(max(b3))}$\\% at all four loads"))
