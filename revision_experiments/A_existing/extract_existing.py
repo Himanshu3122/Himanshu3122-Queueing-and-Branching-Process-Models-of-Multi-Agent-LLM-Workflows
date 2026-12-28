@@ -92,7 +92,7 @@ summary["replay_ci_halfwidth_rel_max_le08"] = max(ci_le08)
     HEAD
     + r"""\begin{table}[!htbp]
 \centering\small
-\caption{Decomposition of the p99 error of Table~\ref{tab:replay} into the approximation error (model against the simulation under its own assumptions, reference~1) and the workflow-structure error (reference~1 against the replay with Poisson arrivals, reference~2), as approximation~/~structure in \%. The two compose multiplicatively, $(1+e_{\mathrm{total}})=(1+e_{\mathrm{approx}})(1+e_{\mathrm{struct}})$. The 95\% confidence half-width of the replayed p99 over seeds is between """
+\caption{Decomposition of the p99 error of Table~\ref{tab:replay} into the approximation error (model against the simulation under the model's own assumptions, reference~1) and the workflow-structure error (reference~1 against the replay with Poisson arrivals, reference~2), as approximation~/~structure in \%. The two compose multiplicatively, $(1+e_{\mathrm{total}})=(1+e_{\mathrm{approx}})(1+e_{\mathrm{struct}})$. The 95\% confidence half-width of the replayed p99 over seeds is between """
     + f"{100*min(ci):.1f}\\% and {100*max(ci_le08):.1f}\\% of its value at $\\rho_L\\le0.8$ and up to {100*max(ci):.0f}\\% at $\\rho_L=0.9$"
     + r""" (4 seeds).}\label{tab:decomp}
 \begin{adjustbox}{max width=\linewidth}
@@ -268,7 +268,7 @@ summary["fanout_variant_names"] = variants
 for key, e in fo_sum.items():
     reg, u = key.split("|")
     law, regime = reg.split("/")
-    fo_rows.append(f"{'BFCL-Live all' if law=='live_all' else 'BFCL-Live parallel'} & {regime.replace('_','-')} & {u} & "
+    fo_rows.append(f"{'BFCL-Live all' if law=='live_all' else 'BFCL-Live parallel'} & {regime.replace('_','-').replace('llm', 'LLM')} & {u} & "
                    + " & ".join(pct(e[k], nd=1) for k in variants) + r" \\")
 (GEN / "rev_tab_fanout.tex").write_text(
     HEAD
@@ -416,10 +416,10 @@ pr = pred
     HEAD
     + r"""\begin{table}[!htbp]
 \centering\small
-\caption{Planning rule diagnostics (geometric step law, pooled workload, Azure 2024 hours). Spearman correlation of each predictor with the p99 error. The hour-permutation P-value permutes whole hours, which keeps the dependence between the two points of one hour.}\label{tab:rule}
+\caption{Screening rule diagnostics (geometric step law, pooled workload, Azure 2024 hours). Spearman correlation of each quantity with the p99 error. The hour-permutation P-value permutes whole hours, which keeps the dependence between the two points of one hour.}\label{tab:rule}
 \begin{tabular}{lrrr}
 \toprule
-Predictor or subset & Spearman & P-value & $n$ \\
+Quantity or subset & Spearman & P-value & $n$ \\
 \midrule
 """
     + "\n".join(
@@ -427,7 +427,7 @@ Predictor or subset & Spearman & P-value & $n$ \\
         for k, lab in (
             ("rho_x_peak", r"$\rho_L\times$ peak-minute ratio (all points)"),
             ("peak_only", "Peak-minute ratio alone"),
-            ("surge_share_only", "Share of minutes above 1.25$\\times$ mean"),
+            ("surge_share_only", "Surge index"),
             ("rho_only", r"$\rho_L$ alone"),
             ("rho_x_peak_at_0.7_only", r"$\rho_L\times$ peak, $\rho_L=0.7$ only"),
             ("rho_x_peak_at_0.8_only", r"$\rho_L\times$ peak, $\rho_L=0.8$ only"),

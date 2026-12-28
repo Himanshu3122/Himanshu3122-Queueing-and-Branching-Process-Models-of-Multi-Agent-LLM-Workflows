@@ -1,0 +1,261 @@
+{
+ "experiment": "congestion_zero_check",
+ "command": ".venv/Scripts/python.exe ../EXT/congestion_zero_check.py",
+ "created_utc": "2026-12-28T15:18:06Z",
+ "elapsed_seconds": 60.49,
+ "params": {
+  "design": "Check that the congestion correction reproduces the uncorrected prediction when every r_l is 0.\n\nmmk_excess_acf is replaced by zeros, so congestion_predict runs its full path (six step-count bins, V, its\nquadratures) with no correlation. It is compared with ext_predict (the model without the correction) for the\ncorrected model in the six AgentInstruct workloads, for the class model in the pooled workload, and for the run\nfactor in DB. The run factor is integrated with the same number of nodes in both (RUN_NODES). Time grid, folding\nand loads are those of the paper's predictions. Writes out/congestion_zero_check.json.\n\nRun (from revision_experiments/_repo):  .venv/Scripts/python.exe ../EXT/congestion_zero_check.py\n"
+ },
+ "environment": {
+  "python": "3.12.15",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 181 Stepping 0, GenuineIntel"
+ },
+ "results": {
+  "rows": [
+   {
+    "env": "os",
+    "variant": "corrected",
+    "rho_llm": 0.5,
+    "rel_diff": {
+     "mean": 0.0,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   {
+    "env": "os",
+    "variant": "corrected",
+    "rho_llm": 0.8,
+    "rel_diff": {
+     "mean": 0.0,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   {
+    "env": "os",
+    "variant": "corrected",
+    "rho_llm": 0.9,
+    "rel_diff": {
+     "mean": 0.0,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   {
+    "env": "db",
+    "variant": "corrected",
+    "rho_llm": 0.5,
+    "rel_diff": {
+     "mean": 0.0,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   {
+    "env": "db",
+    "variant": "run",
+    "rho_llm": 0.5,
+    "rel_diff": {
+     "mean": 0.0,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   {
+    "env": "db",
+    "variant": "corrected",
+    "rho_llm": 0.8,
+    "rel_diff": {
+     "mean": 0.0,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   {
+    "env": "db",
+    "variant": "run",
+    "rho_llm": 0.8,
+    "rel_diff": {
+     "mean": 0.0,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   {
+    "env": "db",
+    "variant": "corrected",
+    "rho_llm": 0.9,
+    "rel_diff": {
+     "mean": 0.0,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   {
+    "env": "db",
+    "variant": "run",
+    "rho_llm": 0.9,
+    "rel_diff": {
+     "mean": 0.0,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   {
+    "env": "alfworld",
+    "variant": "corrected",
+    "rho_llm": 0.5,
+    "rel_diff": {
+     "mean": 2.220446049250313e-16,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   {
+    "env": "alfworld",
+    "variant": "corrected",
+    "rho_llm": 0.8,
+    "rel_diff": {
+     "mean": 0.0,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   {
+    "env": "alfworld",
+    "variant": "corrected",
+    "rho_llm": 0.9,
+    "rel_diff": {
+     "mean": 0.0,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   {
+    "env": "webshop",
+    "variant": "corrected",
+    "rho_llm": 0.5,
+    "rel_diff": {
+     "mean": 0.0,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   {
+    "env": "webshop",
+    "variant": "corrected",
+    "rho_llm": 0.8,
+    "rel_diff": {
+     "mean": 0.0,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   {
+    "env": "webshop",
+    "variant": "corrected",
+    "rho_llm": 0.9,
+    "rel_diff": {
+     "mean": 0.0,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   {
+    "env": "kg",
+    "variant": "corrected",
+    "rho_llm": 0.5,
+    "rel_diff": {
+     "mean": 0.0,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   {
+    "env": "kg",
+    "variant": "corrected",
+    "rho_llm": 0.8,
+    "rel_diff": {
+     "mean": 0.0,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   {
+    "env": "kg",
+    "variant": "corrected",
+    "rho_llm": 0.9,
+    "rel_diff": {
+     "mean": 0.0,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   {
+    "env": "mixed",
+    "variant": "corrected",
+    "rho_llm": 0.5,
+    "rel_diff": {
+     "mean": 0.0,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   {
+    "env": "mixed",
+    "variant": "class",
+    "rho_llm": 0.5,
+    "rel_diff": {
+     "mean": 0.0,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   {
+    "env": "mixed",
+    "variant": "corrected",
+    "rho_llm": 0.8,
+    "rel_diff": {
+     "mean": 0.0,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   {
+    "env": "mixed",
+    "variant": "class",
+    "rho_llm": 0.8,
+    "rel_diff": {
+     "mean": 0.0,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   {
+    "env": "mixed",
+    "variant": "corrected",
+    "rho_llm": 0.9,
+    "rel_diff": {
+     "mean": 2.220446049250313e-16,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   },
+   {
+    "env": "mixed",
+    "variant": "class",
+    "rho_llm": 0.9,
+    "rel_diff": {
+     "mean": 0.0,
+     "p50": 0.0,
+     "p99": 0.0
+    }
+   }
+  ],
+  "max_rel_diff": 2.220446049250313e-16
+ }
+}

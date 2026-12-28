@@ -6,7 +6,7 @@ Scripts, raw outputs and generated tables for the additional analyses in the rev
 
 | Folder | What it contains | Tables (LaTeX label) |
 |---|---|---|
-| `A_existing/` | Tables built from the stored result files in `results/real/full/`, with no new simulation; revised step-count, MAST and SWE-Gym tables | `tab:steps`, `tab:failures`, `tab:aic`, `tab:decomp`, `tab:fanout`, `tab:mooncake`, `tab:rule`, `tab:swegym-replay` |
+| `A_existing/` | Tables built from the stored result files in `results/real/full/`, with no new simulation; revised step-count, MAST and SWE-Gym tables | `tab:steps`, `tab:failures`, `tab:aic`, `tab:decomp`, `tab:fanout`, `tab:mooncake`, `tab:rule`, `tab:swegym-replay`, `tab:azure2023` |
 | `R1-01/` | Held-out evaluation on AgentInstruct (5 random 50/50 splits per workload) | `tab:heldout` |
 | `R1-02/` | Bootstrap intervals, the within-run dependence ratio and held-out splits of the MAST zero-load test | `tab:mast` |
 | `R1-04/` | Sensitivity of the p99 error to the assumed constants | `tab:sensitivity` |
@@ -17,6 +17,7 @@ Scripts, raw outputs and generated tables for the additional analyses in the rev
 | `R3-04/` | Heavy-tail test on measured service times | in the text |
 | `R3-08/` | Counterfactual replays (order, class and pooling of service times) | `tab:structure` |
 | `EXT/` | Extensions: service classes, run factor, congestion correction, arrival variability, screening rule on other workloads, capacity planning, multi-tenant pools, PSA server. See `EXT/README.md` | `tab:ext`, `tab:ext-mast`, `tab:waitdiag`, `tab:congestion`, `tab:rule-other`, `tab:capacity`, `tab:multitenant`, `tab:psa` |
+| `RV2/` | Robustness runs: 12 seeds, larger pools, added service-time noise, the congestion correction outside the calibrated setup, and the screening rule at other pool sizes | `tab:r2seeds`, `tab:r2pools`, `tab:r2noise`, `tab:r2isolated`, `tab:r2rulepools` |
 | `GPU/` | vLLM 0.15.1 load runs: run 1 on one A100 40 GB, run 2 (blind test) on one V100 32 GB. Run scripts, workloads, the fixed predictions with their SHA-256 hashes, raw results and analysis. See `GPU/RUN_ON_GPU.md` and `GPU/RUN_ON_GPU2.md` | `tab:gpu`, `tab:gpu2` |
 | `generated/` | The generated LaTeX tables, figure data and number macros (`rev_*`) as used in the manuscript | |
 

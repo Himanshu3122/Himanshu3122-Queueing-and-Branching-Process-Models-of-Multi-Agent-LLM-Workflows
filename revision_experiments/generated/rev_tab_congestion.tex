@@ -1,13 +1,13 @@
 \begin{table}[!htbp]
 \centering\footnotesize
-\caption{The task-level congestion correction: p99 error (\%) at $\rho_L=0.8$ and 0.9. Base: corrected model (empirical step law). Ext.: the extension of Section~\ref{sec:ext} that suits the workload (one class per environment for the pooled workload, the run factor for SWE-Gym; none for single environments). +Corr.: Ext.\ with correlated waits within a task (Section~\ref{sec:model}). In sample: against the Poisson replay (reference~2). Held out: mean over the held-out halves (5 for AgentInstruct, 3 for SWE-Gym), model calibrated on the other half. Ref.~1: against the simulation under the model's own assumptions.}\label{tab:congestion}
+\caption{The congestion correction: p99 error (\%) at $\rho_L=0.8$ and 0.9. Corr.: corrected model (empirical step law). Ext.: the extension of Section~\ref{sec:ext} that suits the workload (one class per environment for the pooled workload, the run factor for SWE-Gym; none for the single-environment workloads, including DB, whose run factor is not used here). +Cong.: Ext.\ with the congestion correction for correlated waits within a task (Section~\ref{sec:model}). In sample: against the Poisson replay (reference~2). Held out: mean over the held-out halves (5 for AgentInstruct, 3 for SWE-Gym), model calibrated on the other half. Ref.~1: against the simulation under the model's own assumptions.}\label{tab:congestion}
 \setlength{\tabcolsep}{3pt}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{lrrrrrrrrr}
 \toprule
  & & \multicolumn{3}{c}{In sample} & \multicolumn{3}{c}{Held out} & \multicolumn{2}{c}{Ref.~1} \\
 \cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-10}
-Workload & $\rho_L$ & Base & Ext. & +Corr. & Base & Ext. & +Corr. & Base & +Corr. \\
+Workload & $\rho_L$ & Corr. & Ext. & +Cong. & Corr. & Ext. & +Cong. & Corr. & +Cong. \\
 \midrule
 OS & 0.8 & $-$9 & -- & $-$3 & $-$17 & -- & $-$11 & $-$10 & $-$3 \\
  & 0.9 & $-$33 & -- & $-$14 & $-$48 & -- & $-$33 & $-$29 & $-$9 \\

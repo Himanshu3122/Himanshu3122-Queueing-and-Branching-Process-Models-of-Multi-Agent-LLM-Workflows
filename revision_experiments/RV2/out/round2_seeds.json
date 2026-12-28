@@ -1,0 +1,303 @@
+{
+ "experiment": "round2_seeds",
+ "command": ".venv/Scripts/python.exe ../RV2/round2.py seeds",
+ "created_utc": "2026-12-18T15:06:16Z",
+ "elapsed_seconds": 659.63,
+ "params": {
+  "n_tasks": 19366,
+  "envs": [
+   "os",
+   "db",
+   "alfworld",
+   "webshop",
+   "kg",
+   "mixed"
+  ],
+  "design": "Round-2 revision experiments (Performance Evaluation simulated review, peer-review-PEVA-2026-12-18.md).\n\nFour experiments, all on the six AgentInstruct workloads of the paper, reusing the authors' agentq code and the\nextension code of ../EXT unchanged:\n\n  seeds     (R1-05)  12 replay seeds instead of 4 at rho_L 0.8 and 0.9 (seeds 0..11; seeds 0..3 are the paper's),\n                     corrected model and corrected model + congestion correction.\n  pools     (R1-11)  larger pools: k_L in {32, 64}, k_T = 2 k_L (the paper's 8/16 ratio), rho_L 0.5/0.8/0.9,\n                     4 seeds; geometric model, corrected model, corrected + congestion correction.\n  noise     (R1-01)  LLM service times with the variability of measured response times: every token-derived\n                     service time is multiplied by an independent lognormal factor Z with E[Z] = 1, whose CV is set\n                     so that the token-derived part explains a share R2 of the variance (R2 = 0.29, BurstGPT GPT-4;\n                     R2 = 0.44, BurstGPT ChatGPT; Section 5.4 of the paper). The model is recalibrated on the\n                     perturbed times (mean and CV), as an operator would measure them. One fixed perturbation\n                     (seed 7) per workload; 4 replay seeds; rho_L 0.5/0.8/0.9.\n  isolated  (R1-02)  the congestion correction against the simulator under the model's own assumptions\n                     (reference 1), varying k_L in {4, 8, 32}, LLM service CV in {0.5, 1.0, 2.0} and\n                     rho_L in {0.8, 0.9}, for OS and KG (weakest and strongest wait dependence among the\n                     single-environment workloads); 4 seeds of 19,366 tasks; k_T = 2 k_L.\n\nRun (from revision_experiments/_repo):  .venv/Scripts/python.exe ../RV2/round2.py [seeds|pools|noise|isolated|all]\n"
+ },
+ "environment": {
+  "python": "3.12.15",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 181 Stepping 0, GenuineIntel"
+ },
+ "results": {
+  "os": [
+   {
+    "rho_llm": 0.8,
+    "rate": 0.9670482110884957,
+    "replay12": {
+     "p99": 30.67344433567597,
+     "p99_halfwidth": 0.7903077585483036,
+     "mean": 11.16223734875319
+    },
+    "replay4": {
+     "p99": 31.086894437894518,
+     "p99_halfwidth": 1.7674653562006597,
+     "mean": 11.22493663511026
+    },
+    "err12": {
+     "corrected": -0.08259406110220713,
+     "cong": -0.0154349909483531
+    },
+    "err4": {
+     "corrected": -0.09479539501064771,
+     "cong": -0.028529528405172755
+    }
+   },
+   {
+    "rho_llm": 0.9,
+    "rate": 1.0879292374745575,
+    "replay12": {
+     "p99": 48.511813879591706,
+     "p99_halfwidth": 3.1305652280845946,
+     "mean": 14.891479662690534
+    },
+    "replay4": {
+     "p99": 49.277301136968475,
+     "p99_halfwidth": 6.275075937009561,
+     "mean": 15.13615596363271
+    },
+    "err12": {
+     "corrected": -0.3168674318743301,
+     "cong": -0.12310019770470737
+    },
+    "err4": {
+     "corrected": -0.32747940257755026,
+     "cong": -0.13672220234305943
+    }
+   }
+  ],
+  "db": [
+   {
+    "rho_llm": 0.8,
+    "rate": 1.1041066218330744,
+    "replay12": {
+     "p99": 29.396848187042142,
+     "p99_halfwidth": 1.3437362698427495,
+     "mean": 8.722360629208447
+    },
+    "replay4": {
+     "p99": 28.903385333092906,
+     "p99_halfwidth": 1.276560823399734,
+     "mean": 8.650605377539371
+    },
+    "err12": {
+     "corrected": -0.12235489206722505,
+     "cong": 0.0443296439355112
+    },
+    "err4": {
+     "corrected": -0.10737099814877693,
+     "cong": 0.062159316156300326
+    }
+   },
+   {
+    "rho_llm": 0.9,
+    "rate": 1.2421199495622088,
+    "replay12": {
+     "p99": 45.8453886405235,
+     "p99_halfwidth": 4.228957007237049,
+     "mean": 12.889463833726815
+    },
+    "replay4": {
+     "p99": 44.50913843607159,
+     "p99_halfwidth": 12.612411453209223,
+     "mean": 12.48714391635507
+    },
+    "err12": {
+     "corrected": -0.2823705725788277,
+     "cong": 0.09367597236770764
+    },
+    "err4": {
+     "corrected": -0.26082595269162034,
+     "cong": 0.12651023501647884
+    }
+   }
+  ],
+  "alfworld": [
+   {
+    "rho_llm": 0.8,
+    "rate": 0.6194415574512505,
+    "replay12": {
+     "p99": 81.4345506766635,
+     "p99_halfwidth": 1.362541039580944,
+     "mean": 26.465368321167574
+    },
+    "replay4": {
+     "p99": 81.13469321539095,
+     "p99_halfwidth": 4.375951982557681,
+     "mean": 26.50248066749401
+    },
+    "err12": {
+     "corrected": -0.10013625185999009,
+     "cong": -0.09104919981818327
+    },
+    "err4": {
+     "corrected": -0.09681053694920416,
+     "cong": -0.08768990099590745
+    }
+   },
+   {
+    "rho_llm": 0.9,
+    "rate": 0.6968717521326567,
+    "replay12": {
+     "p99": 117.4338138317874,
+     "p99_halfwidth": 5.544033940972056,
+     "mean": 32.413558342708406
+    },
+    "replay4": {
+     "p99": 117.13928339502564,
+     "p99_halfwidth": 20.248137435882946,
+     "mean": 32.48416472805896
+    },
+    "err12": {
+     "corrected": -0.2921970488069018,
+     "cong": -0.22782036075324652
+    },
+    "err4": {
+     "corrected": -0.29041737672496537,
+     "cong": -0.22587882244249102
+    }
+   }
+  ],
+  "webshop": [
+   {
+    "rho_llm": 0.8,
+    "rate": 1.2288848329659734,
+    "replay12": {
+     "p99": 24.887472893712783,
+     "p99_halfwidth": 0.7563120916553521,
+     "mean": 10.120389186908412
+    },
+    "replay4": {
+     "p99": 24.730883805736653,
+     "p99_halfwidth": 1.4096384781328934,
+     "mean": 10.110440001441354
+    },
+    "err12": {
+     "corrected": -0.09673432509577828,
+     "cong": -0.04289197614686113
+    },
+    "err4": {
+     "corrected": -0.09101509769798566,
+     "cong": -0.03683183394866629
+    }
+   },
+   {
+    "rho_llm": 0.9,
+    "rate": 1.38249543708672,
+    "replay12": {
+     "p99": 36.161223765406305,
+     "p99_halfwidth": 2.7351937778165185,
+     "mean": 12.817088179665317
+    },
+    "replay4": {
+     "p99": 35.16630611326872,
+     "p99_halfwidth": 7.94672084696078,
+     "mean": 12.733401373021863
+    },
+    "err12": {
+     "corrected": -0.30367400828706226,
+     "cong": -0.12724192619299768
+    },
+    "err4": {
+     "corrected": -0.2839737014488636,
+     "cong": -0.1025500404180355
+    }
+   }
+  ],
+  "kg": [
+   {
+    "rho_llm": 0.8,
+    "rate": 0.2830156540849903,
+    "replay12": {
+     "p99": 89.29473603800933,
+     "p99_halfwidth": 4.031967290243032,
+     "mean": 39.33596148979404
+    },
+    "replay4": {
+     "p99": 86.73249804895114,
+     "p99_halfwidth": 6.759483558069217,
+     "mean": 39.09743277445088
+    },
+    "err12": {
+     "corrected": -0.2841683302273079,
+     "cong": -0.23870092441884216
+    },
+    "err4": {
+     "corrected": -0.26302134219719975,
+     "cong": -0.21621074534677154
+    }
+   },
+   {
+    "rho_llm": 0.9,
+    "rate": 0.3183926108456141,
+    "replay12": {
+     "p99": 158.70821751168683,
+     "p99_halfwidth": 14.969936040964477,
+     "mean": 52.8522477793239
+    },
+    "replay4": {
+     "p99": 148.6306636382161,
+     "p99_halfwidth": 49.12542634943791,
+     "mean": 51.633312749588974
+    },
+    "err12": {
+     "corrected": -0.5353737748672656,
+     "cong": -0.3444573845564185
+    },
+    "err4": {
+     "corrected": -0.5038708823941505,
+     "cong": -0.3000098535976051
+    }
+   }
+  ],
+  "mixed": [
+   {
+    "rho_llm": 0.8,
+    "rate": 0.6552007244307206,
+    "replay12": {
+     "p99": 76.19588404985936,
+     "p99_halfwidth": 0.7485851175608851,
+     "mean": 18.41032221502146
+    },
+    "replay4": {
+     "p99": 75.82306695546393,
+     "p99_halfwidth": 1.6339825739620673,
+     "mean": 18.264718558668488
+    },
+    "err12": {
+     "corrected": 0.14179395757218183,
+     "cong": 0.1496683986588867
+    },
+    "err4": {
+     "corrected": 0.14740808428523544,
+     "cong": 0.15532124348720266
+    }
+   },
+   {
+    "rho_llm": 0.9,
+    "rate": 0.7371008149845607,
+    "replay12": {
+     "p99": 120.76208796454489,
+     "p99_halfwidth": 7.150590600359146,
+     "mean": 24.118710491543258
+    },
+    "replay4": {
+     "p99": 116.47691384348778,
+     "p99_halfwidth": 15.023227107373465,
+     "mean": 23.553707120454504
+    },
+    "err12": {
+     "corrected": -0.11329787514573186,
+     "cong": -0.05202036558352052
+    },
+    "err4": {
+     "corrected": -0.08067619181698604,
+     "cong": -0.017144288748679126
+    }
+   }
+  ]
+ }
+}

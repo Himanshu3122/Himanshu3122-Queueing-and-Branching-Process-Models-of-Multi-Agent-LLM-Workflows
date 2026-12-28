@@ -172,7 +172,7 @@ def tab_arrivals(r: Path, m: Macros) -> str:
         r"Trace & Rate (/s) & IDC$_{300\,\mathrm{s}}$ & 5-min peak/mean & Win.\ (\%) & Hours (\%)",
         rows,
         "tab:arrivals",
-        "Arrival burstiness at the 5-minute scale. IDC = index of dispersion of counts (Poisson: 1); Win.\\ = share of "
+        "Arrival burstiness at the 5-minute scale. IDC = index of dispersion of counts (Poisson: 1); Win.\\ = window share, the share of "
         "5-minute windows above 1.25 times the reference mean; Hours = share of hours with at least one such window. "
         "For one-hour "
         "traces, windows are compared with the trace mean; for multi-day traces, with the mean of their own hour "
@@ -204,14 +204,14 @@ def tab_replay(r: Path, m: Macros) -> str:
     return table(
         "lrrrrrrr",
         r" & \multicolumn{2}{c}{$\rho_L=0.5$} & \multicolumn{2}{c}{$\rho_L=0.8$} & \multicolumn{2}{c}{$\rho_L=0.9$} & "
-        r"Own sim. \\ \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7} Environment & Geom. & Emp. & Geom. & Emp. & "
+        r"Ref.~1 \\ \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7} Environment & Geom. & Emp. & Geom. & Emp. & "
         r"Geom. & Emp. & $\rho_L=0.9$",
         rows,
         "tab:replay",
         "Model p99 error (\\%) against a replay of real AgentInstruct trajectories with Poisson arrivals, with the "
         "geometric (Geom.) and empirical (Emp.) step law. The empirical step law is estimated from the replayed trajectories, "
-        "and Pooled combines the five environments. Last column: error against the model's own-assumption "
-        "simulation under the empirical law (approximation error alone).",
+        "and Pooled combines the five environments. Last column: error against the simulation under the model's "
+        "own assumptions (reference~1) under the empirical law (approximation error alone).",
     )
 
 
@@ -274,7 +274,10 @@ def tab_swegym(r: Path, m: Macros) -> str:
         rows,
         "tab:swegym",
         "SWE-Gym outcome mix (\\%), share of all LLM calls spent on silent failures (\\%), and LLM calls per resolved "
-        "task: the model's Eq.~(\\ref{eq:cost}) calibrated on resolved runs vs.\\ measured (Meas.).",
+        "(successful) task: the model's Eq.~(\\ref{eq:cost}) calibrated on resolved runs vs.\\ measured (Meas.). Resolved, "
+        "Silent and Detected are shares of runs: resolved, ending in a submitted wrong patch (silent failure), or producing "
+        "no code change, i.e.\\ an empty patch (detected failure). Silent calls = share of all LLM calls spent in "
+        "silent-failure runs. Factor = Meas.\\ $C_s$ / Model $C_s$.",
     )
 
 

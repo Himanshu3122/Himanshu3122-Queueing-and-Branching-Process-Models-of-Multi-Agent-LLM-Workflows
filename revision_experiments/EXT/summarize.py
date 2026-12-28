@@ -74,7 +74,7 @@ if ai and sw:
     SUMM["selftest_max"] = max(r["self_test_max_rel_diff"] for v in ai.values() for r in v["in_sample"])
     write("rev_tab_ext.tex", r"""\begin{table}[!htbp]
 \centering\footnotesize
-\caption{p99 error (\%) of the corrected model (Corr.) and its extensions against replays of real trajectories (Poisson arrivals): one service class per environment (Class), the run-level service factor (Run), and both. Held out: calibrated on half of the trajectories and compared with the replay of the other half, mean over the splits of Section~\ref{sec:heldout} (AgentInstruct, 5 splits) or 3 random halvings (SWE-Gym). $\tau^2$: estimated variance of the log run factor (one value per class). The four other single-environment AgentInstruct workloads have $\tau^2\le0.002$, and their errors are unchanged. Class variants apply only to pooled workloads.}\label{tab:ext}
+\caption{p99 error (\%) of the corrected model (Corr.) and its extensions against replays of real trajectories (Poisson arrivals): one service class per environment (Class), the run factor (Run), and both. Held out: calibrated on half of the trajectories and compared with the replay of the other half, mean over the splits of Section~\ref{sec:heldout} (AgentInstruct, 5 splits) or 3 random halvings (SWE-Gym). $\tau^2$: estimated variance of the log run factor (one value per class). The four other single-environment AgentInstruct workloads have $\tau^2\le0.002$, and their errors are unchanged. Class variants apply only to pooled workloads.}\label{tab:ext}
 \setlength{\tabcolsep}{2.6pt}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{llrrrrrrrrr}
@@ -111,7 +111,7 @@ if ma:
             f"[{pc(h['emp+run']['p99'].min())}, {pc(h['emp+run']['p99'].max())}] \\\\")
     write("rev_tab_ext_mast.tex", r"""\begin{table}[!htbp]
 \centering\footnotesize
-\caption{Measured zero-load latency of MAST runs: error (\%) of the empirical-step-law model (variant (b) of Table~\ref{tab:mast}) without and with the run-level service factor, p50 / p99. Held out: mean over the 20 half splits of Table~\ref{tab:mast}, and the range of the p99 error over the splits with the run factor.}\label{tab:ext-mast}
+\caption{Measured zero-load latency of MAST runs: error (\%) of the empirical-step-law model (variant (b) of Table~\ref{tab:mast}) without and with the run factor, p50 / p99. Held out: mean over the 20 half splits of Table~\ref{tab:mast}, and the range of the p99 error over the splits with the run factor.}\label{tab:ext-mast}
 \setlength{\tabcolsep}{3pt}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{lrrrrrr}
@@ -152,14 +152,14 @@ if wd:
     lines = lines[:-1]
     write("rev_tab_waitdiag.tex", r"""\begin{table}[!htbp]
 \centering\footnotesize
-\caption{The LLM request stream in the replays of Table~\ref{tab:wait} (Poisson task arrivals). $c^2_{\mathrm{ia}}$: squared CV of request inter-arrival times; IDC: index of dispersion of request counts in windows of 100 mean service times; $W$ ratio: replayed mean wait over Eq.~(\ref{eq:wait}) with $c_a^2=1$; $c_a^2$ needed: the value that makes Eq.~(\ref{eq:wait}) reproduce the replayed mean wait; $E[C^2]/E[C]$: arrival variability of a compound-Poisson stream of tasks with $C$ LLM calls each; Dep$_W$: the variance ratio Dep.\ of Section~\ref{sec:mast-method} applied to the waits of a task; p99 ratio: p99 of a task's total wait over its value with the waits shuffled across requests. Last three columns: model p99 error with $c_a^2$ at the LLM pool set to 1, to the needed value, and to $E[C^2]/E[C]$.}\label{tab:waitdiag}
+\caption{The LLM request stream in the replays of Table~\ref{tab:wait} (Poisson task arrivals). $c^2_{\mathrm{ia}}$: squared CV of request inter-arrival times; IDC: index of dispersion of request counts in windows of 100 mean service times; $W$ ratio: replayed mean wait over Eq.~(\ref{eq:wait}) with $c_a^2=1$; $c_a^2$ needed: the value that makes Eq.~(\ref{eq:wait}) reproduce the replayed mean wait; $\E[M^2]/\E[M]$: arrival variability of a compound-Poisson stream of tasks with $M$ LLM calls each; Dep$_W$: the variance ratio Dep.\ of Section~\ref{sec:mast-method} applied to the waits of a task; p99 ratio: p99 of a task's total wait over its value with the waits shuffled across requests. Last three columns: model p99 error with $c_a^2$ at the LLM pool set to 1, to the needed value, and to $\E[M^2]/\E[M]$.}\label{tab:waitdiag}
 \setlength{\tabcolsep}{2.4pt}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{lrrrrrrrrrrr}
 \toprule
  & & & & & & & & & \multicolumn{3}{c}{p99 error (\%), $c_a^2=$} \\
 \cmidrule(lr){10-12}
-Workload & $\frac{E[C^2]}{E[C]}$ & $\rho_L$ & $c^2_{\mathrm{ia}}$ & IDC & $W$ ratio & $c_a^2$ needed & Dep$_W$ & p99 ratio & 1 & needed & $\frac{E[C^2]}{E[C]}$ \\
+Workload & $\frac{\E[M^2]}{\E[M]}$ & $\rho_L$ & $c^2_{\mathrm{ia}}$ & IDC & $W$ ratio & $c_a^2$ needed & Dep$_W$ & p99 ratio & 1 & needed & $\frac{\E[M^2]}{\E[M]}$ \\
 \midrule
 """ + "\n".join(lines) + r"""
 \bottomrule
@@ -200,12 +200,12 @@ if cp:
     SUMM["capacity_tally"] = tally
     write("rev_tab_capacity.tex", r"""\begin{table}[!htbp]
 \centering\footnotesize
-\caption{Capacity planning: the smallest LLM pool $k_L$ (from 7 to 16) whose p99 meets a target, by replay and by each predictor. The task arrival rate gives $\rho_L=0.8$ at $k_L=8$; $k_T=16$. The target is 1.10 or 1.25 times the replayed p99 at $k_L=16$. A predictor's $k_L$ is the smallest from which all larger pools meet the target. Geom.\ and Emp.: model with the geometric and the empirical step law; Class: empirical law with one service class per environment; Corr.: empirical law with the task-level congestion correction (one class per environment for the pooled workload); M/M/$k$: empirical law with exponential service; No queue: empirical law without waiting.}\label{tab:capacity}
+\caption{Capacity planning: the smallest LLM pool $k_L$ (from 7 to 16) whose p99 meets a target, by replay and by each predictor. The task arrival rate gives $\rho_L=0.8$ at $k_L=8$; $k_T=16$. The target is 1.10 or 1.25 times the replayed p99 at $k_L=16$. A predictor's $k_L$ is the smallest from which all larger pools meet the target. Geom.\ and Emp.: model with the geometric and the empirical step law; Class: empirical law with one service class per environment; +Cong.: empirical law with the congestion correction (one class per environment for the pooled workload); M/M/$k$: empirical law with exponential service; No queue: empirical law without waiting.}\label{tab:capacity}
 \setlength{\tabcolsep}{3pt}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{lrrrrrrrrr}
 \toprule
-Workload & Target & p99 target (s) & Replay & Geom. & Emp. & Class & Corr. & M/M/$k$ & No queue \\
+Workload & Target & p99 target (s) & Replay & Geom. & Emp. & Class & +Cong. & M/M/$k$ & No queue \\
 \midrule
 """ + "\n".join(lines) + r"""
 \bottomrule
@@ -242,7 +242,7 @@ if ra and rx:
     lines = lines[:-1]
     write("rev_tab_rule_other.tex", r"""\begin{table}[!htbp]
 \centering\footnotesize
-\caption{The planning rule (threshold fixed at 0.95) on three workloads, replayed with the real arrivals of the 35 hours of Tables~\ref{tab:rule} and~\ref{tab:rule-heldout} at $\rho_L\in\{0.7,0.8\}$ (3 seeds of 12,031 tasks), by band of $\rho_L$ times the peak-minute ratio. Arrival error: replayed p99 under the real hour against the replayed p99 under Poisson arrivals (reference~3 against reference~2). Total error: model p99 against the replay under the real hour, for the corrected model (empirical step law) and for the extended model (one class per environment for the pooled workload, the run factor for SWE-Gym; KG has no class or run structure, $\tau^2=0.002$). Within: number of points within $\pm20$\%. Row Poisson: model error against the Poisson replay at $\rho_L=0.7$ and 0.8.}\label{tab:rule-other}
+\caption{The screening rule (threshold fixed at 0.95) on three workloads, replayed with the real arrivals of the 35 hours of Tables~\ref{tab:rule} and~\ref{tab:rule-heldout} at $\rho_L\in\{0.7,0.8\}$ (3 seeds of 12,031 tasks), by band of $\rho_L$ times the peak-minute ratio. Arrival error: replayed p99 under the real hour against the replayed p99 under Poisson arrivals (reference~3 against reference~2). Total error: model p99 against the replay under the real hour, for the corrected model (empirical step law) and for the extended model (one class per environment for the pooled workload, the run factor for SWE-Gym; KG has no class or run structure, $\tau^2=0.002$). Within: number of points within $\pm20$\%. Row Poisson: model error against the Poisson replay at $\rho_L=0.7$ and 0.8.}\label{tab:rule-other}
 \setlength{\tabcolsep}{2.6pt}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{llrrrrrrr}
@@ -299,14 +299,14 @@ if cg and ai and sw:
     SUMM["congestion_rho05_max_change"] = max(d05)
     write("rev_tab_congestion.tex", r"""\begin{table}[!htbp]
 \centering\footnotesize
-\caption{The task-level congestion correction: p99 error (\%) at $\rho_L=0.8$ and 0.9. Base: corrected model (empirical step law). Ext.: the extension of Section~\ref{sec:ext} that suits the workload (one class per environment for the pooled workload, the run factor for SWE-Gym; none for single environments). +Corr.: Ext.\ with correlated waits within a task (Section~\ref{sec:model}). In sample: against the Poisson replay (reference~2). Held out: mean over the held-out halves (5 for AgentInstruct, 3 for SWE-Gym), model calibrated on the other half. Ref.~1: against the simulation under the model's own assumptions.}\label{tab:congestion}
+\caption{The congestion correction: p99 error (\%) at $\rho_L=0.8$ and 0.9. Corr.: corrected model (empirical step law). Ext.: the extension of Section~\ref{sec:ext} that suits the workload (one class per environment for the pooled workload, the run factor for SWE-Gym; none for the single-environment workloads, including DB, whose run factor is not used here). +Cong.: Ext.\ with the congestion correction for correlated waits within a task (Section~\ref{sec:model}). In sample: against the Poisson replay (reference~2). Held out: mean over the held-out halves (5 for AgentInstruct, 3 for SWE-Gym), model calibrated on the other half. Ref.~1: against the simulation under the model's own assumptions.}\label{tab:congestion}
 \setlength{\tabcolsep}{3pt}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{lrrrrrrrrr}
 \toprule
  & & \multicolumn{3}{c}{In sample} & \multicolumn{3}{c}{Held out} & \multicolumn{2}{c}{Ref.~1} \\
 \cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-10}
-Workload & $\rho_L$ & Base & Ext. & +Corr. & Base & Ext. & +Corr. & Base & +Corr. \\
+Workload & $\rho_L$ & Corr. & Ext. & +Cong. & Corr. & Ext. & +Cong. & Corr. & +Cong. \\
 \midrule
 """ + "\n".join(lines) + r"""
 \bottomrule
@@ -343,7 +343,7 @@ if mt and mw and ms:
     nsw = sorted({round(x["swegym_successes_per_seed"]) for x in SUMM["multitenant"]})
     write("rev_tab_multitenant.tex", r"""\begin{table}[!htbp]
 \centering\footnotesize
-\caption{Two tenants share one LLM pool ($k_L=8$) and one tool pool: SWE-Gym (share $f$ of the LLM work; task share in parentheses) and the pooled AgentInstruct workload. Replay: Poisson arrivals, 10 seeds of 12,031 tasks drawn from a workload of 20,000; p99 of the successful tasks of each tenant pooled over the seeds, in seconds (the SWE-Gym tenant has about """ + f"{nsw[0]} and {nsw[-1]}" + r""" successful tasks per seed). Errors (\%) of the predicted p99. Pooled: the corrected model calibrated on both tenants as one workload, which gives one prediction for both. Class: one class for SWE-Gym and one per AgentInstruct environment, sharing the wait of the combined pools. +R+C: Class with the run factor and the congestion correction. All tasks: p99 over both tenants; the class columns weight each tenant by its observed success rate instead of the retry formula, which gives SWE-Gym $P_s=1$ (Section~\ref{sec:cost}).}\label{tab:multitenant}
+\caption{Two tenants share one LLM pool ($k_L=8$) and one tool pool: SWE-Gym (share $f$ of the LLM work; task share in parentheses) and the pooled AgentInstruct workload. Replay: Poisson arrivals, 10 seeds of 12,031 tasks drawn from a workload of 20,000; p99 of the successful tasks of each tenant pooled over the seeds, in seconds (the SWE-Gym tenant has on average """ + f"{nsw[0]} and {nsw[-1]}" + r""" successful tasks per seed). Errors (\%) of the predicted p99. Pooled: the corrected model calibrated on both tenants as one workload, which gives one prediction for both. Class: one class for SWE-Gym and one per AgentInstruct environment, sharing the wait of the combined pools. +R+C: Class with the run factor and the congestion correction. All tasks: p99 over both tenants; the class columns weight each tenant by its observed success rate instead of the retry formula, which gives SWE-Gym $P_s=1$ (Section~\ref{sec:cost}).}\label{tab:multitenant}
 \setlength{\tabcolsep}{3pt}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{lrrrrrrrrrrrr}
