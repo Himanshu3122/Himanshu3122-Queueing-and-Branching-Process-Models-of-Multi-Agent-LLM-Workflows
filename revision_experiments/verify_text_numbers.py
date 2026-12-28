@@ -349,7 +349,7 @@ assert (cc.count(0), cc.count(-1), cc.count(1)) == (5, 4, 1) and C["os"]["1.1"][
 assert [C["mixed"][f]["corr"] for f in ("1.1", "1.25")] == [9, 8]
 checks.append(("cap corr", "chooses the replay's pool size in 5 of the 10 single-environment cases, one server fewer in 4 and one more in one (OS at 1.10 times)"))
 checks.append(("cap corr pooled", "it chooses the replay's 9 and 8 servers. It is thus never more than one server off in the 12 cases"))
-checks.append(("abs cong", f"(${s(c9[0])}$\\% to ${s(c9[1])}$\\% with a parameter-free correction)"))
+checks.append(("abs cong", f"(parameter-free correction: ${s(c9[0])}$\\% to ${s(c9[1])}$\\%)"))
 checks.append(("concl cong", f"p99 error at utilization 0.9 is {to_(*b9)}. Correlating the waits through the autocorrelation of the M/M/$k$ queue, without a fitted parameter, gives {to_(*c9)} with $c_{{a,L}}^2=1$, and "))
 
 
@@ -438,7 +438,7 @@ LV = {(r["variant"], r["level"]): r for r in LD}
 pc = [LV[("little+class", lv)]["err_p99"] for lv in (30, 60, 80, 90)]
 checks.append(("ld class p99", f"p99 was within ${s(min(pc))}$\\% to ${s(max(pc))}$\\% at all four loads"))
 assert max(abs(x) for x in pc) < 0.085
-checks.append(("ld abs", "predicted p99 within 8\\% up to 90\\% of saturation"))
+checks.append(("ld abs", "predicted p99 within 8\\% up to 90\\% saturation"))
 mc = [LV[("little+class", lv)]["err_p50"] for lv in (30, 60, 80)]
 assert max(abs(x) for x in mc) <= 0.175
 checks.append(("ld class p50 90", f"At 90\\% load the median was {u(LV[('little+class', 90)]['err_p50'])}\\% too high"))
