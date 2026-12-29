@@ -1,6 +1,6 @@
 # revision_experiments
 
-Scripts, raw outputs and generated tables for the additional analyses in the revised manuscript. Every script reuses the `agentq` package of this repository unchanged and reads the same public datasets (see the main README for downloading them). The folder names are internal analysis IDs. They are kept because the scripts, logs and output files refer to them.
+Scripts, raw outputs and generated tables for the additional analyses in the manuscript. Every script reuses the `agentq` package of this repository unchanged and reads the same public datasets (see the main README for downloading them). The folder names are internal analysis IDs. They are kept because the scripts, logs and output files refer to them.
 
 ## Layout
 
@@ -18,6 +18,8 @@ Scripts, raw outputs and generated tables for the additional analyses in the rev
 | `R3-08/` | Counterfactual replays (order, class and pooling of service times) | `tab:structure` |
 | `EXT/` | Extensions: service classes, run factor, congestion correction, arrival variability, screening rule on other workloads, capacity planning, multi-tenant pools, PSA server. See `EXT/README.md` | `tab:ext`, `tab:ext-mast`, `tab:waitdiag`, `tab:congestion`, `tab:rule-other`, `tab:capacity`, `tab:multitenant`, `tab:psa` |
 | `RV2/` | Robustness runs: 12 seeds, larger pools, added service-time noise, the congestion correction outside the calibrated setup, and the screening rule at other pool sizes | `tab:r2seeds`, `tab:r2pools`, `tab:r2noise`, `tab:r2isolated`, `tab:r2rulepools` |
+| `RV3/` | `wording_checks.py`: numbers behind statements of the text that no table gives (variance added by the congestion factor, dependence of exit-only failures, all against resolved SWE-Gym runs, replay half-widths, distinct arrival hours). `arrivals_and_failures.py`: busiest-minute ratio and arrival error of the Azure 2023 and Mooncake hours, and failure rates after shuffling the attempts within each run. No new simulation | in the text |
+| `RV4/` | `matched_runs.py`: SWE-Gym replays in which every run is counted and not only the resolved ones, in sample and on held-out halves, and the screening-rule points by rule value. `summarize.py`: the tables and the mean request times per environment on the A100. About 14 minutes with 6 processes | `tab:matched`, `tab:minutes` |
 | `GPU/` | vLLM 0.15.1 load runs: run 1 on one A100 40 GB, run 2 (blind test) on one V100 32 GB. Run scripts, workloads, the fixed predictions with their SHA-256 hashes, raw results and analysis. See `GPU/RUN_ON_GPU.md` and `GPU/RUN_ON_GPU2.md` | `tab:gpu`, `tab:gpu2` |
 | `generated/` | The generated LaTeX tables, figure data and number macros (`rev_*`) as used in the manuscript | |
 

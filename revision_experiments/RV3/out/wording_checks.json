@@ -1,0 +1,209 @@
+{
+ "total_wait_variance": {
+  "os": {
+   "0.8": {
+    "implied_over_target": 1.9081586681082543,
+    "cv_positive_wait": 2.2551785343236617
+   },
+   "0.9": {
+    "implied_over_target": 1.64039636746168,
+    "cv_positive_wait": 2.019498890915608
+   }
+  },
+  "db": {
+   "0.8": {
+    "implied_over_target": 2.81592780360658,
+    "cv_positive_wait": 2.467615520470839
+   },
+   "0.9": {
+    "implied_over_target": 2.3044819002147303,
+    "cv_positive_wait": 2.0916379001229157
+   }
+  },
+  "alfworld": {
+   "0.8": {
+    "implied_over_target": 1.239271983893045,
+    "cv_positive_wait": 1.5991731541270466
+   },
+   "0.9": {
+    "implied_over_target": 1.1618337248830302,
+    "cv_positive_wait": 1.7011816930922776
+   }
+  },
+  "webshop": {
+   "0.8": {
+    "implied_over_target": 1.9807877974445882,
+    "cv_positive_wait": 2.2537289919949357
+   },
+   "0.9": {
+    "implied_over_target": 1.7044988831684225,
+    "cv_positive_wait": 2.019671099426978
+   }
+  },
+  "kg": {
+   "0.8": {
+    "implied_over_target": 1.270558511231825,
+    "cv_positive_wait": 1.792158424755139
+   },
+   "0.9": {
+    "implied_over_target": 1.193237943440296,
+    "cv_positive_wait": 1.8263774318312644
+   }
+  },
+  "mixed": {
+   "0.8": {
+    "implied_over_target": 1.385886240588689,
+    "cv_positive_wait": 1.8934479379173113
+   },
+   "0.9": {
+    "implied_over_target": 1.2405607279336937,
+    "cv_positive_wait": 1.843268390891756
+   }
+  }
+ },
+ "failed_attempts": {
+  "os": [
+   20,
+   751
+  ],
+  "db": [
+   32,
+   1109
+  ],
+  "alfworld": [
+   28,
+   4542
+  ],
+  "webshop": [
+   0,
+   1291
+  ],
+  "kg": [
+   312,
+   4549
+  ],
+  "mixed": [
+   392,
+   12242
+  ]
+ },
+ "swegym_failures": {
+  "tool": {
+   "p_fail_after_fail": 0.25924969884701426,
+   "n_after_fail": 11622,
+   "p_fail_after_other": 0.07573565878657629,
+   "n_after_other": 96784,
+   "odds_ratio": 4.27112433655125,
+   "fisher_p": 0.0
+  },
+  "any": {
+   "p_fail_after_fail": 0.19424019607843138,
+   "n_after_fail": 21216,
+   "p_fail_after_other": 0.18139694919142105,
+   "n_after_other": 87190,
+   "odds_ratio": 1.0878697223392204,
+   "fisher_p": 1.647070978500706e-05
+  },
+  "exit_only": {
+   "p_fail_after_fail": 0.02584948926412341,
+   "n_after_fail": 9594,
+   "p_fail_after_other": 0.0945836538072299,
+   "n_after_other": 98812,
+   "odds_ratio": 0.25401428928032876,
+   "fisher_p": 7.243413881797241e-149
+  },
+  "exit_only_gpt-4o": {
+   "p_fail_after_fail": 0.02554785965709095,
+   "n_after_fail": 8807,
+   "p_fail_after_other": 0.0918617471072434,
+   "n_after_other": 93423,
+   "odds_ratio": 0.2591858431697155,
+   "fisher_p": 1.1722726154540901e-130
+  },
+  "exit_only_claude": {
+   "p_fail_after_fail": 0.029224904701397714,
+   "n_after_fail": 787,
+   "p_fail_after_other": 0.14177027277788087,
+   "n_after_other": 5389,
+   "odds_ratio": 0.18224383925879226,
+   "fisher_p": 2.598384081186811e-24
+  }
+ },
+ "swegym_runs": {
+  "gpt-4o/all": {
+   "runs": 5826,
+   "step_var": 186.48529524066095,
+   "llm_time_mean": 114.3584477171301,
+   "llm_time_p99": 549.6681
+  },
+  "gpt-4o/resolved": {
+   "runs": 424,
+   "step_var": 74.66447134211464,
+   "llm_time_mean": 101.26594575471698,
+   "llm_time_p99": 489.4667279999992
+  },
+  "claude/all": {
+   "runs": 229,
+   "step_var": 181.83154402089966,
+   "llm_time_mean": 266.4401641921398,
+   "llm_time_p99": 924.479232
+  },
+  "claude/resolved": {
+   "runs": 67,
+   "step_var": 108.62597460458899,
+   "llm_time_mean": 175.65660597014926,
+   "llm_time_p99": 620.4580800000008
+  }
+ },
+ "halfwidth_swegym": {
+  "all": {
+   "0.5": 0.05852707035990741,
+   "0.7": 0.15385997435668414,
+   "0.8": 0.19245535984724726,
+   "0.9": 0.22964924531234546
+  },
+  "gpt-4o": {
+   "0.5": 0.03926981331654722,
+   "0.7": 0.11352456972670139,
+   "0.8": 0.3029583826304952,
+   "0.9": 0.252343077360941
+  },
+  "claude": {
+   "0.5": 0.01861485985883854,
+   "0.7": 0.016891129649611338,
+   "0.8": 0.19541530399881013,
+   "0.9": 0.5129573576615784
+  }
+ },
+ "halfwidth_rule": {
+  "pooled/0.7": 0.06038970352805037,
+  "pooled/0.8": 0.15842595734252896,
+  "kg/0.7": 0.045299358064105316,
+  "kg/0.8": 0.08946184754734621,
+  "swegym/0.7": 0.15385997435668414,
+  "swegym/0.8": 0.19245535984724726
+ },
+ "rule_hours": {
+  "all": [
+   210,
+   35
+  ],
+  "below": [
+   120,
+   26
+  ],
+  "between": [
+   27,
+   9
+  ],
+  "above": [
+   63,
+   15
+  ],
+  "below_exceptions": [
+   12,
+   9
+  ]
+ },
+ "rule_between_over_20pct": 16
+}

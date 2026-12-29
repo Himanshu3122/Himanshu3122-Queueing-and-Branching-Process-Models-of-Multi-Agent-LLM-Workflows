@@ -1,107 +1,108 @@
-OK   in-sample test-half range: between $-25$\% and $+6$\% when the same test halves
+OK   in-sample test-half range: compared with $-25$\% to $+6$\% when the same test halves
 OK   held-out minus in-sample: by $-7$ to $+4$ points
-OK   geometric held-out range: overestimates p99 by $+17$\% to $+155$\%
+OK   geometric held-out range: overestimates p99 by 17\% to 155\%
 OK   calibration sample sizes: one calibration on 97 to 269 trajectories
-OK   KG geometric 0.5: $+124$\% to $+151$\% at $\rho_L=0.5$
-OK   KG geometric 0.8: $+88$\% to $+128$\% at $\rho_L=0.8$
-OK   KG empirical: between $-23$\% and $+3$\% and between $-38$\% and $-11$\%
-OK   pooled 0.5: by $+18$\% to $+30$\% at $\rho_L=0.5$
-OK   pooled 0.8: by $+8$\% to $+21$\% at $\rho_L=0.8$
+OK   KG geometric 0.5: by 124\% to 151\% at $\rho_L=0.5$
+OK   KG geometric 0.8: by 88\% to 128\% at $\rho_L=0.8$
+OK   KG empirical: between $-23$\% and $+3$\% at $\rho_L=0.5$ and between $-38$\% and $-11$\%
+OK   pooled 0.5: by 18\% to 30\% at $\rho_L=0.5$
+OK   pooled 0.8: by 8\% to 21\% at $\rho_L=0.8$
 OK   tool mean: from $-38$\% (mean 0.5~s) to $-11$\% (mean 2~s)
 OK   pool (4,8): with $(k_L,k_T)=(4,8)$ the empirical-law error for KG at $\rho_L=0.8$ is $-47$\%
 OK   pool (32,64): with $(32,64)$ it is $-12$\%
-OK   decode KG: from $+108$\% to $+122$\% and $+91$\% for KG
+OK   decode KG: from $+108$\% to $+122$\% (halved) and $+91$\% (doubled) for KG
 OK   decode pooled: from $+12$\% to $+8$\% and $+12$\% for the pooled
 OK   P(wait) diff: within 0.024 of Erlang-C
 OK   cond CV: CV between 0.92 and 1.03
 OK   cond mean: by 8\% to 43\%
-OK   shuffle: ($-20$\% and $-21$\% for GPT-4o, $-19$\% and $-29$\% for Claude
+OK   shuffle: shuffled errors are $-20$\% and $-21$\% for GPT-4o and $-19$\% and $-29$\% for Claude
 OK   across 0.5: error at $\rho_L=0.5$ into $+23$\% (GPT-4o) and $+6$\% (Claude)
-OK   across 0.8: this test gives $-5$\% and $-29$\%
-OK   pooled draw: falls from $+26$\% to $+1$\% at $\rho_L=0.5$ and from $+15$\% to $-3$\%
+OK   across 0.8: this second replay gives $-5$\% and $-29$\%
+OK   pooled draw: moves from $+26$\% to $+1$\% at $\rho_L=0.5$ and from $+15$\% to $-3$\%
 OK   resolved-only calib: ($p=0.079$, $R=8$, $\bar n=17.7$ steps)
 OK   resolved-only value: 17.7/(1-0.079)=19.2$
-OK   all-runs calib: ($p=0.102$, $R=46$, the longest run of consecutive failed attempts, $\bar n=17.0$)
-OK   all-runs value: it predicts 18.9, a factor of 12.3
+OK   all-runs calib: it predicts 18.9 ($p=0.102$, $\bar n=17.0$, and $R=46$, the longest run of consecutive failed attempts)
+OK   all-runs value: consecutive failed attempts), a factor of 12.3
 OK   measured: so 233.1 LLM calls are spent
 OK   per-model factors: (13.5 for GPT-4o, 4.4 for Claude)
 OK   R0: gives $P_s=0.34$ (0.32 with the empirical step law), against a measured 0.081
-OK   held-out outcome: by $-3.7$\% on average (range $-22$\% to $+12$\%)
+OK   held-out outcome: by $-3.7$\% on average (range $-22$\% to $+12$\%, not tabulated)
 OK   transfer: by 167\%, and calibrated on Claude it underestimates GPT-4o by 62\%
 OK   detected count: Of these 2,380 runs, 2,039 end in an abort
 OK   abort tail: median of four identical consecutive actions (90th percentile also four)
-OK   detected calls: They use 6.5 LLM calls on average (median 4), against 19.2 for resolved runs
+OK   detected calls: Detected failures use 6.5 LLM calls on average (median 4), against 19.2 for resolved runs
 OK   silent calls: use 28.1 calls on average (median 26)
 OK   context growth: from 907 tokens at the first LLM call to 14,642 at the last
 OK   per rho: ($-0.85$ and $-0.87$)
 OK   per service: ($-0.95$ and $-0.80$)
 OK   loho tau: between 0.990 and 0.992
-OK   loho counts: 20 of the 21 held-out points below it
+OK   loho counts: 20 of the 21 points of the left-out hours that lie below it
 OK   heldout above: all 15 new points underestimate p99, by 11\% to 90\%
 OK   heldout below: 20 of 23 points are within $\pm20$\%
-OK   heldout mean: the mean error stays within 11\%
+OK   heldout mean: The mean error below 0.95 stays within 11\%
 OK   heldout spearman: is $-0.95$ on the new Azure 2024 hours and $-0.95$ on BurstGPT
-OK   simpler predictors: all are weaker, with correlations of $-0.30$ to $-0.67$
+OK   simpler quantities: have correlations of $-0.57$ to $-0.67$ (Table~\ref{tab:rule}). The hour's index of dispersion of counts, which the table does not list, has correlations of $-0.30$ to $-0.42$ for counting windows of 1 to 60~s
 OK   baseline model 0.5: $-12$\% to $+6$\% for the model
 OK   baseline exponential_service 0.5: $-11$\% to $+9$\% for M/M/$k$ pools
 OK   no-queue: underestimates p99 by 14\% to 31\% at $\rho_L=0.8$ and by 39\% to 60\% at $\rho_L=0.9$
 OK   mmk high: ($-20$\% to $-1$\% at $\rho_L=0.8$ and $-39$\% to $-15$\% at $\rho_L=0.9$, against $-26$\% to $-9$\% and $-50$\% to $-26$\%)
 OK   runtime: One prediction takes 0.24~s on one CPU core, against 4.7~s for a replay
-OK   speedup: about 20 times faster than the replay
-OK   rule sec pooled: below about 0.95 a stationary prediction of p99 was within 25\% in all 40 points tested, and at 1.0 or more it was optimistic in all 21
-OK   abstract rule: real arrivals raised the replayed p99 in all 63 replays of three workloads, and below 0.95 they changed it by at most 20\% in 108 of 120
+OK   speedup: about 20 times faster than this replay
+OK   rule sec pooled: below 0.95 a stationary prediction of p99 was within $\pm20$\% at 37 of the 40 points tested and within 25\% at all of them, and at 1.0 or more it was optimistic in all 21
+OK   heldout three: the three others overestimate p99 by 20.4\% to 24.9\%
 OK   rule arr above: real arrivals raised the replayed p99 in all 63 points, by 2\% to 1,880\%
 OK   rule arr below: the arrival error was within $\pm20$\% in 108 of 120 points ($-20$\% to $+68$\%)
 OK   rule spearman: arrival error is 0.86 to 0.93 within each workload
-OK   rule totals: it is $-58$\% to $-14$\% for SWE-Gym and $-48$\% to $-9$\% for KG, whose Poisson errors are $-25$\% to $-30$\% and $-17$\% to $-27$\%
+OK   rule totals: the total error of the empirical-law model is $-58$\% to $-14$\% for SWE-Gym and $-48$\% to $-9$\% for KG, whose Poisson errors are $-30$\% to $-25$\% and $-27$\% to $-17$\%
 OK   rule ext: 39 of the 40 SWE-Gym points below 0.95 are within
-OK   pooled poisson: is positive ($+15$\% to $+26$\%)
+OK   pooled poisson: with the geometric step law used here ($+18$\% at $\rho_L=0.7$ and $+12$\% at 0.8
 OK   mast geo: underestimates the median by 23\% to 35\% and overestimates p99 by 64\% to 214\%
 OK   mast emp: fall to within 12\% at the median and within 24\% at p99
 OK   mast meas ci: spans 58 to 146~s for MetaGPT with Claude
 OK   mast widest: (the widest is $-48$\% to $+12$\%)
-OK   mast codellama: overestimated by 19\% to 27\% (MetaGPT) and 7\% to 26\% (ChatDev)
+OK   mast codellama: overestimated (intervals of 19\% to 27\% for MetaGPT and 7\% to 26\% for ChatDev)
 OK   mast heldout: ($-4$\% to $+24$\%), but single splits range from $-47$\% to $+56$\%
 OK   mast vc: median errors within 9\% and p99 errors of $-10$\% to $+30$\%
 OK   mast dep: 5.6 and 10.1 times its value under independent steps (Dep., with intervals of 5.1 to 6.0 and 6.6 to 12.2)
-OK   mast null: ratios of only 0.73 to 1.32 in every group
-OK   mast chatdev p99: underestimates p99 by 41\% and 47\% (intervals $-52$\% to $-27$\% and $-71$\% to $-40$\%) while overestimating the median by 184\% and 32\%
+OK   mast null: gives 95\% permutation ranges within 0.73 to 1.32 in every group
+OK   mast null cl: ChatDev with CodeLlama, at 0.70, lies below its permutation range of 0.73 to 1.29
+OK   mast null mean: (permutation means of 0.99 to 1.00 in every group)
+OK   mast chatdev p99: underestimates p99 by 41\% and 47\% (intervals $-52$\% to $-27$\% and $-71$\% to $-40$\%) and overestimates the median by 184\% and 32\%
 OK   mast chatdev vc: Variant (c) gives p99 errors of $-47$\% and $-48$\%
-OK   mast metagpt dep: (1.3 to 2.2, $P\le0.017$; 1.2 with $P=0.052$ for GPT-4o)
+OK   mast metagpt dep: (1.3 to 2.2, $P\le0.017$), and it is 1.2 for GPT-4o ($P=0.052$)
 OK   mast transfer: the median error is $-77$\% to $+1{,}131$\%
 OK   mast transfer cq: the median errors are $-6$\% and $+35$\% and the p99 errors $+7$\% and $-45$\%
 OK   mast metagpt transfer: reproduces each group's own errors within 2 percentage points
-OK   ext pooled class: the p99 error falls from $+26$\% to $-5$\% at $\rho_L=0.5$ and from $+15$\% to $-12$\% at $\rho_L=0.8$, and the held-out halves give $-5$\% and $-13$\%
+OK   ext pooled class: the p99 error moves from $+26$\% to $-5$\% at $\rho_L=0.5$ and from $+15$\% to $-12$\% at $\rho_L=0.8$, and the held-out halves give $-5$\% and $-13$\%
 OK   ext pooled run: The run factor alone makes this workload worse ($+52$\% and $+34$\%)
 OK   ext pooled tau: ($\tau^2=0.59$)
 OK   ext swegym tau: ($\tau^2=0.16$ for GPT-4o and 0.08 for Claude)
 OK   ext swegym in: at $\rho_L=0.5$ the error moves from $-21$\% to $+3$\% (GPT-4o) and from $-19$\% to $+4$\% (Claude)
 OK   ext swegym in 0.8: and at $\rho_L=0.8$ from $-20$\% to 0 and from $-23$\% to $-6$\%
-OK   ext swegym out: the errors with the factor are $+5$\% and 0 at $\rho_L=0.5$ and $-6$\% and $-21$\% at $\rho_L=0.8$, against $-37$\% to $-20$\% without it
 OK   ext db: ($\tau^2=0.12$), which moves its error from $-7$\% to $-3$\% at $\rho_L=0.5$ and from $-11$\% to $-7$\% at $\rho_L=0.8$
 OK   ext others tau: have $\tau^2\le0.002$ and are unchanged
 OK   ext 0.9: still underestimates p99 by 20\% to 30\% (SWE-Gym, DB and the pooled workload)
 OK   selftest: to a relative difference below $2\times10^{-12}$
-OK   ext mast chatdev: the p99 error moves from $-41$\% to $+17$\% for GPT-4o ($\tau^2=1.06$) and from $-47$\% to $+12$\% for Qwen ($\tau^2=0.44$), with held-out means of $+13$\% and $+16$\%, and the median error falls from $+184$\% to $+86$\% and from $+32$\% to $+7$\%
-OK   ext mast metagpt: $\tau^2$ is 0.03 to 0.09, the factor raises the p99 error by 6 to 25 points
-OK   ext mast claude: (from 0 to $+25$\% for Claude and from $+22$\% to $+33$\% for CodeLlama)
+OK   ext mast chatdev: For GPT-4o ($\tau^2=1.06$) the p99 error moves from $-41$\% to $+17$\% (held-out mean $+13$\%, single splits $-21$\% to $+84$\%), and for Qwen ($\tau^2=0.44$) from $-47$\% to $+12$\% (held-out mean $+16$\%, single splits $-60$\% to $+62$\%). The held-out means are much closer to zero than without the factor, but a single calibration can still miss by more than the error that the factor removes. The median error falls from $+32$\% to $+7$\% for Qwen and from $+184$\% to $+86$\% for GPT-4o
+OK   ext mast metagpt: ($\tau^2$ of 0.03 to 0.09) the factor raises the p99 error by 6 to 25 points
+OK   ext mast claude: Claude (0 to $+25$\%) and CodeLlama ($+22$\% to $+33$\%)
 OK   ext mast codellama: ChatDev with CodeLlama has $\tau^2=0$ and is unchanged
 OK   wait scv: squared CV of 0.91 to 1.07
 OK   wait idc: index of dispersion of 2.1 to 15.6
 OK   wait needed: reproduce the replayed mean wait is 1.31 to 1.82
 OK   wait batch: (2.2 to 19.0)
 OK   wait batch err: overestimates p99 by up to 209\%
-OK   wait oracle: moves from $-26$\% to $-50$\% to between $-17$\% and $-41$\%
+OK   wait oracle: is $-41$\% to $-17$\% instead of $-50$\% to $-26$\%
 OK   wait dep: is 1.8 to 12.2 at $\rho_L\ge0.8$, and the p99 of a task's total wait is 1.4 to 2.9 times
-OK   cap emp: chooses the replay's pool size in 3 of the 10 single-environment cases, one server fewer in 6 and two fewer in one (KG at 1.25 times)
-OK   cap mmk: M/M/$k$ pools choose the replay's size in 3 cases, one server fewer in 6 and two servers more in one (OS at 1.10 times)
+OK   cap emp: both find the replay's size in 3 of the 10 cases. The first chooses too few servers in the other 7, by two servers for KG at 1.25 times, and the second in 6
 OK   cap plus one: One server added to its choice met the target in 9 of the 10 cases
-OK   cap class: the class model chooses 8 servers against the replay's 9 and 8
-OK   cong 0.9 in: from $-50$\% to $-26$\% to between $-30$\% and $+13$\% in sample
-OK   cong 0.9 held: from $-48$\% to $-26$\% to between $-35$\% and $-3$\% as held-out means
-OK   cong 0.8: from $-26$\% to $-9$\% to between $-22$\% and $+6$\% in sample, and to between $-16$\% and $-1$\% held out
-OK   cong ref1: from $-47$\% to $-12$\% to between $-25$\% and $+35$\%
-OK   cong db: is now overestimated ($+13$\%)
+OK   cap class: the replay needs 9 servers for the 1.10 target and 8 for the 1.25 target. The empirical-law model, M/M/$k$ and the composition without queueing find no pool that meets either target, because of the pooled-workload bias, and the class model chooses 8 servers for both
+OK   cap rho7: with 7 servers the replayed $\rho_L$ is 0.92 (it is 0.80 to 0.81 with 8 servers)
+OK   cong 0.9 in: is $-30$\% to $+13$\% with the correction instead of $-50$\% to $-26$\% in sample
+OK   cong 0.9 held: and $-35$\% to $-3$\% instead of $-48$\% to $-26$\% as held-out means
+OK   cong 0.8: it is $-22$\% to $+6$\% instead of $-26$\% to $-9$\% in sample, and $-16$\% to $-1$\% held out
+OK   cong ref1: is $-25$\% to $+35$\% instead of $-47$\% to $-12$\%
+OK   cong db: Against the replay the overestimate is only $+13$\%
 OK   cong kg alf: keep the largest underestimates ($-30$\% and $-23$\%)
 OK   cong pooled: from $-26$\% with classes alone to $-14$\% (from $-32$\% to $-20$\% held out)
 OK   cong swegym: between $-30$\% and $-20$\% with the run factor alone to between $-5$\% and $-4$\% (held-out means $-11$\% to $+8$\%)
@@ -110,68 +111,66 @@ OK   cong 0.5: changes no single-environment p99 error by more than one point
 OK   probe close: (3.01 against 3.13, 1.90 against 1.93 and 3.10 against 3.19)
 OK   probe below: pooled workload (2.90 against 3.30), ALFWorld (5.75 against 7.77) and KG (9.02 against 12.23)
 OK   probe 0.5: (1.23 to 1.52 against 1.33 to 5.73)
-OK   cap corr: chooses the replay's pool size in 5 of the 10 single-environment cases, one server fewer in 4 and one more in one (OS at 1.10 times)
-OK   cap corr pooled: it chooses the replay's 9 and 8. It is thus never more than one server off in the 12 cases
-OK   abs cong: reduces this to $-30$\% to $+13$\%
-OK   concl cong: from $-50$\% to $-26$\% to between $-30$\% and $+13$\%.
-
-For capacity planning
+OK   cap corr: it finds the replay's size in 5 of the 10 cases and is one server off in the others, but in the 4 cases with one server too few
+OK   cap corr pooled: the model chooses the replay's 9 and 8 servers
+OK   abs cong: A correction for correlated waits, which also makes single waits more variable, gives $-30$\% to $+13$\%
+OK   concl cong: A correction that takes the correlation from the autocorrelation of the M/M/$k$ queue, without a fitted parameter, gives errors of $-30$\% to $+13$\%
+OK   concl 0.9: At utilization 0.9, the p99 error in the AgentInstruct environments is $-50$\% to $-26$\%
 OK   mt shares: (2.0\% or 7.5\% of the tasks; its mean LLM service time is 6.4~s, against 1.4~s)
 OK   mt pooled sw: underestimates the SWE-Gym tenant by 71\% to 81\%
-OK   mt pooled ai: overestimates the AgentInstruct tenant by up to 116\%
+OK   mt pooled ai: from $+49$\% and $+116$\% at $\rho_L=0.5$ to $-42$\% and $-19$\% at 0.9
 OK   mt class ai: underestimates it by 32\% to 38\% at 0.8 and by 52\% to 57\% at 0.9
 OK   mt alone: against $-12$\% and $-26$\% for the AgentInstruct workload alone
 OK   mt corr ai: $-28$\% to $-26$\% at 0.8 and $-45$\% to $-32$\% at 0.9
 OK   mt seed ci: 95\% half-width of 16\% to 24\% of the mean
-OK   mt n succ: has about 18 or 68 successful tasks per seed
+OK   mt n succ: has on average 18 or 68 successful tasks per seed
 OK   mt sw class: underestimates it by 12\% to 29\%
 OK   mt sw corr: between $-9$\% and $+16$\% in all six cases
 OK   mt obs success: whereas 8.6\% to 9.0\% of the sampled runs succeed
 OK   mt 325: overestimates the p99 over all tasks by up to 325\%
 OK   psa factor: raises the stationary p99 by 0\% to 32\%
 OK   psa spearman: Spearman correlation of 0.88 to 0.95
-OK   psa below: 64 of 120 points are within $\pm20$\%, against 52 for the stationary
+OK   psa below: the total error of the PSA prediction is within $\pm20$\% at 64 of 120 points, against 52 for the stationary
 OK   psa above: by a median of 188\% to 399\% depending on $\rho_{\max}$ and by up to 1,836\%
 OK   gpu p99 range: predicted p99 within $-24$\% to $+15$\% at all four loads
 OK   gpu concl: predicted p99 within $-24$\% to $+15$\% up to 90\% of saturation
 OK   gpu p50: underestimated by 32\% to 43\% at 60\% to 90\%
-OK   gpu p50 abs: where a fixed pool underestimated the median by up to 43\%
+OK   gpu p50 abs: underestimated the median by up to 43\%
 OK   gpu p50 disc: underestimated the median by up to 43\%
-OK   gpu class: to errors of $-5$\% to $-34$\%
+OK   gpu class: to p99 errors of $-5$\%, $-24$\%, $-28$\% and $-34$\% at the four loads
 OK   gpu fit: gave the service time $0.085$~ms per context token plus $12.5$~ms per output token ($R^2=0.9998$; the fitted intercept of $-0.02$~s
 OK   gpu sat: saturation throughput of 11.9 requests/s
 OK   gpu k: 0.56~s, this throughput equals 6.6 servers of single-request speed, which we rounded to $k_L=7$
 OK   gpu rate: saturation task rate of 1.69 tasks/s
 OK   gpu n30: (760 tasks at 30\%)
 OK   ld class p99: p99 was within $-8$\% to $+8$\% at all four loads
-OK   ld abs: predicted p99 within 8\% up to 90\% of saturation
+OK   ld abs: matched p99 within 8\%. In a blind test
 OK   ld class p50 90: At 90\% load the median was 46\% too high
 OK   ld pooled p50: predicted the median within $-6$\% to $+10$\% up to 80\% load
 OK   ld pooled p99: overestimated p99 by 24\% to 64\%
 OK   ld EN80: 9\% too high at 80\% (18.5 against 16.9)
 OK   ld EN90: predicted 32.6 requests in the engine against a measured 19.8
 OK   ld rate90: was 7\% below the offered one
-OK   ld slowdown: it rose from 0.97 at $n=1$ to 4.96 at 32 and 36.1 at 256
+OK   ld slowdown: It rose from 0.97 at $z=1$ to 4.96 at 32 and 36.1 at 256
 OK   closed above: it brings 29 of the 63 points at 1.0 or more within $\pm20$\%, against 2 for the stationary prediction and 3 for the open variant, with a median absolute error of 25\% and errors from $-61$\% to $+97$\%
-OK   closed above caps: it brings 23 and 20 of them within
-OK   closed between: it brings 14 of 27 points within $\pm20$\% (19 and 15 with caps of 0.90 and 0.98), against 8
+OK   closed above caps: the other two caps bring at most 23 of the 63 points within
+OK   closed between: it brings 14 of 27 points within $\pm20$\%, against 8
 OK   closed recipe: (29 of 63 points within $\pm20$\%)
 OK   ca2 delta: within $-29$\% to $+36$\% of the needed value (median absolute deviation 16\%)
 OK   ca2 range: The estimate is 1.17 to 1.79 in the AgentInstruct workloads and 1.67 to 2.44 in SWE-Gym
 OK   ca2 0.9: lies between $-9$\% and $+29$\% in sample and between $-23$\% and $+14$\% as held-out means
 OK   ca2 pooled: moves from $-14$\% to $+9$\% at $\rho_L=0.9$ ($+2$\% held out)
-OK   ca2 db: rises to $+29$\%
+OK   ca2 db: the overestimate of DB grows from $+13$\% to $+29$\%
 OK   ca2 swegym: by 31\% to 40\% at $\rho_L=0.9$ (held-out means $+22$\% to $+60$\%)
 OK   ca2 capacity: pool size in 8 of the 12 cases, against 7 with
-OK   gpu2 class p99: its p99 error was $-27$\% to $+32$\%
 OK   gpu2 class p99: predicted p99 within $-27$\% to $+32$\% at all twelve
 OK   gpu2 class p99: within 20\% at 7 of them
-OK   gpu2 class p99: gave p99 errors of $-27$\% to $+32$\%
-OK   gpu2 class p99: this variant predicted p99 within $-27$\% to $+32$\%
+OK   gpu2 class p99: its p99 errors were $-27$\% to $+32$\%
+OK   gpu2 class p99: its p99 errors were $-27$\% to $+32$\%
 OK   gpu2 3b: For the 3B model the error was $+2$\% to $+17$\% at all four loads
 OK   gpu2 fixed p50: by 30\% to 68\%, and on this GPU
-OK   gpu2 fixed p99: p99 errors of $-38$\% to $-52$\% at 90\% load
-OK   gpu2 fixed p99 disc: underestimated p99 at 90\% load by 38\% to 52\%
+OK   gpu2 fixed p99: p99 errors of $-52$\% to $-38$\% at 90\% load
+OK   gpu2 fixed p99 disc: p99 errors of $-52$\% to $-38$\% at 90\% load
 OK   gpu2 rep 80: (116.6~s and 173.3~s at 80\% load)
 OK   gpu2 rep low: their measured p99 differed by 37\% to 49\%
 OK   gpu2 rep 90: At 90\% load the sweeps differed by 10\%
@@ -186,7 +185,95 @@ OK   gpu2 recal: within 0.3\% of the first
 OK   gpu2 ntasks: which gave 219 to 1,228 tasks per load
 OK   gpu2 failed: Of the 61,424 LLM requests, 3 failed
 OK   gpu2 sw: a single request took 26~s at 16,384 context tokens and 83~s at 30,000
-OK   gpu2 n7: of 219 to 714 tasks, differed in p99 by 10\% to 49\% depending on the load
+OK   gpu2 n7: two identical 25-minute runs differed in p99 by 10\% to 49\%
 OK   gpu2 miss: the measured p99 exceeded its target by 26\%
 OK   claude p: $p=0.0376$ and $R=3$
-OK   arrival requests: 50.9 million
+OK   resolved tilt: at most $1.7\times10^{-5}$ in the resolved-run calibrations of Section~\ref{sec:cost} (Claude, $p=0.0257$ and $R=2$)
+OK   posthoc tilt: with this $R$, $1-s\le1.7\times10^{-5}$
+OK   r2 seeds hw: 13\% to 33\% of the p99 with 4 seeds, falls to 5\% to 9\%
+OK   r2 seeds move: moves by more than 4 points
+OK   r2 seeds 0.9: errors are $-54$\% to $-28$\% instead of $-50$\% to $-26$\%, and $-34$\% to $+9$\% instead of $-30$\% to $+13$\%
+OK   r2 pools geo: overestimates the single-environment p99 by 34\% to 147\% at every load
+OK   r2 pools corr: error lies between $-18$\% and $+6$\%, with $-18$\% to $+4$\% at $\rho_L=0.9$
+OK   r2 pools mixed: keeps its overestimate ($+20$\% to $+26$\%)
+OK   r2 pools cong: changes these errors by at most 6 points
+OK   r2 noise geo: at $\rho_L=0.5$ by 10\% to 147\%
+OK   r2 noise corr: errors are $-12$\% to $+9$\% at $\rho_L=0.5$, $-26$\% to $-5$\% at $\rho_L=0.8$ and $-50$\% to $-23$\% at $\rho_L=0.9$
+OK   r2 noise cong: they are $-28$\% to $+20$\% at $\rho_L=0.9$, and DB, the most variable workload, is overestimated by 17\% and 20\%
+OK   r2 iso 32: both predictions are within 7\% except at CV 2 and $\rho_L=0.9$, where the correction overestimates by 18\% (OS) and 15\% (KG)
+OK   r2 iso cv05: (from $-57$\% to $-12$\% without it to $-28$\% to $-5$\% with it) and gives $-10$\% to $+34$\% at CV 1
+OK   r2 iso cv2: it overestimates p99 by 19\% to 88\%, where the empirical-law model alone is within $-17$\% to $-3$\%
+OK   r2 iso hw: reaches 43\% at $k_L=4$
+OK   r2 rule pools: arrival errors of $-2$\% to $+3$\% at all 80 points below 0.95, 0 to $+17$\% at the 18 points between 0.95 and 1.0, and higher p99 at all 42 points at 1.0 or more, by 2\% to 570\%
+OK   arrival requests: 50.9M requests
+OK   capacity runs: The capacity runs had 20 minutes of arrivals each, against 25 for the load runs, and with 283 to 358 tasks per run
+OK   new hours between: The four points between 0.95 and 1.0 have p99 errors of $-17$\% to $+3$\%
+OK   fanout llm spread: at most 3.2 points apart, and at most 1.7 at utilization 0.9
+OK   zero correlation: to a relative difference below $10^{-15}$
+OK   azure 2023: by 90\% to 99\% in the AgentInstruct workloads, under both step laws, and by 24\% to 74\% at $\rho_L=0.7$
+OK   geometric interval MetaGPT/Claude: $+21$\% to $+193$\% (MetaGPT with Claude)
+OK   geometric interval MetaGPT/CodeLlama: $+200$\% to $+234$\% (CodeLlama)
+OK   geometric interval MetaGPT/GPT-4o: $+66$\% to $+161$\% (GPT-4o)
+OK   geometric interval MetaGPT/Qwen: $+55$\% to $+174$\% (Qwen)
+OK   geometric interval ChatDev/CodeLlama: $+186$\% to $+236$\% (ChatDev with CodeLlama)
+OK   geometric median intervals: at the median the intervals lie between $-37$\% and $-19$\%
+OK   two causes: by 18 to 39 points in OS, DB, WebShop and KG, against 9 to 13 points for the needed $c_{a,L}^2$ alone, and by 6 against 7 points in ALFWorld
+OK   trace minute 32: about 77 to 202~s with $k_L=32$
+OK   trace minute range: lasted from 77~s to 72 minutes
+OK   new hours arrival: p99 rose at all 45 points at 1.0 or more, and 64 of 69 points below 0.95 were within $\pm20$\%
+OK   new hours empirical: only 15 of the 23 points below 0.95 are within $\pm20$\%, and the eight others overestimate p99 by 20.2\% to 27.9\%
+OK   geometric at 0.9: ($+14$\% to $+43$\% against $-26$\% to $-50$\%), and only WebShop favors the empirical law ($+37$\% against $-28$\%)
+OK   geometric elsewhere: by 33\% to 108\% at $\rho_L=0.8$. With 32 and 64 servers, it does so by 35\% to 143\% at $\rho_L=0.9$
+OK   two causes replay: is 1.27 to 1.79 times the value of Eq.~(\ref{eq:wait}), and the correlation raises the p99 of a task's total wait to 1.44 to 2.71 times
+OK   cong 0.8 held base: held out instead of $-23$\% to $-6$\%
+OK   small pool geometric: The geometric-law errors are $+52$\% and $+145$\%
+OK   mast heldout run: ($+4$\% to $+32$\% for Claude, $+24$\% to $+35$\% for CodeLlama and $-1$\% to $+7$\% for Qwen)
+OK   mean calls: A run uses 18.9 LLM calls on average
+OK   factor V variance: is 1.16 to 2.30 times the value that Eq.~(\ref{eq:dn}) gives at $\rho_L=0.9$ and 1.24 to 2.82 times at $\rho_L=0.8$
+OK   factor V cv: a positive wait has a CV of 1.7 to 2.1 at $\rho_L=0.9$
+OK   exit-only: is followed by another one in 2.6\% of cases, against 9.5\% after any other attempt. The odds ratio is 0.25 (0.26 for GPT-4o and 0.18 for Claude), from 9,594 attempts
+OK   resolved vs all: is 489~s for the resolved GPT-4o runs against 550~s for all, and 620~s against 924~s for Claude
+OK   halfwidth swegym: the half-width is 4\% and 2\% at $\rho_L=0.5$, 30\% and 20\% at 0.8, and 25\% and 51\% at 0.9
+OK   halfwidth rule: it is 5\% to 15\% at $\rho_L=0.7$ and 9\% to 19\% at 0.8
+OK   hours above: These points come from 15 distinct hours
+OK   hours below: These come from 26 hours, and the 12 exceptions from 9 of them
+OK   rule between: Between 0.95 and 1.0, the arrival error exceeded 20\% in 16 of 27 points
+OK   capacity margins: in 6 of the 12 cases, with the pooled workload included, the replayed p99 of a pool that decides the choice lies within 3\% of the target
+OK   mooncake arrival error: by 21\% to 50\% in the five single-environment workloads, by 13\% in the pooled one and by 3\% to 33\% in SWE-Gym
+OK   mooncake arrival error 6.9a: by 21\% to 50\% in the single-environment workloads and by 13\% in the pooled one, compared with Poisson replays of the same length
+OK   mooncake halfwidth: are 9\% to 29\% for AgentInstruct and 17\% to 47\% for SWE-Gym
+OK   mooncake ratio: is only 1.16 times the mean (1.07 to 1.16 in the parts of the hour that the seeds replay), which gives 0.93 at $\rho_L=0.8$
+OK   azure 2023 ratio: is 1.52 times its mean rate, which gives 1.06 at $\rho_L=0.7$ and 1.22 at 0.8
+OK   mooncake 0.7: At $\rho_L=0.7$ (0.81) the rise was at most 15\%
+OK   shuffle kg swegym: drops from 69\% to 40\%, and for tool-usage errors in SWE-Gym from 26\% to 19\%
+OK   shuffle os db: For OS (20\% against 18\%) and DB (41\% against 39\%)
+OK   shuffle exit: less often than the 17\% found after shuffling
+OK   halvings 0.5: the errors with it at $\rho_L=0.5$ are $+1$\% to $+12$\% (GPT-4o) and $-12$\% to $+7$\% (Claude), against $-22$\% to $-15$\% and $-27$\% to $-20$\% without it
+OK   halvings 0.8 gpt: they are $-22$\% to $+3$\% for GPT-4o, against $-37$\% to $-17$\%
+OK   halvings 0.8 claude: For Claude they are $-86$\%, $+8$\% and $+14$\%, against $-88$\%, $-13$\% and $-10$\%
+OK   classes 0.9: from $-8$\% to $-26$\% in sample and from $-15$\% to $-32$\% held out
+OK   rule classes: 39 of the 40 SWE-Gym points below 0.95 are within $\pm20$\%, against 8 without it, partly because the replay counts only the resolved runs (Section~\ref{sec:ext}). With one class per environment, 31 of the 40 pooled points are, against 28, but between 0.95 and 1.0 only 2 of 9 are, against 8 of 9
+OK   swegym mooncake: $-42$\% for the Claude runs and $-32$\% for the runs of both LLMs together
+OK   rule below 0.85: real arrivals changed p99 by at most 10\% at all 51 points
+OK   rule 0.85-0.95: where 69 points fall, and 9 of them belong to KG
+OK   rule 0.85-0.95 split: at 9 of 23 points, against 2 of 23 for the pooled workload and 1 of 23 for SWE-Gym
+OK   abstract rule band: by over 20\% in 12 of 69 cases
+OK   glance rule band: above 20\% at 12 of 69, 9 of them KG
+OK   rule 0.90-0.95: by 2\% to 24\% in the pooled workload (mean 12\%) and by 4\% to 58\% in KG (mean 20\%), and changed it by $-6$\% to $+68$\% in SWE-Gym
+OK   gpu class service: ALFWorld tasks have many steps (13.4 on average) and short calls, with a mean single-request time of 0.25~s on this engine against 0.56~s for the pooled workload
+OK   cong db ref1: its approximation error changes from $-12$\% to $+35$\% at $\rho_L=0.9$
+OK   matched ratio: The replayed p99 is then 8\% to 37\% higher
+OK   matched emp: 27\% to 45\% for GPT-4o and 35\% to 53\% for Claude under Poisson arrivals up to $\rho_L=0.9$, and 43\% and 53\% with the Mooncake hour
+OK   matched geo: ($+3$\% and $-5$\%), so the offset remains
+OK   matched geo mooncake: the match is lost ($-19$\%)
+OK   matched run: The error moves from $-27$\% to $-5$\% (GPT-4o) and from $-35$\% to $-17$\% (Claude) at $\rho_L=0.5$, and from $-33$\% to $-17$\% and from $-44$\% to $-32$\% at 0.8
+OK   matched heldout: at $\rho_L=0.5$ the errors are $-10$\% to $-3$\% (GPT-4o) and $-37$\% to $-16$\% (Claude), against $-30$\% to $-27$\% and $-48$\% to $-37$\% without it, and at $\rho_L=0.8$ they are $-35$\% to $-11$\% and $-88$\% to $-12$\%, against $-47$\% to $-28$\% and $-90$\% to $-31$\%
+OK   matched both: Against all runs it moves the error from $-29$\% to $-7$\% and from $-40$\% to $-24$\%
+OK   matched run 0.9: for SWE-Gym by 36\% to 47\% against all runs
+OK   matched cong: from between $-47$\% and $-36$\% to between $-28$\% and $-23$\% (Table~\ref{tab:matched})
+OK   matched ca2: Against all runs, the estimate gives $+5$\% to $+6$\% and $c_{a,L}^2=1$ gives $-28$\% to $-23$\%
+OK   matched hw 0.9: (17\% to 63\% for all runs)
+OK   matched threats: at $\rho_L=0.8$ is $-32$\% to $-17$\% in sample, with a half-width of the replayed p99 of 7\% to 29\%
+OK   matched glance: $-44$\% to $-27$\% becomes $-32$\% to $-5$\%, single held-out halves $-88$\% to $-3$\%
+OK   matched concl: underestimated p99 by 33\% to 44\% in sample under Poisson arrivals and by 43\% to 53\% with a real arrival hour
+OK   matched concl run: still underestimated p99 by 17\% for GPT-4o and 32\% for Claude in sample

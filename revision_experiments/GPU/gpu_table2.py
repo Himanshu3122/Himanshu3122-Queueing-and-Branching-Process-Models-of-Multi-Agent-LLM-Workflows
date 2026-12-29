@@ -47,7 +47,7 @@ for i, r in enumerate(c["runs"]):
 
 tex = r"""\begin{table}[!htbp]
 \centering\footnotesize
-\caption{Blind test on a second GPU (one V100 32~GB, float16; Qwen2.5-7B-Instruct and Qwen2.5-3B-Instruct): measured task latency and the errors (\%) of predictions fixed before the load runs. Sweep: two sweeps of the 7B model with the same predictions. Measured: seconds, 95\% bootstrap interval of the p99 in brackets. Fixed pool: corrected model with $k_L=KLV$ servers of single-request speed. +Class: load-dependent server with one service class per environment, the variant chosen on the first GPU. Lower panel: capacity test of the 7B model at the predicted largest rate $\lambda^*$ meeting a p99 target of SLOV~s and at $\pm$10\% of it (rate as a fraction of saturation).}\label{tab:gpu2}
+\caption{Blind test on a second GPU (one V100 32~GB, float16; Qwen2.5-7B-Instruct and Qwen2.5-3B-Instruct): measured task latency and the errors (\%) of predictions fixed before the load runs. Sweep: two sweeps of the 7B model with the same predictions. Measured: seconds, 95\% bootstrap interval of the p99 in brackets. Fixed pool: empirical-law model with $k_L=KLV$ servers of single-request speed. +Class: load-dependent server with one service class per environment, the variant chosen on the first GPU. Lower panel: capacity test of the 7B model at the predicted largest rate $\lambda^*$ meeting a p99 target of SLOV~s and at $\pm$10\% of it (rate as a fraction of saturation).}\label{tab:gpu2}
 \setlength{\tabcolsep}{3pt}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{lrrrrrrrrr}

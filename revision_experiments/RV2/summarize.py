@@ -36,10 +36,10 @@ def seeds():
                       pc(row["err4"]["cong"]), pc(row["err12"]["cong"]), hw(row["replay4"]), hw(row["replay12"])]
         rows.append(" & ".join(cells))
     head = (" & \\multicolumn{6}{c}{$\\rho_L=0.8$} & \\multicolumn{6}{c}{$\\rho_L=0.9$} \\\\ \\cmidrule(lr){2-7}\\cmidrule(lr){8-13}\n"
-            " & \\multicolumn{2}{c}{Corrected} & \\multicolumn{2}{c}{+Cong.} & \\multicolumn{2}{c}{Half-width} & \\multicolumn{2}{c}{Corrected} & \\multicolumn{2}{c}{+Cong.} & \\multicolumn{2}{c}{Half-width} \\\\\n"
+            " & \\multicolumn{2}{c}{Empirical law} & \\multicolumn{2}{c}{+Cong.} & \\multicolumn{2}{c}{Half-width} & \\multicolumn{2}{c}{Empirical law} & \\multicolumn{2}{c}{+Cong.} & \\multicolumn{2}{c}{Half-width} \\\\\n"
             "Workload & 4 & 12 & 4 & 12 & 4 & 12 & 4 & 12 & 4 & 12 & 4 & 12 \\\\\n")
     write("rev_tab_r2_seeds.tex", table("tab:r2seeds",
-        "p99 error (\\%) of the corrected model and of the corrected model with the congestion correction (+Cong.) against the replay with Poisson arrivals, with the paper's 4 replay seeds and with 12 seeds (seeds 0 to 11, which include the 4). Half-width: half-width of the 95\\% interval of the replayed p99, in \\% of the p99.",
+        "p99 error (\\%) of the empirical-law model and of the empirical-law model with the congestion correction (+Cong.) against the replay with Poisson arrivals, with the paper's 4 replay seeds and with 12 seeds (seeds 0 to 11, which include the 4). Half-width: half-width of the 95\\% interval of the replayed p99, in \\% of the p99.",
         "l" + "r" * 12, head, rows))
 
 def pools():
@@ -51,9 +51,9 @@ def pools():
                 cells += [pc(row["err"][m]) for m in ("geometric", "corrected", "cong")]
             rows.append(" & ".join(cells))
     head = (" & & \\multicolumn{3}{c}{$\\rho_L=0.5$} & \\multicolumn{3}{c}{$\\rho_L=0.8$} & \\multicolumn{3}{c}{$\\rho_L=0.9$} \\\\ \\cmidrule(lr){3-5}\\cmidrule(lr){6-8}\\cmidrule(lr){9-11}\n"
-            "Workload & $k_L$ & Geom. & Corr. & +Cong. & Geom. & Corr. & +Cong. & Geom. & Corr. & +Cong. \\\\\n")
+            "Workload & $k_L$ & Geom. & Emp. & +Cong. & Geom. & Emp. & +Cong. & Geom. & Emp. & +Cong. \\\\\n")
     write("rev_tab_r2_pools.tex", table("tab:r2pools",
-        "p99 error (\\%) against the replay with Poisson arrivals for larger pools, $k_L=32$ and 64 LLM servers with $k_T=2k_L$ tool servers (4 seeds of 19,366 tasks): geometric model, corrected model, and corrected model with the congestion correction.",
+        "p99 error (\\%) against the replay with Poisson arrivals for larger pools, $k_L=32$ and 64 LLM servers with $k_T=2k_L$ tool servers (4 seeds of 19,366 tasks): geometric model (Geom.), empirical-law model (Emp.), and empirical-law model with the congestion correction (+Cong.).",
         "lr" + "r" * 9, head, rows))
 
 def noise():
@@ -66,7 +66,7 @@ def noise():
                 cells += [pc(row["err"][m]) for m in ("geometric", "corrected", "cong")]
             rows.append(" & ".join(cells))
     head = (" & & \\multicolumn{2}{c}{CV of $S_L$} & \\multicolumn{3}{c}{$\\rho_L=0.5$} & \\multicolumn{3}{c}{$\\rho_L=0.8$} & \\multicolumn{3}{c}{$\\rho_L=0.9$} \\\\ \\cmidrule(lr){3-4}\\cmidrule(lr){5-7}\\cmidrule(lr){8-10}\\cmidrule(lr){11-13}\n"
-            "Workload & $R^2$ & Tokens & Noisy & Geom. & Corr. & +Cong. & Geom. & Corr. & +Cong. & Geom. & Corr. & +Cong. \\\\\n")
+            "Workload & $R^2$ & Tokens & Noisy & Geom. & Emp. & +Cong. & Geom. & Emp. & +Cong. & Geom. & Emp. & +Cong. \\\\\n")
     write("rev_tab_r2_noise.tex", table("tab:r2noise",
         "p99 error (\\%) when every token-derived LLM service time is multiplied by an independent lognormal factor of mean 1, so that token counts explain a share $R^2$ of the service-time variance (0.29 and 0.44, the BurstGPT fits of Section~\\ref{sec:service}). The model is recalibrated on the perturbed mean and CV; 4 replay seeds.",
         "lr" + "r" * 11, head, rows))
@@ -82,9 +82,9 @@ def isolated():
                               str(round(100 * row["sim"]["p99_halfwidth"] / row["sim"]["p99"]))]
                 rows.append(" & ".join(cells))
     head = (" & & & \\multicolumn{3}{c}{$\\rho_L=0.8$} & \\multicolumn{3}{c}{$\\rho_L=0.9$} \\\\ \\cmidrule(lr){4-6}\\cmidrule(lr){7-9}\n"
-            "Workload & $k_L$ & CV & Corr. & +Cong. & Half-width & Corr. & +Cong. & Half-width \\\\\n")
+            "Workload & $k_L$ & CV & Emp. & +Cong. & Half-width & Emp. & +Cong. & Half-width \\\\\n")
     write("rev_tab_r2_isolated.tex", table("tab:r2isolated",
-        "p99 error (\\%) of the corrected model and of the corrected model with the congestion correction against the simulation under the model's own assumptions (reference~1), for pool sizes $k_L$ and LLM service-time CVs other than the calibrated ones ($k_T=2k_L$; 4 seeds of 19,366 tasks). Half-width: half-width of the 95\\% interval of the simulated p99, in \\% of the p99.",
+        "p99 error (\\%) of the empirical-law model and of the empirical-law model with the congestion correction against the simulation under the model's own assumptions (reference~1), for pool sizes $k_L$ and LLM service-time CVs other than the calibrated ones ($k_T=2k_L$; 4 seeds of 19,366 tasks). Half-width: half-width of the 95\\% interval of the simulated p99, in \\% of the p99.",
         "lrr" + "r" * 6, head, rows))
 
 

@@ -1,13 +1,13 @@
 \begin{table}[!htbp]
 \centering\footnotesize
-\caption{p99 error (\%) of the corrected model (Corr.) and its extensions against replays of real trajectories (Poisson arrivals): one service class per environment (Class), the run factor (Run), and both. Held out: calibrated on half of the trajectories and compared with the replay of the other half, mean over the splits of Section~\ref{sec:heldout} (AgentInstruct, 5 splits) or 3 random halvings (SWE-Gym). $\tau^2$: estimated variance of the log run factor (one value per class). The four other single-environment AgentInstruct workloads have $\tau^2\le0.002$, and their errors are unchanged. Class variants apply only to pooled workloads.}\label{tab:ext}
+\caption{p99 error (\%) of the empirical-law model (Emp.) and its extensions against replays of real trajectories (Poisson arrivals): one service class per environment (Class), the run factor (Run), and both. Held out: calibrated on half of the trajectories and compared with the replay of the other half, mean over the splits of Section~\ref{sec:heldout} (AgentInstruct, 5 splits) or 3 random halvings (SWE-Gym). $\tau^2$: estimated variance of the log run factor (one value per class). The four other single-environment AgentInstruct workloads have $\tau^2\le0.002$, and their errors are unchanged. Class variants apply only to pooled workloads; for SWE-Gym both, the classes are the two LLMs.}\label{tab:ext}
 \setlength{\tabcolsep}{2.6pt}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{llrrrrrrrrr}
 \toprule
  & & & \multicolumn{4}{c}{In sample} & \multicolumn{4}{c}{Held out} \\
 \cmidrule(lr){4-7}\cmidrule(lr){8-11}
-Workload & $\tau^2$ & $\rho_L$ & Corr. & Class & Run & Both & Corr. & Class & Run & Both \\
+Workload & $\tau^2$ & $\rho_L$ & Emp. & Class & Run & Both & Emp. & Class & Run & Both \\
 \midrule
 AgentInstruct DB & 0.12 & 0.5 & $-$7 & -- & $-$3 & -- & $-$9 & -- & $-$6 & -- \\
  &  & 0.8 & $-$11 & -- & $-$7 & -- & $-$23 & -- & $-$20 & -- \\

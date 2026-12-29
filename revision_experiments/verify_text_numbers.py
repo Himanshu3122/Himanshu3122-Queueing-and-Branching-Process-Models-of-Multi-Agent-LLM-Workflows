@@ -88,8 +88,8 @@ cf = lambda d, e, r: tex_signed(d[(e, r)]["error_vs_counterfactual"])  # noqa: E
 checks += [
     ("shuffle", f"shuffled errors are {cf(a,'gpt-4o',0.5)}\\% and {cf(a,'gpt-4o',0.8)}\\% for GPT-4o and {cf(a,'claude',0.5)}\\% and {cf(a,'claude',0.8)}\\% for Claude"),
     ("across 0.5", f"error at $\\rho_L=0.5$ into {cf(b,'gpt-4o',0.5)}\\% (GPT-4o) and {cf(b,'claude',0.5)}\\% (Claude)"),
-    ("across 0.8", f"this test gives {cf(b,'gpt-4o',0.8)}\\% and {cf(b,'claude',0.8)}\\%"),
-    ("pooled draw", f"falls from {tex_signed(a[('mixed',0.5)]['error_vs_replay'])}\\% to {cf(a,'mixed',0.5)}\\% at $\\rho_L=0.5$ and from {tex_signed(a[('mixed',0.8)]['error_vs_replay'])}\\% to {cf(a,'mixed',0.8)}\\%"),
+    ("across 0.8", f"this second replay gives {cf(b,'gpt-4o',0.8)}\\% and {cf(b,'claude',0.8)}\\%"),
+    ("pooled draw", f"moves from {tex_signed(a[('mixed',0.5)]['error_vs_replay'])}\\% to {cf(a,'mixed',0.5)}\\% at $\\rho_L=0.5$ and from {tex_signed(a[('mixed',0.8)]['error_vs_replay'])}\\% to {cf(a,'mixed',0.8)}\\%"),
 ]
 
 # ---- R2-02 cost (Sec. 7)
@@ -103,7 +103,7 @@ checks += [
     ("measured", f"so {c['all']['measured']['calls_per_success']:.1f} LLM calls are spent"),
     ("per-model factors", f"({c['gpt-4o']['A_resolved_only']['factor']:.1f} for GPT-4o, {c['claude']['A_resolved_only']['factor']:.1f} for Claude)"),
     ("R0", f"gives $P_s={c['all']['R0_geometric']['model_success_prob']:.2f}$ ({c['all']['R0_empirical']['model_success_prob']:.2f} with the empirical step law), against a measured {c['all']['measured']['resolved_share']:.3f}"),
-    ("held-out outcome", f"by {tex_signed(c['D_outcome_based_heldout']['mean_rel_error'], 1)}\\% on average (range {tex_signed(c['D_outcome_based_heldout']['min_rel_error'])}\\% to {tex_signed(c['D_outcome_based_heldout']['max_rel_error'])}\\%)"),
+    ("held-out outcome", f"by {tex_signed(c['D_outcome_based_heldout']['mean_rel_error'], 1)}\\% on average (range {tex_signed(c['D_outcome_based_heldout']['min_rel_error'])}\\% to {tex_signed(c['D_outcome_based_heldout']['max_rel_error'])}\\%, not tabulated)"),
     ("transfer", f"by {u(c['D_transfer_gpt-4o_to_claude']['rel_error'])}\\%, and calibrated on Claude it underestimates GPT-4o by {u(c['D_transfer_claude_to_gpt-4o']['rel_error'])}\\%"),
 ]
 m = J("A_existing/out/summary.json")["misc"]
@@ -133,7 +133,7 @@ ga = ho["geometric|all"]
 checks += [
     ("heldout above", f"all {ga['above']['n']} new points underestimate p99, by {u(ga['above']['p99_err_max'])}\\% to {u(ga['above']['p99_err_min'])}\\%"),
     ("heldout below", f"{ga['below']['within_tol']} of {ga['below']['n']} points are within $\\pm20$\\%"),
-    ("heldout mean", f"The mean error stays within {u(ga['below']['mean_err_abs_max'])}\\%"),
+    ("heldout mean", f"The mean error below 0.95 stays within {u(ga['below']['mean_err_abs_max'])}\\%"),
     ("heldout spearman", f"is ${ho['geometric|azure2024']['spearman_x_vs_p99_err']['rho']:.2f}$ on the new Azure 2024 hours and ${ho['geometric|burstgpt']['spearman_x_vs_p99_err']['rho']:.2f}$ on BurstGPT"),
 ]
 
@@ -155,7 +155,7 @@ e8, e9, m8, m9 = r20["single_exponential_service_0.8"], r20["single_exponential_
 checks.append(("mmk high", f"({tex_signed(e8[0])}\\% to {tex_signed(e8[1])}\\% at $\\rho_L=0.8$ and {tex_signed(e9[0])}\\% to {tex_signed(e9[1])}\\% at $\\rho_L=0.9$, against {tex_signed(m8[0])}\\% to {tex_signed(m8[1])}\\% and {tex_signed(m9[0])}\\% to {tex_signed(m9[1])}\\%)"))
 rt = r20["runtime"]
 checks.append(("runtime", f"One prediction takes {rt['model_prediction_s']:.2f}~s on one CPU core, against {rt['replay_4seeds_s']:.1f}~s for a replay"))
-checks.append(("speedup", f"about {round(r20['speedup_vs_replay'], -1):.0f} times faster than the replay"))
+checks.append(("speedup", f"about {round(r20['speedup_vs_replay'], -1):.0f} times faster than this replay"))
 n_below = 17 + ga["below"]["n"]; n_above = 6 + ga["above"]["n"]
 _HO_BELOW = [r["error"]["p99"] for r in J("R2-06/out/rule_heldout_hours.json")["results"]["rows"] if r["law"] == "geometric" and r["x"] < 0.95]
 assert len(_HO_BELOW) == ga["below"]["n"]
@@ -166,19 +166,16 @@ checks.append(("heldout three", f"the three others overestimate p99 by {100*min(
 RS = J("EXT/out/summary.json")["rule_split"]
 aa, tt = RS["all_arrival"], RS["total"]
 assert aa["above"]["n"] == 63 and aa["above"]["under"] == 0 and all(tt[w]["above"]["under"] == tt[w]["above"]["n"] == 21 for w in tt)
-checks.append(("abstract rule", f"at 1.0 or more they raised replayed p99 at all {aa['above']['n']} points, and below 0.95 changed it by at most 20\\% at {aa['below']['within_tol']} of {aa['below']['n']}"))
 checks.append(("rule arr above", f"real arrivals raised the replayed p99 in all {aa['above']['n']} points, by {u(aa['above']['min'])}\\% to {u(aa['above']['max']):s}\\%".replace("1880", "1,880")))
 checks.append(("rule arr below", f"the arrival error was within $\\pm20$\\% in {aa['below']['within_tol']} of {aa['below']['n']} points (${s(aa['below']['min'])}$\\% to ${s(aa['below']['max'])}$\\%)"))
 sp = RS["spearman_arrival"].values()
 checks.append(("rule spearman", f"arrival error is {min(sp):.2f} to {max(sp):.2f} within each workload"))
 sw, kg = tt["swegym"]["below"], tt["kg"]["below"]
 ps, pk = RS["poisson"]["swegym"], RS["poisson"]["kg"]
-checks.append(("rule totals", f"it is ${s(sw['min'])}$\\% to ${s(sw['max'])}$\\% for SWE-Gym and ${s(kg['min'])}$\\% to ${s(kg['max'])}$\\% for KG, whose Poisson errors are ${s(min(ps.values()))}$\\% to ${s(max(ps.values()))}$\\% and ${s(min(pk.values()))}$\\% to ${s(max(pk.values()))}$\\%"))
+checks.append(("rule totals", f"the total error of the empirical-law model is ${s(sw['min'])}$\\% to ${s(sw['max'])}$\\% for SWE-Gym and ${s(kg['min'])}$\\% to ${s(kg['max'])}$\\% for KG, whose Poisson errors are ${s(min(ps.values()))}$\\% to ${s(max(ps.values()))}$\\% and ${s(min(pk.values()))}$\\% to ${s(max(pk.values()))}$\\%"))
 xb = RS["ext"]["swegym"]["run"]["bands"]["below"]
 _ka = RS["arrival"]["kg"]["below"]
 assert aa["below"]["n"] - aa["below"]["within_tol"] - (_ka["n"] - _ka["within_tol"]) == 3
-checks.append(("rule kg exc", f"except at the {aa['below']['n'] - aa['below']['within_tol']} points where real arrivals changed p99 by more than 20\\%, {_ka['n'] - _ka['within_tol']} of them for KG"))
-checks.append(("recipe 12", f"changed p99 by more than 20\\% ({aa['below']['n'] - aa['below']['within_tol']} of {aa['below']['n']} points)"))
 checks.append(("rule ext", f"{xb['within_tol']} of the {xb['n']} SWE-Gym points below 0.95 are within"))
 _gm = {r["rho_llm"]: r["error"]["replay_poisson"]["p99"] for r in json.loads((REV / "_repo/results/real/full/real_validation.json" if (REV / "_repo").is_dir() else REV.parent / "results/real/full/real_validation.json").read_text())["results"]["environments"]["mixed"]["rows"]}
 checks.append(("pooled poisson", f"with the geometric step law used here (${s(_gm[0.7])}$\\% at $\\rho_L=0.7$ and ${s(_gm[0.8])}$\\% at 0.8"))
@@ -236,7 +233,7 @@ checks.append(("mast metagpt transfer", "reproduces each group's own errors with
 E = J("EXT/out/summary.json")
 P, SG = E["AgentInstruct pooled"], {k: E[f"SWE-Gym {k}"] for k in ("GPT-4o", "Claude")}
 DB = E["AgentInstruct DB"]
-checks.append(("ext pooled class", f"the p99 error falls from ${s(P['0.5']['in']['base'])}$\\% to ${s(P['0.5']['in']['class'])}$\\% at $\\rho_L=0.5$ and from ${s(P['0.8']['in']['base'])}$\\% to ${s(P['0.8']['in']['class'])}$\\% at $\\rho_L=0.8$, and the held-out halves give ${s(P['0.5']['heldout_mean']['class'])}$\\% and ${s(P['0.8']['heldout_mean']['class'])}$\\%"))
+checks.append(("ext pooled class", f"the p99 error moves from ${s(P['0.5']['in']['base'])}$\\% to ${s(P['0.5']['in']['class'])}$\\% at $\\rho_L=0.5$ and from ${s(P['0.8']['in']['base'])}$\\% to ${s(P['0.8']['in']['class'])}$\\% at $\\rho_L=0.8$, and the held-out halves give ${s(P['0.5']['heldout_mean']['class'])}$\\% and ${s(P['0.8']['heldout_mean']['class'])}$\\%"))
 checks.append(("ext pooled run", f"The run factor alone makes this workload worse (${s(P['0.5']['in']['run'])}$\\% and ${s(P['0.8']['in']['run'])}$\\%)"))
 checks.append(("ext pooled tau", f"($\\tau^2={E['tau2']['agentinstruct/mixed']['run'][0]:.2f}$)"))
 g, c = SG["GPT-4o"], SG["Claude"]
@@ -246,7 +243,6 @@ assert round(100 * g['0.8']['in']['run']) == 0
 checks.append(("ext swegym in 0.8", f"and at $\\rho_L=0.8$ from ${s(g['0.8']['in']['base'])}$\\% to 0 and from ${s(c['0.8']['in']['base'])}$\\% to ${s(c['0.8']['in']['run'])}$\\%"))
 assert round(100 * c['0.5']['heldout_mean']['run']) == 0
 hb = [x['0.5']['heldout_mean']['base'] for x in (g, c)] + [x['0.8']['heldout_mean']['base'] for x in (g, c)]
-checks.append(("ext swegym out", f"the errors with the factor are ${s(g['0.5']['heldout_mean']['run'])}$\\% and 0 at $\\rho_L=0.5$ and ${s(g['0.8']['heldout_mean']['run'])}$\\% and ${s(c['0.8']['heldout_mean']['run'])}$\\% at $\\rho_L=0.8$, against ${s(min(hb))}$\\% to ${s(max(hb))}$\\% without it"))
 checks.append(("ext db", f"($\\tau^2={E['tau2']['agentinstruct/db']['run'][0]:.2f}$), which moves its error from ${s(DB['0.5']['in']['base'])}$\\% to ${s(DB['0.5']['in']['run'])}$\\% at $\\rho_L=0.5$ and from ${s(DB['0.8']['in']['base'])}$\\% to ${s(DB['0.8']['in']['run'])}$\\% at $\\rho_L=0.8$"))
 assert max(E['tau2'][f'agentinstruct/{e}']['run'][0] for e in ("os", "alfworld", "webshop", "kg")) <= 0.002
 checks.append(("ext others tau", "have $\\tau^2\\le0.002$ and are unchanged"))
@@ -257,14 +253,14 @@ checks.append(("selftest", "to a relative difference below $2\\times10^{-12}$"))
 assert E["selftest_max"] < 2e-12
 M = E["mast"]
 cg, cq = M["ChatDev/GPT-4o"], M["ChatDev/Qwen"]
-checks.append(("ext mast chatdev", f"the p99 error moves from ${s(cg['in']['emp']['p99'])}$\\% to ${s(cg['in']['run']['p99'])}$\\% for GPT-4o ($\\tau^2={cg['tau2']:.2f}$) and from ${s(cq['in']['emp']['p99'])}$\\% to ${s(cq['in']['run']['p99'])}$\\% for Qwen ($\\tau^2={cq['tau2']:.2f}$), with held-out means of ${s(cg['heldout']['emp+run']['p99']['mean'])}$\\% and ${s(cq['heldout']['emp+run']['p99']['mean'])}$\\%, and the median error falls from ${s(cg['in']['emp']['p50'])}$\\% to ${s(cg['in']['run']['p50'])}$\\% and from ${s(cq['in']['emp']['p50'])}$\\% to ${s(cq['in']['run']['p50'])}$\\%"))
+checks.append(("ext mast chatdev", f"For GPT-4o ($\\tau^2={cg['tau2']:.2f}$) the p99 error moves from ${s(cg['in']['emp']['p99'])}$\\% to ${s(cg['in']['run']['p99'])}$\\% (held-out mean ${s(cg['heldout']['emp+run']['p99']['mean'])}$\\%, single splits $-21$\\% to $+84$\\%), and for Qwen ($\\tau^2={cq['tau2']:.2f}$) from ${s(cq['in']['emp']['p99'])}$\\% to ${s(cq['in']['run']['p99'])}$\\% (held-out mean ${s(cq['heldout']['emp+run']['p99']['mean'])}$\\%, single splits $-60$\\% to $+62$\\%). The held-out means are much closer to zero than without the factor, but a single calibration can still miss by more than the error that the factor removes. The median error falls from ${s(cq['in']['emp']['p50'])}$\\% to ${s(cq['in']['run']['p50'])}$\\% for Qwen and from ${s(cg['in']['emp']['p50'])}$\\% to ${s(cg['in']['run']['p50'])}$\\% for GPT-4o"))
 MG = [k for k in M if k.startswith("MetaGPT")]
 dlt = [M[k]['in']['run']['p99'] - M[k]['in']['emp']['p99'] for k in MG]
 tl = [M[k]['tau2'] for k in MG]
-checks.append(("ext mast metagpt", f"$\\tau^2$ is {min(tl):.2f} to {max(tl):.2f}, the factor raises the p99 error by {u(min(dlt))} to {u(max(dlt))} points"))
+checks.append(("ext mast metagpt", f"($\\tau^2$ of {min(tl):.2f} to {max(tl):.2f}) the factor raises the p99 error by {u(min(dlt))} to {u(max(dlt))} points"))
 mc, ml = M["MetaGPT/Claude"], M["MetaGPT/CodeLlama"]
 assert round(100 * mc['in']['emp']['p99']) == 0
-checks.append(("ext mast claude", f"from 0 to ${s(mc['in']['run']['p99'])}$\\% for Claude and from ${s(ml['in']['emp']['p99'])}$\\% to ${s(ml['in']['run']['p99'])}$\\% for CodeLlama"))
+checks.append(("ext mast claude", f"Claude (0 to ${s(mc['in']['run']['p99'])}$\\%) and CodeLlama (${s(ml['in']['emp']['p99'])}$\\% to ${s(ml['in']['run']['p99'])}$\\%)"))
 assert M["ChatDev/CodeLlama"]["tau2"] == 0
 checks.append(("ext mast codellama", "ChatDev with CodeLlama has $\\tau^2=0$ and is unchanged"))
 W = E["wait"]
@@ -285,17 +281,16 @@ C_RAW = J("EXT/out/capacity_planning.json")
 single = [(e, f) for e in SINGLE for f in C[e]]
 emp = [C[e][f]["empirical"] - C[e][f]["replay_k"] for e, f in single]
 assert (emp.count(0), emp.count(-1), emp.count(-2)) == (3, 6, 1) and C["kg"]["1.25"]["empirical"] - C["kg"]["1.25"]["replay_k"] == -2
-checks.append(("cap emp", "chooses the replay's pool size in 3 of the 10 single-environment cases, one server fewer in 6 and two fewer in one (KG at 1.25 times)"))
+checks.append(("cap emp", "both find the replay's size in 3 of the 10 cases. The first chooses too few servers in the other 7, by two servers for KG at 1.25 times, and the second in 6"))
 mm = [C[e][f]["mmk"] - C[e][f]["replay_k"] for e, f in single]
 assert (mm.count(0), mm.count(-1), mm.count(2)) == (3, 6, 1) and C["os"]["1.1"]["mmk"] - C["os"]["1.1"]["replay_k"] == 2
-checks.append(("cap mmk", "M/M/$k$ pools choose the replay's size in 3 cases, one server fewer in 6 and two servers more in one (OS at 1.10 times)"))
 assert all(C[e][f]["geometric"] is None for e, f in single)
 assert all(C[e][f]["noqueue"] == 7 for e, f in single)
 assert sum(C[e][f]["empirical"] + 1 >= C[e][f]["replay_k"] for e, f in single) == 9
 checks.append(("cap plus one", "One server added to its choice met the target in 9 of the 10 cases"))
 assert [C["mixed"][f]["class"] for f in ("1.1", "1.25")] == [8, 8] and [C["mixed"][f]["replay_k"] for f in ("1.1", "1.25")] == [9, 8]
 assert all(C["mixed"][f][p] is None for f in ("1.1", "1.25") for p in ("empirical", "mmk", "noqueue"))
-checks.append(("cap class", "the replay needs 9 servers for the 1.10 target and 8 for the 1.25 target. The corrected model, M/M/$k$ and the composition without queueing find no pool that meets either target, because of the pooled-workload bias, and the class model chooses 8 servers for both"))
+checks.append(("cap class", "the replay needs 9 servers for the 1.10 target and 8 for the 1.25 target. The empirical-law model, M/M/$k$ and the composition without queueing find no pool that meets either target, because of the pooled-workload bias, and the class model chooses 8 servers for both"))
 # ---- rho_L at 7 and 8 servers in the capacity replays (repair 2026-12-18, audit I-027)
 _rk = {k: [row["rho_llm"] for e in C_RAW["results"].values() for row in e["rows"] if row["k"] == k] for k in (7, 8)}
 assert {round(x, 2) for x in _rk[7]} == {0.92}
@@ -323,7 +318,7 @@ checks.append(("cong 0.9 in", f"is {to_(*c9)} with the correction instead of {to
 checks.append(("cong 0.9 held", f"and {to_(*hc9)} instead of {to_(*hb9)} as held-out means"))
 checks.append(("cong 0.8", f"it is {to_(*c8)} instead of {to_(*b8)} in sample, and {to_(*hc8)} held out"))
 checks.append(("cong ref1", f"is {to_(*r1c9)} instead of {to_(*r1b9)}"))
-checks.append(("cong db", f"is now overestimated (${s(CG['db/0.9']['corr'])}$\\%)"))
+checks.append(("cong db", f"Against the replay the overestimate is only ${s(CG['db/0.9']['corr'])}$\\%"))
 checks.append(("cong kg alf", f"keep the largest underestimates (${s(CG['kg/0.9']['corr'])}$\\% and ${s(CG['alfworld/0.9']['corr'])}$\\%)"))
 assert sorted(SINGLE, key=lambda e: CG[f"{e}/0.9"]["corr"])[:2] == ["kg", "alfworld"]
 pm = CG["mixed/0.9"]
@@ -347,10 +342,11 @@ checks.append(("probe 0.5", f"({min(x['dep_w_pred'] for x in p5):.2f} to {max(x[
 cc = [C[e][f]["corr"] - C[e][f]["replay_k"] for e, f in single]
 assert (cc.count(0), cc.count(-1), cc.count(1)) == (5, 4, 1) and C["os"]["1.1"]["corr"] - C["os"]["1.1"]["replay_k"] == 1
 assert [C["mixed"][f]["corr"] for f in ("1.1", "1.25")] == [9, 8]
-checks.append(("cap corr", "chooses the replay's pool size in 5 of the 10 single-environment cases, one server fewer in 4 and one more in one (OS at 1.10 times)"))
-checks.append(("cap corr pooled", "it chooses the replay's 9 and 8 servers. It is thus never more than one server off in the 12 cases"))
-checks.append(("abs cong", f"(parameter-free correction: ${s(c9[0])}$\\% to ${s(c9[1])}$\\%)"))
-checks.append(("concl cong", f"p99 error at utilization 0.9 is {to_(*b9)}. Correlating the waits through the autocorrelation of the M/M/$k$ queue, without a fitted parameter, gives {to_(*c9)} with $c_{{a,L}}^2=1$, and "))
+checks.append(("cap corr", "it finds the replay's size in 5 of the 10 cases and is one server off in the others, but in the 4 cases with one server too few"))
+checks.append(("cap corr pooled", "the model chooses the replay's 9 and 8 servers"))
+checks.append(("abs cong", f"A correction for correlated waits, which also makes single waits more variable, gives ${s(c9[0])}$\\% to ${s(c9[1])}$\\%"))
+checks.append(("concl cong", f"A correction that takes the correlation from the autocorrelation of the M/M/$k$ queue, without a fitted parameter, gives errors of {to_(*c9)}"))
+checks.append(("concl 0.9", f"At utilization 0.9, the p99 error in the AgentInstruct environments is {to_(*b9)}"))
 
 
 # ---- multi-tenant shared pool (EXT/multitenant.py, multitenant_reweight.py, multitenant_seeds.py)
@@ -438,7 +434,7 @@ LV = {(r["variant"], r["level"]): r for r in LD}
 pc = [LV[("little+class", lv)]["err_p99"] for lv in (30, 60, 80, 90)]
 checks.append(("ld class p99", f"p99 was within ${s(min(pc))}$\\% to ${s(max(pc))}$\\% at all four loads"))
 assert max(abs(x) for x in pc) < 0.085
-checks.append(("ld abs", "predicted p99 within 8\\% up to 90\\% saturation"))
+checks.append(("ld abs", "matched p99 within 8\\%. In a blind test"))
 mc = [LV[("little+class", lv)]["err_p50"] for lv in (30, 60, 80)]
 assert max(abs(x) for x in mc) <= 0.175
 checks.append(("ld class p50 90", f"At 90\\% load the median was {u(LV[('little+class', 90)]['err_p50'])}\\% too high"))
@@ -455,15 +451,15 @@ checks.append(("ld EN90", f"predicted {e90['mean_in_engine']:.1f} requests in th
 checks.append(("ld rate90", f"was {u(1 - e90['measured_llm_rate'] / e90['model_llm_rate'])}\\% below the offered one"))
 SL = json.loads((REV / "GPU" / "out" / "gpu_loaddep.json").read_text())["slowdown"]
 fs = dict(zip(SL["n"], SL["f"]))
-checks.append(("ld slowdown", f"It rose from {fs[1]:.2f} at $n=1$ to {fs[32]:.2f} at 32 and {fs[256]:.1f} at 256"))
+checks.append(("ld slowdown", f"It rose from {fs[1]:.2f} at $z=1$ to {fs[32]:.2f} at 32 and {fs[256]:.1f} at 256"))
 
 # ---- closed PSA (EXT/psa_closed.py) and estimated c_a^2 (EXT/ca2_estimate.py, run_ca2.py)
 PC = J("EXT/out/psa_closed.json")["results"]["evaluation"]
 CA = PC["all"]
 a95 = CA["closed_total_0.95"]["above"]
 checks.append(("closed above", f"it brings {a95['within20']} of the {a95['n']} points at 1.0 or more within $\\pm20$\\%, against {CA['stationary_total']['above']['within20']} for the stationary prediction and {A['psa_total_0.95']['above']['within20']} for the open variant, with a median absolute error of {u(a95['median_abs'])}\\% and errors from ${s(a95['min'])}$\\% to ${s(a95['max'])}$\\%"))
-checks.append(("closed above caps", f"it brings {CA['closed_total_0.9']['above']['within20']} and {CA['closed_total_0.98']['above']['within20']} of these points within"))
-checks.append(("closed between", f"it brings {CA['closed_total_0.95']['between']['within20']} of {CA['closed_total_0.95']['between']['n']} points within $\\pm20$\\% ({CA['closed_total_0.9']['between']['within20']} and {CA['closed_total_0.98']['between']['within20']} with caps of 0.90 and 0.98), against {CA['stationary_total']['between']['within20']}"))
+checks.append(("closed above caps", f"the other two caps bring at most {max(CA['closed_total_0.9']['above']['within20'], CA['closed_total_0.98']['above']['within20'])} of the 63 points within"))
+checks.append(("closed between", f"it brings {CA['closed_total_0.95']['between']['within20']} of {CA['closed_total_0.95']['between']['n']} points within $\\pm20$\\%, against {CA['stationary_total']['between']['within20']}"))
 # (shortened text no longer states this; see Table tab:psa) checks.append(("closed below", f"below 0.95 it brings {CA['closed_total_0.95']['below']['within20']} of {CA['closed_total_0.95']['below']['n']} points within"))
 assert CA["closed_total_0.95"]["below"]["within20"] == A["psa_total_0.95"]["below"]["within20"]
 pw = [PC[w]["closed_total_0.95"]["above"]["within20"] for w in ("pooled", "kg", "swegym")]
@@ -488,7 +484,7 @@ checks.append(("ca2 0.9", f"lies between ${s(min(i9))}$\\% and ${s(max(i9))}$\\%
 i8 = [ins(e, 0.8) for e in SINGLE]; h8 = [ho(e, 0.8) for e in SINGLE]
 # (shortened text no longer states this) checks.append(("ca2 0.8", f"it lies between ${s(min(i8))}$\\% and ${s(max(i8))}$\\% (held out, ${s(min(h8))}$\\% to ${s(max(h8))}$\\%)"))
 checks.append(("ca2 pooled", f"moves from $-14$\\% to ${s(ins('mixed', 0.9))}$\\% at $\\rho_L=0.9$ (${s(ho('mixed', 0.9))}$\\% held out)"))
-checks.append(("ca2 db", f"rises to ${s(ins('db', 0.9))}$\\%"))
+checks.append(("ca2 db", f"the overestimate of DB grows from $+13$\\% to ${s(ins('db', 0.9))}$\\%"))
 sw9 = [[r for r in SW[e]["in_sample"] if r["rho_llm"] == 0.9][0]["run_ca2_corr"] for e in SW]
 sh9 = [_np.mean([r["run_ca2_corr"] for r in SW[e]["heldout"] if r["rho_llm"] == 0.9]) for e in SW]
 checks.append(("ca2 swegym", f"by {u(min(sw9))}\\% to {u(max(sw9))}\\% at $\\rho_L=0.9$ (held-out means ${s(min(sh9))}$\\% to ${s(max(sh9))}$\\%)"))
@@ -506,7 +502,7 @@ cl = [lv["err"][r]["ld_little+class"]["p99"] / 100 for n in ("ai7b", "ai3b") for
 assert len(cl) == 12
 w20 = sum(abs(x) <= 0.20 for x in cl)
 for txt in (f"predicted p99 within ${s(min(cl))}$\\% to ${s(max(cl))}$\\% at all twelve",
-            f"within 20\\% at {w20} of them", f"it had p99 errors of ${s(min(cl))}$\\% to ${s(max(cl))}$\\%", f"it predicted p99 within ${s(min(cl))}$\\% to ${s(max(cl))}$\\%"):
+            f"within 20\\% at {w20} of them", f"its p99 errors were ${s(min(cl))}$\\% to ${s(max(cl))}$\\%", f"its p99 errors were ${s(min(cl))}$\\% to ${s(max(cl))}$\\%"):
     checks.append(("gpu2 class p99", txt))
 b3 = [lv["err"]["rep0"]["ld_little+class"]["p99"] / 100 for lv in G2["ai3b"]["levels"]]
 checks.append(("gpu2 3b", f"For the 3B model the error was ${s(min(b3))}$\\% to ${s(max(b3))}$\\% at all four loads"))
@@ -595,7 +591,6 @@ if _R2.is_dir():
     _ns = [_no[f"{e}/{r2}"] for e in SINGLE for r2 in ("0.29", "0.44")]
     _cvt = [_no[k]["meta"]["cv_token"] for k in _no]
     _cvn = [_no[k]["meta"]["cv_noisy"] for k in _no]
-    checks.append(("r2 noise cv", f"rises from between {min(_cvt):.2f} and {max(_cvt):.2f} to between {min(_cvn):.2f} and {max(_cvn):.2f}"))
     _nr = lambda rho, m: [r_["err"][m] for v in _ns for r_ in v["rows"] if r_["rho_llm"] == rho]
     checks.append(("r2 noise geo", f"at $\\rho_L=0.5$ by {round(100 * min(_nr(0.5, 'geometric')))}\\% to {round(100 * max(_nr(0.5, 'geometric')))}\\%"))
     checks.append(("r2 noise corr", f"errors are {_r(_nr(0.5, 'corrected'))} at $\\rho_L=0.5$, {_r(_nr(0.8, 'corrected'))} at $\\rho_L=0.8$ and {_r(_nr(0.9, 'corrected'))} at $\\rho_L=0.9$"))
@@ -606,9 +601,9 @@ if _R2.is_dir():
     _i32 = [r_["err"][m] for e in ("os", "kg") for cv in ("0.5", "1.0") for r_ in _is[f"{e}/32/{cv}"] for m in ("corrected", "cong")] + \
            [r_["err"][m] for e in ("os", "kg") for r_ in _is[f"{e}/32/2.0"] for m in ("corrected", "cong") if not (m == "cong" and r_["rho_llm"] == 0.9)]
     _c2 = sorted(round(100 * _is[f"{e}/32/2.0"][1]["err"]["cong"]) for e in ("os", "kg"))
-    checks.append(("r2 iso 32", f"both predictions are within {round(100 * max(abs(x) for x in _i32))}\\% except at CV 2 and $\\rho_L=0.9$, where the correction overestimates by {_c2[0]}\\% and {_c2[1]}\\%"))
+    checks.append(("r2 iso 32", f"both predictions are within {round(100 * max(abs(x) for x in _i32))}\\% except at CV 2 and $\\rho_L=0.9$, where the correction overestimates by {_c2[1]}\\% (OS) and {_c2[0]}\\% (KG)"))
     checks.append(("r2 iso cv05", f"(from {_p(min(_ir((4, 8), '0.5', 'corrected')))}\\% to {_p(max(_ir((4, 8), '0.5', 'corrected')))}\\% without it to {_r(_ir((4, 8), '0.5', 'cong'))} with it) and gives {_r(_ir((4, 8), '1.0', 'cong'))} at CV 1"))
-    checks.append(("r2 iso cv2", f"it overestimates p99 by {round(100 * min(_ir((4, 8), '2.0', 'cong')))}\\% to {round(100 * max(_ir((4, 8), '2.0', 'cong')))}\\%, where the corrected model alone is within {_r(_ir((4, 8), '2.0', 'corrected'))}"))
+    checks.append(("r2 iso cv2", f"it overestimates p99 by {round(100 * min(_ir((4, 8), '2.0', 'cong')))}\\% to {round(100 * max(_ir((4, 8), '2.0', 'cong')))}\\%, where the empirical-law model alone is within {_r(_ir((4, 8), '2.0', 'corrected'))}"))
     checks.append(("r2 iso hw", f"reaches {max(round(100 * r_['sim']['p99_halfwidth'] / r_['sim']['p99']) for v in _is.values() for r_ in v)}\\% at $k_L=4$"))
     _rp = _ld("rule_pools")["evaluation"]
     _b = [x for w in _rp.values() for x in w["below_range"]]
@@ -618,16 +613,6 @@ if _R2.is_dir():
     checks.append(("r2 rule pools", f"arrival errors of {_r(_b)} at all {sum(w['n_below'] for w in _rp.values())} points below 0.95, {_p(min(_m))} to {_p(max(_m))}\\% at the {sum(w['n_between'] for w in _rp.values())} points between 0.95 and 1.0, and higher p99 at all {sum(w['n_above'] for w in _rp.values())} points at 1.0 or more, by {round(100 * min(_a))}\\% to {round(100 * max(_a))}\\%"))
 # ---- dataset size (abstract)
 checks.append(("arrival requests", "50.9M requests"))
-# abstract: held-out range of the extensions up to rho_L=0.8, parsed from the generated Table tab:ext
-_cells, _base = [], []
-for _ln in (REV.parent / "SIMPAT" / "generated" / "rev_tab_ext.tex").read_text(encoding="utf-8").splitlines():
-    _f = [x.strip().rstrip("\\").strip() for x in _ln.split("&")]
-    if len(_f) == 11 and _f[2] in ("0.5", "0.8"):
-        _run, _both = _f[9], _f[10]  # held out: the extension that suits the workload (Both where present, else Run)
-        _base.append(int(_f[7].replace("$-$", "-")))
-        _cells.append(int((_both if _both != "--" else _run).replace("$-$", "-")))
-assert len(_cells) == 10, _cells
-checks.append(("abstract ext heldout", f"cut the largest held-out errors from ${s(min(_base)/100)}$\\% and ${s(max(_base)/100)}$\\% to ${s(min(_cells)/100)}$\\% and ${s(max(_cells)/100)}$\\%"))
 # ---- added in the repair of 2026-12-18 (audit I-029, I-048, I-056)
 import csv as _csv
 _g2 = REV / "GPU" / "run2_results" / "results2" / "ai7b"
@@ -635,12 +620,10 @@ _nt = [len({r["task"] for r in _csv.DictReader(open(_g2 / f"rate{i}_rep0.csv"))}
 _mr = json.loads((_g2 / "rates_meta_rep0.json").read_text())["args"]["max_minutes"]
 _ms = json.loads((_g2 / "sweep_meta_rep0.json").read_text())["args"]["max_minutes"]
 checks.append(("capacity runs", f"The capacity runs had {_mr:.0f} minutes of arrivals each, against {_ms:.0f} for the load runs, and with {min(_nt)} to {max(_nt)} tasks per run"))
-_sp = J("R1-01/out/summary.json")["single_env_le08_heldout_split_range"]
-checks.append(("worst split", f"single splits miss p99 by up to {u(_sp[0])}\\%"))
 _hb = J("R2-06/out/summary.json")
 _bt = [_hb[f"geometric|{tr}"]["between"] for tr in ("azure2024", "burstgpt")]
 assert sum(b["n"] for b in _bt) == 4 and sum(b["within_tol"] for b in _bt) == 4
-checks.append(("new hours between", f"the four points between 0.95 and 1.0 have p99 errors of ${round(100 * min(b['p99_err_min'] for b in _bt)):+d}$\\% to ${round(100 * max(b['p99_err_max'] for b in _bt)):+d}$\\%"))
+checks.append(("new hours between", f"The four points between 0.95 and 1.0 have p99 errors of ${round(100 * min(b['p99_err_min'] for b in _bt)):+d}$\\% to ${round(100 * max(b['p99_err_max'] for b in _bt)):+d}$\\%"))
 
 # ---- added in the repair of 2026-12-28 (audit I-005, I-014, I-030, I-034, I-036)
 _FULL = REV / "_repo/results/real/full" if (REV / "_repo").is_dir() else REV.parent / "results/real/full"
@@ -669,7 +652,164 @@ for e in SINGLE:
     _q = next(r for r in _cg[e]["in_sample"] if r["rho_llm"] == 0.9)
     _need[e], _corr[e] = 100 * (_p["ca2_needed"]["error_p99"] - _p["ca2_1"]["error_p99"]), 100 * (_q["corr"] - _q["base"])
 _o = [e for e in SINGLE if e != "alfworld"]
-checks.append(("two causes", f"by {min(_corr[e] for e in _o):.0f} to {max(_corr[e] for e in _o):.0f} points in OS, DB, WebShop and KG, against {min(_need[e] for e in _o):.0f} to {max(_need[e] for e in _o):.0f} points for the needed $c_a^2$ alone, and by {_corr['alfworld']:.0f} against {_need['alfworld']:.0f} points in ALFWorld"))
+checks.append(("two causes", f"by {min(_corr[e] for e in _o):.0f} to {max(_corr[e] for e in _o):.0f} points in OS, DB, WebShop and KG, against {min(_need[e] for e in _o):.0f} to {max(_need[e] for e in _o):.0f} points for the needed $c_{{a,L}}^2$ alone, and by {_corr['alfworld']:.0f} against {_need['alfworld']:.0f} points in ALFWorld"))
+
+# ---- added in the repair of 2026-12-28 (seventh audit)
+_ra = J("EXT/out/rule_arrival_error.json")["results"]
+_mn = {(p["workload"], p["rho_llm"]): p["n_tasks"] / p["rate"] / 60 for p in _ra["poisson"]}
+checks.append(("trace minute 32", f"about {_mn[('pooled', 0.8)] / 4:.0f} to {_mn[('kg', 0.7)] / 4:.0f}~s with $k_L=32$"))
+checks.append(("trace minute range", f"lasted from {_mn[('pooled', 0.8)] / 4:.0f}~s to {_mn[('swegym', 0.7)] / 60:.0f} minutes"))
+_oh = {("azure2024_" + h["service"], int(h["hour"])) for v in json.loads((_FULL / "real_azure2024.json").read_text())["results"]["surge_vs_error"].values() for h in v["hours"]}
+_nw = [r for r in _ra["rows"] if (r["trace"], int(r["hour"])) not in _oh]
+_na, _nb = [r["arrival_error_p99"] for r in _nw if r["x"] >= 1], [r["arrival_error_p99"] for r in _nw if r["x"] < 0.95]
+assert len(_oh) == 14 and all(x > 0 for x in _na)
+checks.append(("new hours arrival", f"p99 rose at all {len(_na)} points at 1.0 or more, and {sum(abs(x) <= 0.20 for x in _nb)} of {len(_nb)} points below 0.95 were within $\\pm20$\\%"))
+_he = [r["error"]["p99"] for r in J("R2-06/out/rule_heldout_hours.json")["results"]["rows"] if r["law"] == "empirical" and r["x"] < 0.95]
+_hx = [x for x in _he if abs(x) > 0.20]
+assert len(_hx) == 8 and min(_hx) > 0
+checks.append(("new hours empirical", f"only {len(_he) - len(_hx)} of the {len(_he)} points below 0.95 are within $\\pm20$\\%, and the eight others overestimate p99 by {100 * min(_hx):.1f}\\% to {100 * max(_hx):.1f}\\%"))
+_rv = {f: json.loads((_FULL / f"{f}.json").read_text())["results"]["environments"] for f in ("real_validation", "real_validation_empirical")}
+_pe = lambda f, e, q: next(r["error"]["replay_poisson"]["p99"] for r in _rv[f][e]["rows"] if r["rho_llm"] == q)
+_g9 = {e: _pe("real_validation", e, 0.9) for e in SINGLE}
+_e9 = {e: _pe("real_validation_empirical", e, 0.9) for e in SINGLE}
+_ge = [e for e in SINGLE if abs(_g9[e]) < abs(_e9[e])]
+assert len(_ge) == 4 and "webshop" not in _ge
+checks.append(("geometric at 0.9", f"(${s(min(_g9[e] for e in _ge))}$\\% to ${s(max(_g9[e] for e in _ge))}$\\% against ${s(max(_e9[e] for e in _ge))}$\\% to ${s(min(_e9[e] for e in _ge))}$\\%), and only WebShop favors the empirical law (${s(_g9['webshop'])}$\\% against ${s(_e9['webshop'])}$\\%)"))
+_g8 = [_pe("real_validation", e, 0.8) for e in SINGLE]
+_gp = [r_["err"]["geometric"] for e in SINGLE for k in (32, 64) for r_ in J("RV2/out/round2_pools.json")["results"][f"{e}/{k}"] if r_["rho_llm"] == 0.9]
+checks.append(("geometric elsewhere", f"by {u(min(_g8))}\\% to {u(max(_g8))}\\% at $\\rho_L=0.8$. With 32 and 64 servers, it does so by {u(min(_gp))}\\% to {u(max(_gp))}\\% at $\\rho_L=0.9$"))
+_wr, _tr = [W[e]["0.9"]["ratio"] for e in SINGLE], [W[e]["0.9"]["twp_ratio"] for e in SINGLE]
+assert all(b > a for a, b in zip(_wr, _tr))
+checks.append(("two causes replay", f"is {min(_wr):.2f} to {max(_wr):.2f} times the value of Eq.~(\\ref{{eq:wait}}), and the correlation raises the p99 of a task's total wait to {min(_tr):.2f} to {max(_tr):.2f} times"))
+checks.append(("cong 0.8 held base", f"held out instead of {to_(*rng_(k8, 'h_base'))}"))
+checks.append(("small pool geometric", f"The geometric-law errors are {tex_signed(sv['k_4_8'][1])}\\% and {tex_signed(sv['k_32_64'][1])}\\%"))
+_mh = {k: (M[k]["heldout"]["emp"]["p99"]["mean"], M[k]["heldout"]["emp+run"]["p99"]["mean"]) for k in MG}
+_fm = lambda k: f"${s(_mh[k][0])}$\\% to ${s(_mh[k][1])}$\\%"
+checks.append(("mast heldout run", f"({_fm('MetaGPT/Claude')} for Claude, {_fm('MetaGPT/CodeLlama')} for CodeLlama and {_fm('MetaGPT/Qwen')} for Qwen)"))
+checks.append(("mean calls", f"A run uses {J('R2-02/out/swegym_cost_calibration.json')['results']['all']['measured']['mean_calls_per_run']:.1f} LLM calls on average"))
+assert all(LV[("little", lv)]["err_p99"] > abs(GL[lv]["base"]["err_p99"]) for lv in (30, 60, 80, 90))
+
+# ---- added in the repair of 2026-12-28 (eighth audit)
+_wc = J("RV3/out/wording_checks.json")
+_tv = {q: [v[q]["implied_over_target"] for v in _wc["total_wait_variance"].values()] for q in ("0.8", "0.9")}
+_cw = [v["0.9"]["cv_positive_wait"] for v in _wc["total_wait_variance"].values()]
+checks.append(("factor V variance", f"is {min(_tv['0.9']):.2f} to {max(_tv['0.9']):.2f} times the value that Eq.~(\\ref{{eq:dn}}) gives at $\\rho_L=0.9$ and {min(_tv['0.8']):.2f} to {max(_tv['0.8']):.2f} times at $\\rho_L=0.8$"))
+checks.append(("factor V cv", f"a positive wait has a CV of {min(_cw):.1f} to {max(_cw):.1f} at $\\rho_L=0.9$"))
+_sf = _wc["swegym_failures"]
+_xo = _sf["exit_only"]
+checks.append(("exit-only", f"is followed by another one in {100 * _xo['p_fail_after_fail']:.1f}\\% of cases, against {100 * _xo['p_fail_after_other']:.1f}\\% after any other attempt. The odds ratio is {_xo['odds_ratio']:.2f} ({_sf['exit_only_gpt-4o']['odds_ratio']:.2f} for GPT-4o and {_sf['exit_only_claude']['odds_ratio']:.2f} for Claude), from {_xo['n_after_fail']:,} attempts"))
+_sr = {k: v["llm_time_p99"] for k, v in _wc["swegym_runs"].items()}
+checks.append(("resolved vs all", f"is {_sr['gpt-4o/resolved']:.0f}~s for the resolved GPT-4o runs against {_sr['gpt-4o/all']:.0f}~s for all, and {_sr['claude/resolved']:.0f}~s against {_sr['claude/all']:.0f}~s for Claude"))
+_hs, _hr = _wc["halfwidth_swegym"], _wc["halfwidth_rule"]
+_h = lambda k, q: f"{100 * _hs[k][q]:.0f}\\%"
+checks.append(("halfwidth swegym", f"the half-width is {_h('gpt-4o', '0.5')} and {_h('claude', '0.5')} at $\\rho_L=0.5$, {_h('gpt-4o', '0.8')} and {_h('claude', '0.8')} at 0.8, and {_h('gpt-4o', '0.9')} and {_h('claude', '0.9')} at 0.9"))
+_hq = {q: [100 * v for k, v in _hr.items() if k.endswith(q)] for q in ("0.7", "0.8")}
+checks.append(("halfwidth rule", f"it is {min(_hq['0.7']):.0f}\\% to {max(_hq['0.7']):.0f}\\% at $\\rho_L=0.7$ and {min(_hq['0.8']):.0f}\\% to {max(_hq['0.8']):.0f}\\% at 0.8"))
+_rh = _wc["rule_hours"]
+checks.append(("hours above", f"These points come from {_rh['above'][1]} distinct hours"))
+checks.append(("hours below", f"These come from {_rh['below'][1]} hours, and the {_rh['below_exceptions'][0]} exceptions from {_rh['below_exceptions'][1]} of them"))
+checks.append(("rule between", f"Between 0.95 and 1.0, the arrival error exceeded 20\\% in {_wc['rule_between_over_20pct']} of {_rh['between'][0]} points"))
+_al = _wc["failed_attempts"]
+assert _al["webshop"][0] == 0 and _al["alfworld"][0] == 28
+_pr = {p["rho_llm"]: p["rate"] for p in _ra["poisson"] if p["workload"] == "pooled"}
+_cp, _cl = J("EXT/out/capacity_planning.json")["results"], 0
+for e in _cp:
+    _p9 = {r["k"]: r["replay_p99"] for r in _cp[e]["rows"]}
+    for pl in _cp[e]["plans"].values():
+        _cl += min(abs(_p9[k] / pl["target_s"] - 1) for k in (pl["replay_k"] - 1, pl["replay_k"]) if k in _p9) <= 0.03
+checks.append(("capacity margins", f"in {_cl} of the 12 cases, with the pooled workload included, the replayed p99 of a pool that decides the choice lies within 3\\% of the target"))
+
+# ---- added in the repair of 2026-12-29 (ninth audit)
+_af = J("RV3/out/arrivals_and_failures.json")
+_pk, _ff = _af["peak_minute_ratio"], _af["failure_after_failure"]
+_ae = lambda f, e, h, q: _af["arrival_error"][f"real_validation_{f}/{e}/{h}/{q}"]
+_ta = [_ae("mooncake", e, "mooncake_toolagent", 0.8) for e in SINGLE]
+_tp = _ae("mooncake", "mixed", "mooncake_toolagent", 0.8)
+_ts = [_ae("swegym_empirical", e, "mooncake_toolagent", 0.8) for e in ("all", "gpt-4o", "claude")]
+_aa = lambda rows: (min(r["arrival_error_p99"] for r in rows), max(r["arrival_error_p99"] for r in rows))
+_hw = lambda rows: (min(r["halfwidth_real"] for r in rows), max(r["halfwidth_real"] for r in rows))
+assert sum(r["arrival_error_p99"] > 0.2 for r in [*_ta, _tp]) == 5 and all(r["rule_value"] < 0.95 for r in [*_ta, _tp, *_ts])
+checks.append(("mooncake arrival error", f"by {u(_aa(_ta)[0])}\\% to {u(_aa(_ta)[1])}\\% in the five single-environment workloads, by {u(_tp['arrival_error_p99'])}\\% in the pooled one and by {u(_aa(_ts)[0])}\\% to {u(_aa(_ts)[1])}\\% in SWE-Gym"))
+checks.append(("mooncake arrival error 6.9a", f"by {u(_aa(_ta)[0])}\\% to {u(_aa(_ta)[1])}\\% in the single-environment workloads and by {u(_tp['arrival_error_p99'])}\\% in the pooled one, compared with Poisson replays of the same length"))
+checks.append(("mooncake halfwidth", f"are {u(_hw([*_ta, _tp])[0])}\\% to {u(_hw([*_ta, _tp])[1])}\\% for AgentInstruct and {u(_hw(_ts)[0])}\\% to {u(_hw(_ts)[1])}\\% for SWE-Gym"))
+_kp = _pk["mooncake_toolagent"]["kept_parts"]
+checks.append(("mooncake ratio", f"is only {_pk['mooncake_toolagent']['ratio']:.2f} times the mean ({min(_kp):.2f} to {max(_kp):.2f} in the parts of the hour that the seeds replay), which gives {0.8 * _pk['mooncake_toolagent']['ratio']:.2f} at $\\rho_L=0.8$"))
+checks.append(("azure 2023 ratio", f"is {_pk['azure']['ratio']:.2f} times its mean rate, which gives {0.7 * _pk['azure']['ratio']:.2f} at $\\rho_L=0.7$ and {0.8 * _pk['azure']['ratio']:.2f} at 0.8"))
+_t7 = [v for k, v in _af["arrival_error"].items() if "toolagent/0.7" in k]
+checks.append(("mooncake 0.7", f"At $\\rho_L=0.7$ ({0.7 * _pk['mooncake_toolagent']['ratio']:.2f}) the rise was at most {u(_aa(_t7)[1])}\\%"))
+assert all(v["arrival_error_p99"] > 0 for v in _af["arrival_error"].values() if v["rule_value"] >= 1)
+_sh = lambda k: (f"{100 * _ff[k]['observed']:.0f}", f"{100 * _ff[k]['shuffled_mean']:.0f}")
+checks.append(("shuffle kg swegym", "drops from {}\\% to {}\\%, and for tool-usage errors in SWE-Gym from {}\\% to {}\\%".format(*_sh("kg"), *_sh("swegym_tool"))))
+checks.append(("shuffle os db", "For OS ({}\\% against {}\\%) and DB ({}\\% against {}\\%)".format(*_sh("os"), *_sh("db"))))
+checks.append(("shuffle exit", f"less often than the {_sh('swegym_exit_only')[1]}\\% found after shuffling"))
+_out = lambda k: not _ff[k]["shuffled_95"][0] <= _ff[k]["observed"] <= _ff[k]["shuffled_95"][1]
+assert _out("kg") and _out("swegym_tool") and _out("swegym_exit_only") and not _out("os") and not _out("db")
+_es = J("EXT/out/ext_swegym.json")["results"]
+_ho = lambda m, q, v: sorted(h[v] for h in _es[m]["heldout"] if h["rho_llm"] == q)
+_lh = lambda m, q, v: f"${s(_ho(m, q, v)[0])}$\\% to ${s(_ho(m, q, v)[-1])}$\\%"
+checks.append(("halvings 0.5", f"the errors with it at $\\rho_L=0.5$ are {_lh('gpt-4o', 0.5, 'run')} (GPT-4o) and {_lh('claude', 0.5, 'run')} (Claude), against {_lh('gpt-4o', 0.5, 'base')} and {_lh('claude', 0.5, 'base')} without it"))
+checks.append(("halvings 0.8 gpt", f"they are {_lh('gpt-4o', 0.8, 'run')} for GPT-4o, against {_lh('gpt-4o', 0.8, 'base')}"))
+_l3 = lambda v: "${}$\\%, ${}$\\% and ${}$\\%".format(*map(s, _ho("claude", 0.8, v)))
+checks.append(("halvings 0.8 claude", f"For Claude they are {_l3('run')}, against {_l3('base')}"))
+_p8 = sorted(h["replay_p99"] for h in _es["claude"]["heldout"] if h["rho_llm"] == 0.8)
+assert _p8[2] > 6 * _p8[1]
+checks.append(("classes 0.9", f"from ${s(P['0.9']['in']['base'])}$\\% to ${s(P['0.9']['in']['class'])}$\\% in sample and from ${s(P['0.9']['heldout_mean']['base'])}$\\% to ${s(P['0.9']['heldout_mean']['class'])}$\\% held out"))
+_xp = RS["ext"]["pooled"]["class"]["bands"]
+_tt = RS["total"]
+checks.append(("rule classes", f"{xb['within_tol']} of the {xb['n']} SWE-Gym points below 0.95 are within $\\pm20$\\%, against {_tt['swegym']['below']['within_tol']} without it, partly because the replay counts only the resolved runs (Section~\\ref{{sec:ext}}). With one class per environment, {_xp['below']['within_tol']} of the {_xp['below']['n']} pooled points are, against {_tt['pooled']['below']['within_tol']}, but between 0.95 and 1.0 only {_xp['between']['within_tol']} of {_xp['between']['n']} are, against {_tt['pooled']['between']['within_tol']} of {_tt['pooled']['between']['n']}"))
+_sm = json.loads((_FULL / "real_validation_swegym_empirical.json").read_text())["results"]["environments"]
+_m8 = {k: next(r for r in v["rows"] if r["rho_llm"] == 0.8)["error"]["replay_mooncake_toolagent"]["p99"] for k, v in _sm.items()}
+checks.append(("swegym mooncake", f"${s(_m8['claude'])}$\\% for the Claude runs and ${s(_m8['all'])}$\\% for the runs of both LLMs together"))
+
+# ---- added in the repair of 2026-12-29 (tenth audit)
+_mr4 = J("RV4/out/matched_runs.json")
+_bd = _mr4["rule_breakdown"]
+_lowb = [_bd[f"{w}/0-0.85"] for w in ("pooled", "kg", "swegym")]
+_midb = [_bd[f"{w}/0.85-0.95"] for w in ("pooled", "kg", "swegym")]
+_top = {w: _bd[f"{w}/0.9-0.95"] for w in ("pooled", "kg", "swegym")}
+assert all(b["exceed"] == 0 for b in _lowb) and max(max(abs(b["min"]), abs(b["max"])) for b in _lowb) <= 0.105
+_nl, _nm, _xm = sum(b["n"] for b in _lowb), sum(b["n"] for b in _midb), sum(b["exceed"] for b in _midb)
+checks += [
+    ("rule below 0.85", f"real arrivals changed p99 by at most 10\\% at all {_nl} points"),
+    ("rule 0.85-0.95", f"where {_nm} points fall, and {_midb[1]['exceed']} of them belong to KG"),
+    ("rule 0.85-0.95 split", f"at {_midb[1]['exceed']} of {_midb[1]['n']} points, against {_midb[0]['exceed']} of {_midb[0]['n']} for the pooled workload and {_midb[2]['exceed']} of {_midb[2]['n']} for SWE-Gym"),
+    ("abstract rule band", f"by over 20\\% in {_xm} of {_nm} cases"),
+    ("glance rule band", f"above 20\\% at {_xm} of {_nm}, {_midb[1]['exceed']} of them KG"),
+    ("rule 0.90-0.95", f"by {u(_top['pooled']['min'])}\\% to {u(_top['pooled']['max'])}\\% in the pooled workload (mean {u(_top['pooled']['mean'])}\\%) and by {u(_top['kg']['min'])}\\% to {u(_top['kg']['max'])}\\% in KG (mean {u(_top['kg']['mean'])}\\%), and changed it by ${s(_top['swegym']['min'])}$\\% to ${s(_top['swegym']['max'])}$\\% in SWE-Gym"),
+]
+_m4 = {(r["env"], r["split"], r["rho_llm"], r["arrivals"]): r for r in _mr4["rows"]}
+_e4 = lambda env, rho, m, k="all", a="poisson", sp=None: _m4[(env, sp, rho, a)]["error"][k][m]  # noqa: E731
+_p4 = lambda x: "0" if round(100 * x) == 0 else f"${s(x)}$\\%"  # noqa: E731
+_gs = json.loads((REV / "RV4/out/summary.json").read_text())
+checks.append(("gpu class service", f"ALFWorld tasks have many steps ({_gs['mean_steps']['alfworld']:.1f} on average) and short calls, with a mean single-request time of {_gs['gpu_mean_service_s']['alfworld']:.2f}~s on this engine against {_gs['gpu_mean_service_s']['mixed']:.2f}~s for the pooled workload"))
+checks.append(("cong db ref1", f"its approximation error changes from ${s(CG['db/0.9']['r1_base'])}$\\% to ${s(CG['db/0.9']['r1_corr'])}$\\% at $\\rho_L=0.9$"))
+rng4 = lambda v: (min(v), max(v))  # noqa: E731
+bt4 = lambda lo, hi: f"between ${s(lo)}$\\% and ${s(hi)}$\\%"  # noqa: E731
+_f4 = lambda env, rho, a, b, **k: f"from {_p4(_e4(env, rho, a, **k))} to {_p4(_e4(env, rho, b, **k))}"  # noqa: E731
+_rt = [r["replay_p99"]["all"] / r["replay_p99"]["resolved"] - 1 for r in _mr4["rows"] if r["split"] is None]
+_two = ("gpt-4o", "claude")
+_v4 = lambda m, q, envs=("gpt-4o", "claude", "all"), a="poisson": [_e4(e, x, m, a=a) for e in envs for x in q]  # noqa: E731
+_h4 = lambda env, rho, m: [_e4(env, rho, m, sp=i) for i in range(3)]  # noqa: E731
+_c4 = [(1 + next(r for r in SW[e]["in_sample"] if r["rho_llm"] == 0.9)["run_ca2_corr"]) * _m4[(e, None, 0.9, "poisson")]["replay_p99"]["resolved"] / _m4[(e, None, 0.9, "poisson")]["replay_p99"]["all"] - 1 for e in SW]
+_hw4 = lambda q, envs=("gpt-4o", "claude", "all"): [100 * _m4[(e, None, q, "poisson")]["halfwidth"]["all"] for e in envs]  # noqa: E731
+checks += [
+    ("matched ratio", f"The replayed p99 is then {u(min(_rt))}\\% to {u(max(_rt))}\\% higher"),
+    ("matched emp", f"{u(max(_v4('emp', (.5, .8, .9), ('gpt-4o',))))}\\% to {u(min(_v4('emp', (.5, .8, .9), ('gpt-4o',))))}\\% for GPT-4o and {u(max(_v4('emp', (.5, .8, .9), ('claude',))))}\\% to {u(min(_v4('emp', (.5, .8, .9), ('claude',))))}\\% for Claude under Poisson arrivals up to $\\rho_L=0.9$, and {u(_e4('gpt-4o', .8, 'emp', a='mooncake'))}\\% and {u(_e4('claude', .8, 'emp', a='mooncake'))}\\% with the Mooncake hour"),
+    ("matched geo", f"({_p4(_e4('gpt-4o', .5, 'geo'))} and {_p4(_e4('gpt-4o', .8, 'geo'))}), so the offset remains"),
+    ("matched geo mooncake", f"the match is lost ({_p4(_e4('gpt-4o', .8, 'geo', a='mooncake'))})"),
+    ("matched run", f"The error moves {_f4('gpt-4o', .5, 'emp', 'run')} (GPT-4o) and {_f4('claude', .5, 'emp', 'run')} (Claude) at $\\rho_L=0.5$, and {_f4('gpt-4o', .8, 'emp', 'run')} and {_f4('claude', .8, 'emp', 'run')} at 0.8"),
+    ("matched heldout", f"at $\\rho_L=0.5$ the errors are {to_(*rng4(_h4('gpt-4o', .5, 'run')))} (GPT-4o) and {to_(*rng4(_h4('claude', .5, 'run')))} (Claude), against {to_(*rng4(_h4('gpt-4o', .5, 'emp')))} and {to_(*rng4(_h4('claude', .5, 'emp')))} without it, and at $\\rho_L=0.8$ they are {to_(*rng4(_h4('gpt-4o', .8, 'run')))} and {to_(*rng4(_h4('claude', .8, 'run')))}, against {to_(*rng4(_h4('gpt-4o', .8, 'emp')))} and {to_(*rng4(_h4('claude', .8, 'emp')))}"),
+    ("matched both", f"Against all runs it moves the error {_f4('all', .5, 'emp', 'run')} and {_f4('all', .8, 'emp', 'run')}"),
+    ("matched run 0.9", f"for SWE-Gym by {u(max(_v4('run', (.9,))))}\\% to {u(min(_v4('run', (.9,))))}\\% against all runs"),
+    ("matched cong", f"from {bt4(*rng4(_v4('run', (.9,))))} to {bt4(*rng4(_v4('run+corr', (.9,))))} (Table~\\ref{{tab:matched}})"),
+    ("matched ca2", f"Against all runs, the estimate gives {to_(*rng4(_c4))} and $c_{{a,L}}^2=1$ gives {to_(*rng4(_v4('run+corr', (.9,))))}"),
+    ("matched hw 0.9", f"({min(_hw4(.9)):.0f}\\% to {max(_hw4(.9)):.0f}\\% for all runs)"),
+    ("matched threats", f"at $\\rho_L=0.8$ is {to_(*rng4(_v4('run', (.8,))))} in sample, with a half-width of the replayed p99 of {min(_hw4(.8)):.0f}\\% to {max(_hw4(.8)):.0f}\\%"),
+    ("matched glance", f"{to_(*rng4(_v4('emp', (.5, .8))))} becomes {to_(*rng4(_v4('run', (.5, .8))))}, single held-out halves {to_(*rng4([x for e in _two for q in (.5, .8) for x in _h4(e, q, 'run')]))}"),
+    ("matched concl", f"underestimated p99 by {u(max(_v4('emp', (.8,))))}\\% to {u(min(_v4('emp', (.8,))))}\\% in sample under Poisson arrivals and by {u(max(_v4('emp', (.8,), a='mooncake')))}\\% to {u(min(_v4('emp', (.8,), a='mooncake')))}\\% with a real arrival hour"),
+    ("matched concl run", f"still underestimated p99 by {u(_e4('gpt-4o', .8, 'run'))}\\% for GPT-4o and {u(_e4('claude', .8, 'run'))}\\% for Claude in sample"),
+]
+assert all(abs(_e4(e, q, "run", sp=i)) < abs(_e4(e, q, "emp", sp=i)) and _e4(e, q, "run", sp=i) < 0 for e in _two for q in (.5, .8) for i in range(3))
 
 fails = [(d, p) for d, p in checks if p.replace("$-0", "$-0") not in TEX]
 log = [f"{'OK  ' if (d, p) not in fails else 'FAIL'} {d}: {p}" for d, p in checks]

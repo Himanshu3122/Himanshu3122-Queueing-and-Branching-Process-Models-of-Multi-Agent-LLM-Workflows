@@ -1,5 +1,7 @@
 # Real-data experiments
 
+> This page is a working record of the first real-data experiments. The current results and their limits are in the manuscript and in `revision_experiments/`. In particular, the arrival rule below was later tested on more hours, workloads and pool sizes and is only a screen.
+
 The paper's experiments use synthetic workloads only. This page documents the first experiments on
 **real, public data**. They deliberately start with two small datasets (under 2 MB in total) so the
 whole pipeline runs on a laptop.
@@ -535,7 +537,7 @@ carries 3.5 × and 1.9 × the quietest. Those changes are handled by sizing each
 Short-range burstiness is still far from Poisson (IDC 22 for code at 1 s; interarrival SCV 3.9 and
 2.9). Lognormal is again the AIC-best service-time family.
 
-### A validated rule for when the stationary model can be trusted
+### A screening rule for when the stationary model needs caution
 
 We replay the AgentInstruct `mixed` workload with real arrivals from 14 hours, chosen across the full
 range of within-hour burstiness in both services, at `rho_L` = 0.7 and 0.8. Each hour is thinned at
@@ -551,11 +553,13 @@ A value of 1 or more means the pool is overloaded during the peak minute.
 | ≥ 1.05 | 4 | −79 % to −4 % | −90 % to −9 % |
 
 Spearman's ρ between `rho_L × peak ratio` and the p99 error is **−0.90 (p = 4×10⁻¹¹, n = 28)**. The
-share of surge windows is a weaker predictor (−0.57). **Rule: the stationary model can be trusted
-when the target utilization times the hour's peak-minute ratio stays below about 0.95.** In that
-regime the mean is within ±6 % and p99 within +19 % / −10 % across both services and both loads.
+share of surge windows is a weaker predictor (−0.57). **Rule: do not rely on the stationary
+model when the target utilization times the hour's peak-minute ratio is 0.95 or more.** Below it, in
+these 28 points, the mean is within ±6 % and p99 within +19 % / −10 % across both services and both loads.
 Above it, latency is underestimated by up to 90 %. This turns the arrival caveat of Datasets 1, 2 and 6
-into a check that a planner can compute from their own trace before trusting the model.
+into a first check that a planner can compute from their own trace. It is no guarantee: with single
+workloads (knowledge graph) and with the Mooncake hour, real arrivals raised p99 by more than 20 % at
+values between 0.85 and 0.95 (`revision_experiments/EXT/`, `RV3/`, `RV4/`).
 
 ## Model correction: the empirical step-count law
 

@@ -25,7 +25,7 @@ def main():
         r"\caption{Loaded vLLM engine (one A100 40~GB, Qwen2.5-7B-Instruct): measured task latency and the "
         r"model's p50 and p99 errors (\%). All model parameters come from the calibration runs only. The Load-dep.\ and +Class variants were chosen after the load runs had been seen (Section~\ref{sec:gpu}). Load: task "
         r"arrival rate as a fraction of the measured saturation rate. Measured: seconds, 95\% bootstrap interval of "
-        r"the p99 in brackets. Fixed pool: corrected model with $k_L=" + str(k) + r"$ servers of single-request speed "
+        r"the p99 in brackets. Fixed pool: empirical-law model with $k_L=" + str(k) + r"$ servers of single-request speed "
         r"($\rho_L$: its utilization). Load-dep.: the engine as one load-dependent processor-sharing server with the "
         r"slowdown measured in the calibration ramp. +Class: load-dependent server with one service class per environment.}\label{tab:gpu}",
         r"\setlength{\tabcolsep}{3pt}",

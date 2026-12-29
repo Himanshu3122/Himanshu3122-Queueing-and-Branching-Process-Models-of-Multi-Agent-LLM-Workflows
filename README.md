@@ -53,7 +53,7 @@
 > [!IMPORTANT]
 > **Research Scope & Validation Provenance**  
 > `agentq` provides the reference analytical models, discrete-event simulators, and experiment suites for *Queueing and Branching-Process Models of Multi-Agent LLM Workflows*:
-> - **Paper & Revision Benchmarks (19 suites):** Reproduced deterministically against seeded discrete-event simulators (`results/full/`) and matched to published outputs (`results/paper_reported/`) within floating-point round-off.
+> - **Paper & Revision Benchmarks (19 suites):** Reproduced deterministically against seeded discrete-event simulators (`results/full/`) and matched to the outputs of the earlier draft (`results/paper_reported/`) within floating-point round-off.
 > - **Public Real-Data Validation (14 suites):** Evaluated across **9 public datasets** (AgentInstruct, Azure 2023 & 2024, Mooncake, BFCL-Live, Who&When, SWE-Gym, BurstGPT, and MAST) via calibration, trace-driven replay, and zero-load measured latency tests ([docs/real_data.md](docs/real_data.md)).
 > - **Remaining Gap:** End-to-end queueing at shared pools *under concurrent load* in a live instrumented multi-agent deployment is not present in public datasets; treat capacity outputs above $\rho_L \ge 0.8$ or under surge-heavy arrival streams cautiously.
 
@@ -134,7 +134,9 @@ Further design notes: [docs/architecture.md](docs/architecture.md).
 <a id="findings"></a>
 ## 📊 Key Findings (Synthetic & Public Real-Data Validation)
 
-### 1. Synthetic Paper Benchmarks (`results/full/`)
+> **Status.** The numbers of the current manuscript come from `revision_experiments/` and `results/real/full/`. The synthetic benchmarks and the "paper" table, figure and equation numbers in this README and in `docs/` refer to an earlier, unpublished draft. Where a statement here differs from the manuscript, the manuscript is right.
+
+### 1. Synthetic Benchmarks of the Earlier Draft (`results/full/`)
 
 - **Moderate-load accuracy:** For $\rho_L \le 0.8$, analytical `mean`, `p95`, and `p99` predictions stay within **2.3%, 4.6%, and 9.6%** of discrete-event simulations, with $P_s$ within **0.2 percentage points**.
 - **Cost invariance theorem (Eq. 8):** Expected LLM calls per *successful* task satisfy $\mathbb{E}[C_s] = \bar{n} / (1 - p)$, independent of the retry budget $R$.
@@ -149,7 +151,7 @@ Further design notes: [docs/architecture.md](docs/architecture.md).
 | Dataset | Scope & Size | Key Empirical Finding |
 |---|---|---|
 | **AgentInstruct** | 1,744 multi-step GPT-4 trajectories (5 environments) | Mean latency within $\pm 15\%$ on replay; geometric step law overestimates p99 by $+12\%$ to $+146\%$. Empirical `step_pmf` cuts single-environment p99 error at $\rho_L \le 0.8$ to **$-26\%$ to $+6\%$**. |
-| **Azure 2023 & 2024** | 1-hr conversation (19.4k reqs) + 7-day code & chat (44.1M reqs) | Within-hour surges collapse stationary Poisson predictions at $\rho_L \ge 0.8$ (Azure 2023). On Azure 2024, stationary predictions stay within $\pm 6\%$ mean whenever $\rho_L \times \text{peak-minute ratio} < 0.95$ (Spearman $-0.90$). |
+| **Azure 2023 & 2024** | 1-hr conversation (19.4k reqs) + 7-day code & chat (44.1M reqs) | Within-hour surges collapse stationary Poisson predictions at $\rho_L \ge 0.8$ (Azure 2023). On Azure 2024, stationary predictions stay within $\pm 6\%$ mean whenever $\rho_L \times \text{peak-minute ratio} < 0.95$ (Spearman $-0.90$, pooled workload). The threshold is a screen, not a guarantee: on single workloads values between 0.85 and 0.95 often hide a p99 rise above 20%. |
 | **Mooncake (FAST '25)** | 1-hr tool/agent (23.6k) & conversation (12.0k) traces | Smoother than Azure 2023: model mean error stays within $\pm 11\%$ up to $\rho_L = 0.8$. Prompts average 8,596 input tokens with 55% prefix-block reuse. |
 | **BFCL-Live (ICML '25)** | 1,351 real user queries (40 parallel) | 97% of queries issue 1 call; fork-join error stays within **4.5% p99** in the tool-bound regime when using Poisson $K$ + measured $E[K^2]/E[K]$. |
 | **Who&When (ICML '25)** | 184 failed multi-agent runs (CaptainAgent, Magentic-One) | Code-execution failures do not cluster (Fisher $p = 0.70$), whereas re-planning failures do (AgentInstruct). Orchestrators form depth-1 stars, and ~50–54% of turns occur *after* the decisive error. |
@@ -382,7 +384,7 @@ python scripts/make_paper_assets.py
 | ![Real-Data](https://img.shields.io/badge/Real--Data-10B981?style=flat-square) | `real_swegym`, `real_validation_swegym`, `real_validation_swegym_empirical` | SWE-Gym (ICML '25) | Silent-failure cost factor (4–14×) & resolved-run latency replay |
 | ![Real-Data](https://img.shields.io/badge/Real--Data-10B981?style=flat-square) | `real_burstgpt` | BurstGPT (KDD '25) | Multi-month rate surges, outage episodes, GPT-4 token latency fit |
 | ![Real-Data](https://img.shields.io/badge/Real--Data-10B981?style=flat-square) | `real_mast` | MAST (NeurIPS '25) | Zero-load measured end-to-end latency & failure-mode breakdown |
-| ![Real-Data](https://img.shields.io/badge/Real--Data-10B981?style=flat-square) | `real_azure2024`, `real_azure2024_empirical` | Azure 2024 (HPCA '25) | 7-day 44M-req burstiness & validated `rho_L * peak_ratio < 0.95` rule |
+| ![Real-Data](https://img.shields.io/badge/Real--Data-10B981?style=flat-square) | `real_azure2024`, `real_azure2024_empirical` | Azure 2024 (HPCA '25) | 7-day 44M-req burstiness & screening rule `rho_L * peak_ratio < 0.95` (a warning, not a guarantee) |
 
 </details>
 
@@ -390,7 +392,7 @@ python scripts/make_paper_assets.py
 
 | Directory | Provenance | Git Status |
 |---|---|---|
-| `results/paper_reported/` | Original raw JSON outputs from paper publication | Tracked (read-only reference) |
+| `results/paper_reported/` | Raw JSON outputs of the earlier, unpublished draft | Tracked (read-only reference) |
 | `results/full/` | Full-mode outputs for all 19 paper & revision experiments | Tracked |
 | `results/real/full/` | Full-mode outputs for all 14 real-data experiments ([docs/real_data.md](docs/real_data.md)) | Tracked |
 | `results/smoke/`, `data/` | Smoke test outputs & downloaded public datasets (`fetch_datasets.py`) | Ignored in [`.gitignore`](.gitignore) |
@@ -476,7 +478,7 @@ curl -s http://127.0.0.1:8000/health
 │   ├── profiles.yaml              # P1, P2, P3, and TREE profile definitions
 │   └── experiments.yaml           # Sweep grids, seeds, and full/smoke configs for all 33 suites
 ├── results/
-│   ├── paper_reported/            # Ground-truth raw JSON outputs from original paper
+│   ├── paper_reported/            # Raw JSON outputs of the earlier, unpublished draft
 │   ├── full/                      # Full-mode outputs for 19 paper & revision experiments
 │   └── real/full/                 # Full-mode outputs for 14 real-data experiments
 ├── scripts/

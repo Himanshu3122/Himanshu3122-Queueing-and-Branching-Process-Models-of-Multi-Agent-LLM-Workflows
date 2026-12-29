@@ -1,0 +1,29 @@
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{SWE-Gym: p99 error (\%) of the same predictions against two readings of the same replays, the latency of the resolved runs only (Res., as in Tables~\ref{tab:swegym-replay}, \ref{tab:ext} and~\ref{tab:congestion}) and the latency of all runs (All), which is what the model predicts. Geom.\ and Emp.: geometric and empirical step law. +Run: empirical law with the run factor. +Run+Cong.: also with the congestion correction. Poisson arrivals or the Mooncake tool/agent hour, 3 seeds of 12,031 tasks. Half-width: half-width of the 95\% interval of the replayed p99 of all runs, in \% of the p99.}\label{tab:matched}
+\setlength{\tabcolsep}{3.5pt}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrrrrrrrrrr}
+\toprule
+ & & & \multicolumn{2}{c}{Geom.} & \multicolumn{2}{c}{Emp.} & \multicolumn{2}{c}{+Run} & \multicolumn{2}{c}{+Run+Cong.} & Half- \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+Runs & Arrivals & $\rho_L$ & Res. & All & Res. & All & Res. & All & Res. & All & width \\
+\midrule
+GPT-4o & Poisson & 0.5 & +11 & +3 & $-$21 & $-$27 & +3 & $-$5 & +3 & $-$5 & 2 \\
+ & Poisson & 0.8 & +14 & $-$5 & $-$20 & $-$33 & 0 & $-$17 & +3 & $-$15 & 7 \\
+ & Poisson & 0.9 & $-$2 & $-$22 & $-$31 & $-$45 & $-$20 & $-$36 & $-$4 & $-$23 & 17 \\
+ & Mooncake & 0.8 & +8 & $-$19 & $-$24 & $-$43 & $-$5 & $-$29 & $-$3 & $-$27 & 37 \\
+\addlinespace
+Claude 3.5 Sonnet & Poisson & 0.5 & +71 & +37 & $-$19 & $-$35 & +4 & $-$17 & +2 & $-$18 & 2 \\
+ & Poisson & 0.8 & +65 & +20 & $-$23 & $-$44 & $-$6 & $-$32 & $-$1 & $-$28 & 29 \\
+ & Poisson & 0.9 & +32 & 0 & $-$38 & $-$53 & $-$30 & $-$47 & $-$5 & $-$28 & 63 \\
+ & Mooncake & 0.8 & +24 & 0 & $-$42 & $-$53 & $-$30 & $-$43 & $-$25 & $-$40 & 44 \\
+\addlinespace
+Both & Poisson & 0.5 & +11 & +1 & $-$22 & $-$29 & +3 & $-$7 & +2 & $-$7 & 1 \\
+ & Poisson & 0.8 & +1 & $-$13 & $-$30 & $-$40 & $-$12 & $-$24 & $-$10 & $-$22 & 25 \\
+ & Poisson & 0.9 & $-$2 & $-$21 & $-$32 & $-$46 & $-$21 & $-$37 & $-$5 & $-$24 & 34 \\
+ & Mooncake & 0.8 & $-$2 & $-$24 & $-$32 & $-$47 & $-$15 & $-$34 & $-$13 & $-$32 & 9 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

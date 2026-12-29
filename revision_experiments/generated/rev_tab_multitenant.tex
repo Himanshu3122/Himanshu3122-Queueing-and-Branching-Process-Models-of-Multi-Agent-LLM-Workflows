@@ -1,13 +1,13 @@
 \begin{table}[!htbp]
 \centering\footnotesize
-\caption{Two tenants share one LLM pool ($k_L=8$) and one tool pool: SWE-Gym (share $f$ of the LLM work; task share in parentheses) and the pooled AgentInstruct workload. Replay: Poisson arrivals, 10 seeds of 12,031 tasks drawn from a workload of 20,000; p99 of the successful tasks of each tenant pooled over the seeds, in seconds (the SWE-Gym tenant has on average 18 and 68 successful tasks per seed). Errors (\%) of the predicted p99. Pooled: the corrected model calibrated on both tenants as one workload, which gives one prediction for both. Class: one class for SWE-Gym and one per AgentInstruct environment, sharing the wait of the combined pools. +R+C: Class with the run factor and the congestion correction. All tasks: p99 over both tenants; the class columns weight each tenant by its observed success rate instead of the retry formula, which gives SWE-Gym $P_s=1$ (Section~\ref{sec:cost}).}\label{tab:multitenant}
+\caption{Two tenants share one LLM pool ($k_L=8$) and one tool pool: SWE-Gym (share $f$ of the LLM work; task share in parentheses) and the pooled AgentInstruct workload. Replay: Poisson arrivals, 10 seeds of 12,031 tasks drawn from a workload of 20,000; p99 of the successful tasks of each tenant over all seeds together, in seconds (the SWE-Gym tenant has on average 18 and 68 successful tasks per seed). Errors (\%) of the predicted p99. Single: the empirical-law model calibrated on both tenants as one workload, which gives one prediction for both. Class: one class for SWE-Gym and one per AgentInstruct environment, sharing the wait of the combined pools. +R+C: Class with the run factor and the congestion correction. All tasks: p99 over both tenants; the class columns weight each tenant by its observed success rate instead of the retry formula, which gives SWE-Gym $P_s=1$ (Section~\ref{sec:cost}).}\label{tab:multitenant}
 \setlength{\tabcolsep}{3pt}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{lrrrrrrrrrrrr}
 \toprule
  & & \multicolumn{2}{c}{Replay p99 (s)} & \multicolumn{3}{c}{AgentInstruct tenant} & \multicolumn{3}{c}{SWE-Gym tenant} & \multicolumn{3}{c}{All tasks} \\
 \cmidrule(lr){3-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}
-$f$ & $\rho_L$ & AgentI. & SWE-G. & Pooled & Class & +R+C & Pooled & Class & +R+C & Pooled & Class & +R+C \\
+$f$ & $\rho_L$ & AgentI. & SWE-G. & Single & Class & +R+C & Single & Class & +R+C & Single & Class & +R+C \\
 \midrule
 0.2 (2.0\%) & 0.5 & 62 & 490 & +49 & $-$6 & $-$5 & $-$81 & $-$14 & +13 & +46 & $-$6 & $-$6 \\
  & 0.8 & 108 & 581 & +2 & $-$32 & $-$26 & $-$81 & $-$22 & 0 & $-$2 & $-$33 & $-$27 \\

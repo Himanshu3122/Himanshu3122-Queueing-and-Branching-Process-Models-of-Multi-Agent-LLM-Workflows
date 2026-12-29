@@ -1,0 +1,763 @@
+{
+ "peak_minute_ratio": {
+  "azure": {
+   "requests": 19366,
+   "minutes": 58,
+   "ratio": 1.5213409902219464
+  },
+  "mooncake_toolagent": {
+   "requests": 23608,
+   "minutes": 58,
+   "ratio": 1.1575498943919997,
+   "kept_parts": [
+    1.1620409544762227,
+    1.0981320260333023,
+    1.0654490106544903,
+    1.1374649324152002
+   ]
+  },
+  "mooncake_conversation": {
+   "requests": 12031,
+   "minutes": 58,
+   "ratio": 1.2061881815876236
+  }
+ },
+ "arrival_error": {
+  "real_validation_empirical/os/azure/0.3": {
+   "rule_value": 0.45640229706658386,
+   "arrival_error_p99": 0.0029916245644641126,
+   "halfwidth_real": 0.025446391555681045,
+   "halfwidth_poisson": 0.013814345817039345
+  },
+  "real_validation_empirical/os/azure/0.5": {
+   "rule_value": 0.7606704951109732,
+   "arrival_error_p99": 0.021774573716100587,
+   "halfwidth_real": 0.026478272037366173,
+   "halfwidth_poisson": 0.013077895763976423
+  },
+  "real_validation_empirical/os/azure/0.7": {
+   "rule_value": 1.0649386931553624,
+   "arrival_error_p99": 1.9018820632142082,
+   "halfwidth_real": 0.08251039925328663,
+   "halfwidth_poisson": 0.019818091960027876
+  },
+  "real_validation_empirical/os/azure/0.8": {
+   "rule_value": 1.2170727921775573,
+   "arrival_error_p99": 19.01556456840168,
+   "halfwidth_real": 0.5046022850138945,
+   "halfwidth_poisson": 0.05685564248727729
+  },
+  "real_validation_empirical/os/azure/0.9": {
+   "rule_value": 1.3692068911997517,
+   "arrival_error_p99": 32.146004763949406,
+   "halfwidth_real": 0.5013417273348376,
+   "halfwidth_poisson": 0.12734211883008173
+  },
+  "real_validation_empirical/db/azure/0.3": {
+   "rule_value": 0.45640229706658386,
+   "arrival_error_p99": 0.0017842118438591292,
+   "halfwidth_real": 0.007525469703502352,
+   "halfwidth_poisson": 0.008828512103278435
+  },
+  "real_validation_empirical/db/azure/0.5": {
+   "rule_value": 0.7606704951109732,
+   "arrival_error_p99": 0.008428866121159562,
+   "halfwidth_real": 0.004028777489591361,
+   "halfwidth_poisson": 0.01413906958671526
+  },
+  "real_validation_empirical/db/azure/0.7": {
+   "rule_value": 1.0649386931553624,
+   "arrival_error_p99": 1.1046646807408957,
+   "halfwidth_real": 0.5165390519299786,
+   "halfwidth_poisson": 0.020070044644892603
+  },
+  "real_validation_empirical/db/azure/0.8": {
+   "rule_value": 1.2170727921775573,
+   "arrival_error_p99": 12.139433420411185,
+   "halfwidth_real": 0.5486527189607494,
+   "halfwidth_poisson": 0.04416648114704186
+  },
+  "real_validation_empirical/db/azure/0.9": {
+   "rule_value": 1.3692068911997517,
+   "arrival_error_p99": 23.545971264668786,
+   "halfwidth_real": 0.6143621160604548,
+   "halfwidth_poisson": 0.28336678480812233
+  },
+  "real_validation_empirical/alfworld/azure/0.3": {
+   "rule_value": 0.45640229706658386,
+   "arrival_error_p99": -0.002080256185779006,
+   "halfwidth_real": 0.014176404808752697,
+   "halfwidth_poisson": 0.016311018819186014
+  },
+  "real_validation_empirical/alfworld/azure/0.5": {
+   "rule_value": 0.7606704951109732,
+   "arrival_error_p99": -0.00033305419898244093,
+   "halfwidth_real": 0.022439738818110525,
+   "halfwidth_poisson": 0.013526938589792809
+  },
+  "real_validation_empirical/alfworld/azure/0.7": {
+   "rule_value": 1.0649386931553624,
+   "arrival_error_p99": 1.358005969869558,
+   "halfwidth_real": 0.2921609580534494,
+   "halfwidth_poisson": 0.023569942548864818
+  },
+  "real_validation_empirical/alfworld/azure/0.8": {
+   "rule_value": 1.2170727921775573,
+   "arrival_error_p99": 14.268382372371656,
+   "halfwidth_real": 0.4996937517815222,
+   "halfwidth_poisson": 0.053934412137859405
+  },
+  "real_validation_empirical/alfworld/azure/0.9": {
+   "rule_value": 1.3692068911997517,
+   "arrival_error_p99": 25.800776435541632,
+   "halfwidth_real": 0.4650515331542611,
+   "halfwidth_poisson": 0.1728552271196734
+  },
+  "real_validation_empirical/webshop/azure/0.3": {
+   "rule_value": 0.45640229706658386,
+   "arrival_error_p99": 0.006010426621068987,
+   "halfwidth_real": 0.026559272807405672,
+   "halfwidth_poisson": 0.008775174680006883
+  },
+  "real_validation_empirical/webshop/azure/0.5": {
+   "rule_value": 0.7606704951109732,
+   "arrival_error_p99": 0.007745305183367579,
+   "halfwidth_real": 0.02891202294688547,
+   "halfwidth_poisson": 0.011920325498317027
+  },
+  "real_validation_empirical/webshop/azure/0.7": {
+   "rule_value": 1.0649386931553624,
+   "arrival_error_p99": 1.312337617594252,
+   "halfwidth_real": 0.20352526955549907,
+   "halfwidth_poisson": 0.02149677736817962
+  },
+  "real_validation_empirical/webshop/azure/0.8": {
+   "rule_value": 1.2170727921775573,
+   "arrival_error_p99": 16.42430791676634,
+   "halfwidth_real": 0.3734804284862996,
+   "halfwidth_poisson": 0.05699911451631621
+  },
+  "real_validation_empirical/webshop/azure/0.9": {
+   "rule_value": 1.3692068911997517,
+   "arrival_error_p99": 31.18710220011777,
+   "halfwidth_real": 0.3649201513560272,
+   "halfwidth_poisson": 0.22597542151185382
+  },
+  "real_validation_empirical/kg/azure/0.3": {
+   "rule_value": 0.45640229706658386,
+   "arrival_error_p99": 0.004757437950387633,
+   "halfwidth_real": 0.0024515030831203824,
+   "halfwidth_poisson": 0.012929172408932385
+  },
+  "real_validation_empirical/kg/azure/0.5": {
+   "rule_value": 0.7606704951109732,
+   "arrival_error_p99": 0.021486066570685525,
+   "halfwidth_real": 0.010587841290481277,
+   "halfwidth_poisson": 0.012301544271966119
+  },
+  "real_validation_empirical/kg/azure/0.7": {
+   "rule_value": 1.0649386931553624,
+   "arrival_error_p99": 2.2611017466225976,
+   "halfwidth_real": 0.2471043921604351,
+   "halfwidth_poisson": 0.018384247648708794
+  },
+  "real_validation_empirical/kg/azure/0.8": {
+   "rule_value": 1.2170727921775573,
+   "arrival_error_p99": 24.541118305293445,
+   "halfwidth_real": 0.448676559480357,
+   "halfwidth_poisson": 0.07793484230391032
+  },
+  "real_validation_empirical/kg/azure/0.9": {
+   "rule_value": 1.3692068911997517,
+   "arrival_error_p99": 39.43944820014054,
+   "halfwidth_real": 0.4500445386098582,
+   "halfwidth_poisson": 0.33052013055001067
+  },
+  "real_validation_empirical/mixed/azure/0.3": {
+   "rule_value": 0.45640229706658386,
+   "arrival_error_p99": -0.01708087426108673,
+   "halfwidth_real": 0.022047238518436974,
+   "halfwidth_poisson": 0.017683029963298375
+  },
+  "real_validation_empirical/mixed/azure/0.5": {
+   "rule_value": 0.7606704951109732,
+   "arrival_error_p99": 0.018488628083898284,
+   "halfwidth_real": 0.02360703192600493,
+   "halfwidth_poisson": 0.010732268103675112
+  },
+  "real_validation_empirical/mixed/azure/0.7": {
+   "rule_value": 1.0649386931553624,
+   "arrival_error_p99": 0.9147169971981441,
+   "halfwidth_real": 0.4257032370659531,
+   "halfwidth_poisson": 0.006976423068442594
+  },
+  "real_validation_empirical/mixed/azure/0.8": {
+   "rule_value": 1.2170727921775573,
+   "arrival_error_p99": 15.061959793372498,
+   "halfwidth_real": 0.5456365273399966,
+   "halfwidth_poisson": 0.02154994040166981
+  },
+  "real_validation_empirical/mixed/azure/0.9": {
+   "rule_value": 1.3692068911997517,
+   "arrival_error_p99": 27.66408698500571,
+   "halfwidth_real": 0.5382571427266903,
+   "halfwidth_poisson": 0.12898029842686645
+  },
+  "real_validation_mooncake/os/mooncake_toolagent/0.3": {
+   "rule_value": 0.3472649683175999,
+   "arrival_error_p99": -0.00920947118759341,
+   "halfwidth_real": 0.007939294441169387,
+   "halfwidth_poisson": 0.01374046370485944
+  },
+  "real_validation_mooncake/os/mooncake_conversation/0.3": {
+   "rule_value": 0.36185645447628706,
+   "arrival_error_p99": -0.006859217886176716,
+   "halfwidth_real": 0.015995280428122392,
+   "halfwidth_poisson": 0.01374046370485944
+  },
+  "real_validation_mooncake/os/mooncake_toolagent/0.5": {
+   "rule_value": 0.5787749471959999,
+   "arrival_error_p99": -0.0013488442646119037,
+   "halfwidth_real": 0.022376843697868895,
+   "halfwidth_poisson": 0.0251137154673573
+  },
+  "real_validation_mooncake/os/mooncake_conversation/0.5": {
+   "rule_value": 0.6030940907938118,
+   "arrival_error_p99": 0.005210612223796707,
+   "halfwidth_real": 0.025187722254729834,
+   "halfwidth_poisson": 0.0251137154673573
+  },
+  "real_validation_mooncake/os/mooncake_toolagent/0.7": {
+   "rule_value": 0.8102849260743997,
+   "arrival_error_p99": 0.0792283773609026,
+   "halfwidth_real": 0.11054224533747861,
+   "halfwidth_poisson": 0.021732723843318546
+  },
+  "real_validation_mooncake/os/mooncake_conversation/0.7": {
+   "rule_value": 0.8443317271113365,
+   "arrival_error_p99": 0.08868773299423305,
+   "halfwidth_real": 0.057568516199321684,
+   "halfwidth_poisson": 0.021732723843318546
+  },
+  "real_validation_mooncake/os/mooncake_toolagent/0.8": {
+   "rule_value": 0.9260399155135999,
+   "arrival_error_p99": 0.34581024810110583,
+   "halfwidth_real": 0.22607367069744236,
+   "halfwidth_poisson": 0.026989406758524893
+  },
+  "real_validation_mooncake/os/mooncake_conversation/0.8": {
+   "rule_value": 0.9649505452700989,
+   "arrival_error_p99": 0.24887981026252803,
+   "halfwidth_real": 0.08823834140569171,
+   "halfwidth_poisson": 0.026989406758524893
+  },
+  "real_validation_mooncake/os/mooncake_toolagent/0.9": {
+   "rule_value": 1.0417949049527997,
+   "arrival_error_p99": 0.5874826261662833,
+   "halfwidth_real": 0.21555667084152888,
+   "halfwidth_poisson": 0.13626457880687856
+  },
+  "real_validation_mooncake/os/mooncake_conversation/0.9": {
+   "rule_value": 1.0855693634288612,
+   "arrival_error_p99": 0.48478764562378496,
+   "halfwidth_real": 0.03614522796195932,
+   "halfwidth_poisson": 0.13626457880687856
+  },
+  "real_validation_mooncake/db/mooncake_toolagent/0.3": {
+   "rule_value": 0.3472649683175999,
+   "arrival_error_p99": 0.006299655291061468,
+   "halfwidth_real": 0.0122389884006309,
+   "halfwidth_poisson": 0.009161665128008171
+  },
+  "real_validation_mooncake/db/mooncake_conversation/0.3": {
+   "rule_value": 0.36185645447628706,
+   "arrival_error_p99": 0.007375334154535285,
+   "halfwidth_real": 0.012727233215237025,
+   "halfwidth_poisson": 0.009161665128008171
+  },
+  "real_validation_mooncake/db/mooncake_toolagent/0.5": {
+   "rule_value": 0.5787749471959999,
+   "arrival_error_p99": 0.009199820525211955,
+   "halfwidth_real": 0.013367430330888042,
+   "halfwidth_poisson": 0.011390804417686338
+  },
+  "real_validation_mooncake/db/mooncake_conversation/0.5": {
+   "rule_value": 0.6030940907938118,
+   "arrival_error_p99": 0.00791752603116147,
+   "halfwidth_real": 0.030239089898960195,
+   "halfwidth_poisson": 0.011390804417686338
+  },
+  "real_validation_mooncake/db/mooncake_toolagent/0.7": {
+   "rule_value": 0.8102849260743997,
+   "arrival_error_p99": 0.06873849726608539,
+   "halfwidth_real": 0.05855752576723711,
+   "halfwidth_poisson": 0.013376186705702318
+  },
+  "real_validation_mooncake/db/mooncake_conversation/0.7": {
+   "rule_value": 0.8443317271113365,
+   "arrival_error_p99": 0.05408861938253651,
+   "halfwidth_real": 0.06086322389457355,
+   "halfwidth_poisson": 0.013376186705702318
+  },
+  "real_validation_mooncake/db/mooncake_toolagent/0.8": {
+   "rule_value": 0.9260399155135999,
+   "arrival_error_p99": 0.27654962956207063,
+   "halfwidth_real": 0.20475359296759751,
+   "halfwidth_poisson": 0.00906715875606636
+  },
+  "real_validation_mooncake/db/mooncake_conversation/0.8": {
+   "rule_value": 0.9649505452700989,
+   "arrival_error_p99": 0.18500258208122333,
+   "halfwidth_real": 0.08079975440302702,
+   "halfwidth_poisson": 0.00906715875606636
+  },
+  "real_validation_mooncake/db/mooncake_toolagent/0.9": {
+   "rule_value": 1.0417949049527997,
+   "arrival_error_p99": 0.7166113250391564,
+   "halfwidth_real": 0.48312062341771284,
+   "halfwidth_poisson": 0.13790437705571976
+  },
+  "real_validation_mooncake/db/mooncake_conversation/0.9": {
+   "rule_value": 1.0855693634288612,
+   "arrival_error_p99": 0.5167186038711489,
+   "halfwidth_real": 0.18253479581801482,
+   "halfwidth_poisson": 0.13790437705571976
+  },
+  "real_validation_mooncake/alfworld/mooncake_toolagent/0.3": {
+   "rule_value": 0.3472649683175999,
+   "arrival_error_p99": -0.011592273107529638,
+   "halfwidth_real": 0.014293727967767112,
+   "halfwidth_poisson": 0.011321849127653837
+  },
+  "real_validation_mooncake/alfworld/mooncake_conversation/0.3": {
+   "rule_value": 0.36185645447628706,
+   "arrival_error_p99": -0.00879356109023699,
+   "halfwidth_real": 0.034531967270676964,
+   "halfwidth_poisson": 0.011321849127653837
+  },
+  "real_validation_mooncake/alfworld/mooncake_toolagent/0.5": {
+   "rule_value": 0.5787749471959999,
+   "arrival_error_p99": -0.015193634182106952,
+   "halfwidth_real": 0.012654510367461538,
+   "halfwidth_poisson": 0.026027283290248924
+  },
+  "real_validation_mooncake/alfworld/mooncake_conversation/0.5": {
+   "rule_value": 0.6030940907938118,
+   "arrival_error_p99": -0.008894532349009276,
+   "halfwidth_real": 0.0209959518245617,
+   "halfwidth_poisson": 0.026027283290248924
+  },
+  "real_validation_mooncake/alfworld/mooncake_toolagent/0.7": {
+   "rule_value": 0.8102849260743997,
+   "arrival_error_p99": 0.04309639779209151,
+   "halfwidth_real": 0.06897904467618145,
+   "halfwidth_poisson": 0.02158227768596028
+  },
+  "real_validation_mooncake/alfworld/mooncake_conversation/0.7": {
+   "rule_value": 0.8443317271113365,
+   "arrival_error_p99": 0.020809882631960264,
+   "halfwidth_real": 0.03582254379362831,
+   "halfwidth_poisson": 0.02158227768596028
+  },
+  "real_validation_mooncake/alfworld/mooncake_toolagent/0.8": {
+   "rule_value": 0.9260399155135999,
+   "arrival_error_p99": 0.20820643209251344,
+   "halfwidth_real": 0.14069740628486452,
+   "halfwidth_poisson": 0.04368869128332828
+  },
+  "real_validation_mooncake/alfworld/mooncake_conversation/0.8": {
+   "rule_value": 0.9649505452700989,
+   "arrival_error_p99": 0.12804556589563942,
+   "halfwidth_real": 0.049973188206284685,
+   "halfwidth_poisson": 0.04368869128332828
+  },
+  "real_validation_mooncake/alfworld/mooncake_toolagent/0.9": {
+   "rule_value": 1.0417949049527997,
+   "arrival_error_p99": 0.4255754797610909,
+   "halfwidth_real": 0.21527397959308892,
+   "halfwidth_poisson": 0.17513450324382615
+  },
+  "real_validation_mooncake/alfworld/mooncake_conversation/0.9": {
+   "rule_value": 1.0855693634288612,
+   "arrival_error_p99": 0.41178557916475556,
+   "halfwidth_real": 0.1851439234454447,
+   "halfwidth_poisson": 0.17513450324382615
+  },
+  "real_validation_mooncake/webshop/mooncake_toolagent/0.3": {
+   "rule_value": 0.3472649683175999,
+   "arrival_error_p99": -0.0037329450029232047,
+   "halfwidth_real": 0.025336134182530116,
+   "halfwidth_poisson": 0.024195674235351187
+  },
+  "real_validation_mooncake/webshop/mooncake_conversation/0.3": {
+   "rule_value": 0.36185645447628706,
+   "arrival_error_p99": 0.007003491059479394,
+   "halfwidth_real": 0.01956990485016797,
+   "halfwidth_poisson": 0.024195674235351187
+  },
+  "real_validation_mooncake/webshop/mooncake_toolagent/0.5": {
+   "rule_value": 0.5787749471959999,
+   "arrival_error_p99": -0.0025887996890965326,
+   "halfwidth_real": 0.03029740641567594,
+   "halfwidth_poisson": 0.04862489240631308
+  },
+  "real_validation_mooncake/webshop/mooncake_conversation/0.5": {
+   "rule_value": 0.6030940907938118,
+   "arrival_error_p99": -0.009618820302096598,
+   "halfwidth_real": 0.04079588239637524,
+   "halfwidth_poisson": 0.04862489240631308
+  },
+  "real_validation_mooncake/webshop/mooncake_toolagent/0.7": {
+   "rule_value": 0.8102849260743997,
+   "arrival_error_p99": 0.055880455895375825,
+   "halfwidth_real": 0.07230535666607305,
+   "halfwidth_poisson": 0.03603901542902712
+  },
+  "real_validation_mooncake/webshop/mooncake_conversation/0.7": {
+   "rule_value": 0.8443317271113365,
+   "arrival_error_p99": 0.07105794639787444,
+   "halfwidth_real": 0.07593931365351768,
+   "halfwidth_poisson": 0.03603901542902712
+  },
+  "real_validation_mooncake/webshop/mooncake_toolagent/0.8": {
+   "rule_value": 0.9260399155135999,
+   "arrival_error_p99": 0.2447262528175791,
+   "halfwidth_real": 0.22422184193260442,
+   "halfwidth_poisson": 0.08088971014835906
+  },
+  "real_validation_mooncake/webshop/mooncake_conversation/0.8": {
+   "rule_value": 0.9649505452700989,
+   "arrival_error_p99": 0.18113072816440767,
+   "halfwidth_real": 0.05592110985705471,
+   "halfwidth_poisson": 0.08088971014835906
+  },
+  "real_validation_mooncake/webshop/mooncake_toolagent/0.9": {
+   "rule_value": 1.0417949049527997,
+   "arrival_error_p99": 0.4363378538076965,
+   "halfwidth_real": 0.2480223690568801,
+   "halfwidth_poisson": 0.24661865427647212
+  },
+  "real_validation_mooncake/webshop/mooncake_conversation/0.9": {
+   "rule_value": 1.0855693634288612,
+   "arrival_error_p99": 0.3098907847370538,
+   "halfwidth_real": 0.12256188493145329,
+   "halfwidth_poisson": 0.24661865427647212
+  },
+  "real_validation_mooncake/kg/mooncake_toolagent/0.3": {
+   "rule_value": 0.3472649683175999,
+   "arrival_error_p99": -0.0008653234349699224,
+   "halfwidth_real": 0.010141811559928967,
+   "halfwidth_poisson": 0.008393185627377545
+  },
+  "real_validation_mooncake/kg/mooncake_conversation/0.3": {
+   "rule_value": 0.36185645447628706,
+   "arrival_error_p99": 0.006729094382188272,
+   "halfwidth_real": 0.01039960845356287,
+   "halfwidth_poisson": 0.008393185627377545
+  },
+  "real_validation_mooncake/kg/mooncake_toolagent/0.5": {
+   "rule_value": 0.5787749471959999,
+   "arrival_error_p99": -0.00020027962696611556,
+   "halfwidth_real": 0.0069461350327075,
+   "halfwidth_poisson": 0.008237386812316422
+  },
+  "real_validation_mooncake/kg/mooncake_conversation/0.5": {
+   "rule_value": 0.6030940907938118,
+   "arrival_error_p99": 0.008472336904979283,
+   "halfwidth_real": 0.018460975424098917,
+   "halfwidth_poisson": 0.008237386812316422
+  },
+  "real_validation_mooncake/kg/mooncake_toolagent/0.7": {
+   "rule_value": 0.8102849260743997,
+   "arrival_error_p99": 0.14824277965432375,
+   "halfwidth_real": 0.23661524001303325,
+   "halfwidth_poisson": 0.024012342179648528
+  },
+  "real_validation_mooncake/kg/mooncake_conversation/0.7": {
+   "rule_value": 0.8443317271113365,
+   "arrival_error_p99": 0.15329513668232408,
+   "halfwidth_real": 0.0823766778033048,
+   "halfwidth_poisson": 0.024012342179648528
+  },
+  "real_validation_mooncake/kg/mooncake_toolagent/0.8": {
+   "rule_value": 0.9260399155135999,
+   "arrival_error_p99": 0.4988943052402952,
+   "halfwidth_real": 0.289587405736081,
+   "halfwidth_poisson": 0.0467942744951556
+  },
+  "real_validation_mooncake/kg/mooncake_conversation/0.8": {
+   "rule_value": 0.9649505452700989,
+   "arrival_error_p99": 0.40616323240138597,
+   "halfwidth_real": 0.054457364291684685,
+   "halfwidth_poisson": 0.0467942744951556
+  },
+  "real_validation_mooncake/kg/mooncake_toolagent/0.9": {
+   "rule_value": 1.0417949049527997,
+   "arrival_error_p99": 0.6476895279517931,
+   "halfwidth_real": 0.49097738823075127,
+   "halfwidth_poisson": 0.34059703400812463
+  },
+  "real_validation_mooncake/kg/mooncake_conversation/0.9": {
+   "rule_value": 1.0855693634288612,
+   "arrival_error_p99": 0.4708217197711144,
+   "halfwidth_real": 0.08739570790263196,
+   "halfwidth_poisson": 0.34059703400812463
+  },
+  "real_validation_mooncake/mixed/mooncake_toolagent/0.3": {
+   "rule_value": 0.3472649683175999,
+   "arrival_error_p99": -0.011375433354622544,
+   "halfwidth_real": 0.018795238426030654,
+   "halfwidth_poisson": 0.014397472071462442
+  },
+  "real_validation_mooncake/mixed/mooncake_conversation/0.3": {
+   "rule_value": 0.36185645447628706,
+   "arrival_error_p99": -0.010887222975645705,
+   "halfwidth_real": 0.026152053383663998,
+   "halfwidth_poisson": 0.014397472071462442
+  },
+  "real_validation_mooncake/mixed/mooncake_toolagent/0.5": {
+   "rule_value": 0.5787749471959999,
+   "arrival_error_p99": -0.008191235234661032,
+   "halfwidth_real": 0.024268411804563756,
+   "halfwidth_poisson": 0.0034110996912496763
+  },
+  "real_validation_mooncake/mixed/mooncake_conversation/0.5": {
+   "rule_value": 0.6030940907938118,
+   "arrival_error_p99": -0.0112295346282002,
+   "halfwidth_real": 0.02097053181048453,
+   "halfwidth_poisson": 0.0034110996912496763
+  },
+  "real_validation_mooncake/mixed/mooncake_toolagent/0.7": {
+   "rule_value": 0.8102849260743997,
+   "arrival_error_p99": 0.019288170609633726,
+   "halfwidth_real": 0.059729047129821265,
+   "halfwidth_poisson": 0.031592884143277045
+  },
+  "real_validation_mooncake/mixed/mooncake_conversation/0.7": {
+   "rule_value": 0.8443317271113365,
+   "arrival_error_p99": 0.012934730049704246,
+   "halfwidth_real": 0.028970176504566444,
+   "halfwidth_poisson": 0.031592884143277045
+  },
+  "real_validation_mooncake/mixed/mooncake_toolagent/0.8": {
+   "rule_value": 0.9260399155135999,
+   "arrival_error_p99": 0.12673882337464715,
+   "halfwidth_real": 0.08850127400868253,
+   "halfwidth_poisson": 0.10517333603516563
+  },
+  "real_validation_mooncake/mixed/mooncake_conversation/0.8": {
+   "rule_value": 0.9649505452700989,
+   "arrival_error_p99": 0.08121299342728427,
+   "halfwidth_real": 0.0887905001147196,
+   "halfwidth_poisson": 0.10517333603516563
+  },
+  "real_validation_mooncake/mixed/mooncake_toolagent/0.9": {
+   "rule_value": 1.0417949049527997,
+   "arrival_error_p99": 0.12786614144676034,
+   "halfwidth_real": 0.2739809051134757,
+   "halfwidth_poisson": 0.3802073176753728
+  },
+  "real_validation_mooncake/mixed/mooncake_conversation/0.9": {
+   "rule_value": 1.0855693634288612,
+   "arrival_error_p99": 0.21157173979747923,
+   "halfwidth_real": 0.3140410370361769,
+   "halfwidth_poisson": 0.3802073176753728
+  },
+  "real_validation_swegym_empirical/all/azure/0.5": {
+   "rule_value": 0.7606704951109732,
+   "arrival_error_p99": -0.0009699383170804765,
+   "halfwidth_real": 0.03111030936347915,
+   "halfwidth_poisson": 0.05852707035990741
+  },
+  "real_validation_swegym_empirical/all/mooncake_toolagent/0.5": {
+   "rule_value": 0.5787749471959999,
+   "arrival_error_p99": 0.013547091555447643,
+   "halfwidth_real": 0.04407339836952925,
+   "halfwidth_poisson": 0.05852707035990741
+  },
+  "real_validation_swegym_empirical/all/azure/0.7": {
+   "rule_value": 1.0649386931553624,
+   "arrival_error_p99": 0.27243652991718825,
+   "halfwidth_real": 1.003323451437535,
+   "halfwidth_poisson": 0.15385997435668414
+  },
+  "real_validation_swegym_empirical/all/mooncake_toolagent/0.7": {
+   "rule_value": 0.8102849260743997,
+   "arrival_error_p99": 0.011188051132216437,
+   "halfwidth_real": 0.029825613204240323,
+   "halfwidth_poisson": 0.15385997435668414
+  },
+  "real_validation_swegym_empirical/all/azure/0.8": {
+   "rule_value": 1.2170727921775573,
+   "arrival_error_p99": 3.2111590795419875,
+   "halfwidth_real": 2.9838861812347393,
+   "halfwidth_poisson": 0.19245535984724726
+  },
+  "real_validation_swegym_empirical/all/mooncake_toolagent/0.8": {
+   "rule_value": 0.9260399155135999,
+   "arrival_error_p99": 0.034705755943389205,
+   "halfwidth_real": 0.16907936036031002,
+   "halfwidth_poisson": 0.19245535984724726
+  },
+  "real_validation_swegym_empirical/all/azure/0.9": {
+   "rule_value": 1.3692068911997517,
+   "arrival_error_p99": 7.777773621684789,
+   "halfwidth_real": 1.744877888947632,
+   "halfwidth_poisson": 0.22964924531234546
+  },
+  "real_validation_swegym_empirical/all/mooncake_toolagent/0.9": {
+   "rule_value": 1.0417949049527997,
+   "arrival_error_p99": 0.47282140486658863,
+   "halfwidth_real": 0.7909447949612247,
+   "halfwidth_poisson": 0.22964924531234546
+  },
+  "real_validation_swegym_empirical/gpt-4o/azure/0.5": {
+   "rule_value": 0.7606704951109732,
+   "arrival_error_p99": -0.029712745684467023,
+   "halfwidth_real": 0.041101656746377835,
+   "halfwidth_poisson": 0.03926981331654722
+  },
+  "real_validation_swegym_empirical/gpt-4o/mooncake_toolagent/0.5": {
+   "rule_value": 0.5787749471959999,
+   "arrival_error_p99": -0.04543962142216185,
+   "halfwidth_real": 0.021846944711450378,
+   "halfwidth_poisson": 0.03926981331654722
+  },
+  "real_validation_swegym_empirical/gpt-4o/azure/0.7": {
+   "rule_value": 1.0649386931553624,
+   "arrival_error_p99": 0.17501539940562494,
+   "halfwidth_real": 0.34825803955828166,
+   "halfwidth_poisson": 0.11352456972670139
+  },
+  "real_validation_swegym_empirical/gpt-4o/mooncake_toolagent/0.7": {
+   "rule_value": 0.8102849260743997,
+   "arrival_error_p99": -0.00933963244525271,
+   "halfwidth_real": 0.07307018824474748,
+   "halfwidth_poisson": 0.11352456972670139
+  },
+  "real_validation_swegym_empirical/gpt-4o/azure/0.8": {
+   "rule_value": 1.2170727921775573,
+   "arrival_error_p99": 2.534104303732558,
+   "halfwidth_real": 2.2514106473573268,
+   "halfwidth_poisson": 0.3029583826304952
+  },
+  "real_validation_swegym_empirical/gpt-4o/mooncake_toolagent/0.8": {
+   "rule_value": 0.9260399155135999,
+   "arrival_error_p99": 0.056101128434280945,
+   "halfwidth_real": 0.25658488752986797,
+   "halfwidth_poisson": 0.3029583826304952
+  },
+  "real_validation_swegym_empirical/gpt-4o/azure/0.9": {
+   "rule_value": 1.3692068911997517,
+   "arrival_error_p99": 6.638735678118428,
+   "halfwidth_real": 1.6951212822800752,
+   "halfwidth_poisson": 0.252343077360941
+  },
+  "real_validation_swegym_empirical/gpt-4o/mooncake_toolagent/0.9": {
+   "rule_value": 1.0417949049527997,
+   "arrival_error_p99": 0.17911234774313334,
+   "halfwidth_real": 0.6200269531234649,
+   "halfwidth_poisson": 0.252343077360941
+  },
+  "real_validation_swegym_empirical/claude/azure/0.5": {
+   "rule_value": 0.7606704951109732,
+   "arrival_error_p99": 0.0004191219057112505,
+   "halfwidth_real": 0.008226418588766117,
+   "halfwidth_poisson": 0.01861485985883854
+  },
+  "real_validation_swegym_empirical/claude/mooncake_toolagent/0.5": {
+   "rule_value": 0.5787749471959999,
+   "arrival_error_p99": -0.002018464951659249,
+   "halfwidth_real": 0.0042052987021362126,
+   "halfwidth_poisson": 0.01861485985883854
+  },
+  "real_validation_swegym_empirical/claude/azure/0.7": {
+   "rule_value": 1.0649386931553624,
+   "arrival_error_p99": 0.5368969602007683,
+   "halfwidth_real": 1.0394416591970808,
+   "halfwidth_poisson": 0.016891129649611338
+  },
+  "real_validation_swegym_empirical/claude/mooncake_toolagent/0.7": {
+   "rule_value": 0.8102849260743997,
+   "arrival_error_p99": 0.06960950355034923,
+   "halfwidth_real": 0.16042851664025934,
+   "halfwidth_poisson": 0.016891129649611338
+  },
+  "real_validation_swegym_empirical/claude/azure/0.8": {
+   "rule_value": 1.2170727921775573,
+   "arrival_error_p99": 6.002603317296725,
+   "halfwidth_real": 2.223129864102305,
+   "halfwidth_poisson": 0.19541530399881013
+  },
+  "real_validation_swegym_empirical/claude/mooncake_toolagent/0.8": {
+   "rule_value": 0.9260399155135999,
+   "arrival_error_p99": 0.33356975173434633,
+   "halfwidth_real": 0.46760943439764713,
+   "halfwidth_poisson": 0.19541530399881013
+  },
+  "real_validation_swegym_empirical/claude/azure/0.9": {
+   "rule_value": 1.3692068911997517,
+   "arrival_error_p99": 12.092863418169546,
+   "halfwidth_real": 1.551976685944734,
+   "halfwidth_poisson": 0.5129573576615784
+  },
+  "real_validation_swegym_empirical/claude/mooncake_toolagent/0.9": {
+   "rule_value": 1.0417949049527997,
+   "arrival_error_p99": 0.3782469336462009,
+   "halfwidth_real": 0.6233554309242371,
+   "halfwidth_poisson": 0.5129573576615784
+  }
+ },
+ "failure_after_failure": {
+  "os": {
+   "observed": 0.2,
+   "after_success": 0.018656716417910446,
+   "shuffled_mean": 0.17694992546153535,
+   "shuffled_95": [
+    0.0,
+    0.2944570135746607
+   ],
+   "after_failure_n": 20
+  },
+  "db": {
+   "observed": 0.40625,
+   "after_success": 0.0,
+   "shuffled_mean": 0.39272641054020957,
+   "shuffled_95": [
+    0.2916666666666667,
+    0.5217391304347826
+   ],
+   "after_failure_n": 32
+  },
+  "kg": {
+   "observed": 0.6891025641025641,
+   "after_success": 0.024789164324048044,
+   "shuffled_mean": 0.39673880707932363,
+   "shuffled_95": [
+    0.3609039735099338,
+    0.432571388626752
+   ],
+   "after_failure_n": 312
+  },
+  "swegym_tool": {
+   "observed": 0.25924969884701426,
+   "after_success": 0.07573565878657629,
+   "shuffled_mean": 0.18518595988198452,
+   "shuffled_95": [
+    0.1805467185040321,
+    0.18883593821660877
+   ],
+   "after_failure_n": 11622
+  },
+  "swegym_exit_only": {
+   "observed": 0.02584948926412341,
+   "after_success": 0.0945836538072299,
+   "shuffled_mean": 0.16917222288295905,
+   "shuffled_95": [
+    0.16350605751772213,
+    0.17483462370212235
+   ],
+   "after_failure_n": 9594
+  }
+ }
+}

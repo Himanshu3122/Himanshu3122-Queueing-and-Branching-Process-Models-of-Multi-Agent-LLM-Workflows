@@ -1,0 +1,16 @@
+\begin{table}[!htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{How long one minute of an arrival trace lasts in the replays with $k_L=8$ servers, in seconds. The trace is stretched so that its mean rate gives the target $\rho_L$, and an hour with more arrivals is stretched more. With $k_L=32$ the durations are a quarter as long.}\label{tab:minutes}
+\begin{tabular}{llrrr}
+\toprule
+Trace & Workload & Arrivals per hour & $\rho_L=0.7$ & $\rho_L=0.8$ \\
+\midrule
+Azure 2024 and BurstGPT hours & Pooled & 12,031 & 350 & 306 \\
+Azure 2024 and BurstGPT hours & KG & 12,031 & 810 & 709 \\
+Azure 2024 and BurstGPT hours & SWE-Gym & 12,031 & 4,301 & 3,763 \\
+Azure 2023 hour & Pooled & 19,366 & 563 & 493 \\
+Mooncake tool/agent hour & Pooled & 23,608 & 686 & 601 \\
+\bottomrule
+\end{tabular}
+\end{table}

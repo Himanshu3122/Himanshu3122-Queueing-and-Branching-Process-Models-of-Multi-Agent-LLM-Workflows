@@ -255,13 +255,10 @@ def tab_swegym(r: Path, m: Macros) -> str:
         ("claude-3-5-sonnet-20241022", "Claude"),
     ):
         d = gs[key]
-        mc = d["model_calibrated_on_resolved"]
         mix = d["outcome_mix"]
         rows.append(
             f"{label} & {d['runs']:,} & {pct(mix['resolved'], False, 1)} & {pct(mix['silent_failure'], False, 1)} & "
-            f"{pct(mix['detected_failure'], False, 1)} & {pct(d['share_of_calls']['silent_failure'], False)} & "
-            f"{num(mc['model_calls_per_success'])} & {num(mc['measured_calls_per_success'], 0)} & "
-            f"{num(mc['cost_understatement_factor'], 1)}$\\times$"
+            f"{pct(mix['detected_failure'], False, 1)} & {pct(d['share_of_calls']['silent_failure'], False)}"
         )
     a = gs["all"]
     m.add("SWERuns", f"{a['runs']:,}".replace(",", "{,}"))
@@ -269,15 +266,14 @@ def tab_swegym(r: Path, m: Macros) -> str:
     m.add("SWESilentShareCalls", pct(a["share_of_calls"]["silent_failure"], False))
     m.add("SWECostFactor", num(a["model_calibrated_on_resolved"]["cost_understatement_factor"], 1))
     return table(
-        "lrrrrrrrr",
-        r"Subset & Runs & Resolved & Silent & Detected & Silent calls & Model $C_s$ & Meas.\ $C_s$ & Factor",
+        "lrrrrr",
+        r"Subset & Runs & Resolved & Silent & Detected & Silent calls",
         rows,
         "tab:swegym",
-        "SWE-Gym outcome mix (\\%), share of all LLM calls spent on silent failures (\\%), and LLM calls per resolved "
-        "(successful) task: the model's Eq.~(\\ref{eq:cost}) calibrated on resolved runs vs.\\ measured (Meas.). Resolved, "
+        "SWE-Gym outcome mix (\\%) and share of all LLM calls spent on silent failures (\\%). Resolved, "
         "Silent and Detected are shares of runs: resolved, ending in a submitted wrong patch (silent failure), or producing "
         "no code change, i.e.\\ an empty patch (detected failure). Silent calls = share of all LLM calls spent in "
-        "silent-failure runs. Factor = Meas.\\ $C_s$ / Model $C_s$.",
+        "silent-failure runs.",
     )
 
 

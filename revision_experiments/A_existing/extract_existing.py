@@ -251,8 +251,8 @@ Environment & $\rho_L=0.3$ & $0.5$ & $0.7$ & $0.8$ & $0.9$ \\
 )
 
 # ---------------------------------------------------------------- 5. Fan-out variants
-VLAB = {"poisson": "Poisson $K$", "fixed": "Fixed $K$", "fixed_batch": "Fixed $K$, $c_a^2=K$",
-        "poisson_batch": r"Poisson $K$, $c_a^2=\E[K^2]/\E[K]$"}
+VLAB = {"poisson": "Poisson $K$", "fixed": "Fixed $K$", "fixed_batch": "Fixed $K$, $c_{a,T}^2=K$",
+        "poisson_batch": r"Poisson $K$, $c_{a,T}^2=\E[K^2]/\E[K]$"}
 fo = load("real_fanout.json")["results"]
 fo_rows, fo_sum = [], {}
 variants = None
@@ -276,7 +276,7 @@ for key, e in fo_sum.items():
 \centering\small
 \caption{Fork-join test: model p99 error (\%) against the simulator with $K$ drawn from the measured BFCL-Live pmf (all else as the model assumes) for each fan-out variant of the model. Variants: """
     + "; ".join(VLAB[v] for v in variants)
-    + r""" ($c_a^2$ is the arrival-variability parameter of the tool-pool G/G/$k$ approximation). LLM-bound: $k_L=8$, $k_T=16$; tool-bound: $k_L=32$ and $k_T$ set so that the tool pool is the bottleneck. 4 seeds of 30,000 tasks.}\label{tab:fanout}
+    + r""" ($c_{a,T}^2$ is the arrival-variability parameter of the tool-pool G/G/$k$ approximation). LLM-bound: $k_L=8$, $k_T=16$; tool-bound: $k_L=32$ and $k_T$ set so that the tool pool is the bottleneck. 4 seeds of 30,000 tasks.}\label{tab:fanout}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{lll"""
     + "r" * len(variants)

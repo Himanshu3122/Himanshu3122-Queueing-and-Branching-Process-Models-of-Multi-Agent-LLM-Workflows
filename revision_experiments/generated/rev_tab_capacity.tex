@@ -1,6 +1,6 @@
 \begin{table}[!htbp]
 \centering\footnotesize
-\caption{Capacity planning: the smallest LLM pool $k_L$ (from 7 to 16) whose p99 meets a target, by replay and by each predictor. The task arrival rate gives $\rho_L=0.8$ at $k_L=8$; $k_T=16$. The target is 1.10 or 1.25 times the replayed p99 at $k_L=16$. A predictor's $k_L$ is the smallest from which all larger pools meet the target. Geom.\ and Emp.: model with the geometric and the empirical step law; Class: empirical law with one service class per environment; +Cong.: empirical law with the congestion correction (one class per environment for the pooled workload); M/M/$k$: empirical law with exponential service; No queue: empirical law without waiting.}\label{tab:capacity}
+\caption{Capacity planning: the smallest LLM pool $k_L$ (from 7 to 16) whose p99 meets a target, by replay and by each predictor. The task arrival rate gives $\rho_L=0.8$ at $k_L=8$; $k_T=16$. The target is 1.10 or 1.25 times the replayed p99 at $k_L=16$. A predictor's $k_L$ is the smallest from which all larger pools meet the target. Geom.\ and Emp.: model with the geometric and the empirical step law; Class: empirical law with one service class per environment; +Cong.: empirical law with the congestion correction (one class per environment for the pooled workload); M/M/$k$: empirical law with exponential service; No queue: empirical law without waiting. Count: number of the 10 single-environment cases in which a predictor chooses the same number of servers as the replay / fewer / more.}\label{tab:capacity}
 \setlength{\tabcolsep}{3pt}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{lrrrrrrrrr}
@@ -19,6 +19,8 @@ KG & 1.10 & 74.1 & 9 & $>$16 & 8 & -- & 8 & 8 & 7 \\
  & 1.25 & 84.3 & 9 & $>$16 & 7 & -- & 8 & 8 & 7 \\
 Pooled & 1.10 & 67.7 & 9 & $>$16 & $>$16 & 8 & 9 & $>$16 & $>$16 \\
  & 1.25 & 77.0 & 8 & 10 & $>$16 & 8 & 8 & $>$16 & $>$16 \\
+\midrule
+Count & & & & 0/0/10 & 3/7/0 & -- & 5/4/1 & 3/6/1 & 0/10/0 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
