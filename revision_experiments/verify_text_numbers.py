@@ -619,7 +619,7 @@ _g2 = REV / "GPU" / "run2_results" / "results2" / "ai7b"
 _nt = [len({r["task"] for r in _csv.DictReader(open(_g2 / f"rate{i}_rep0.csv"))}) for i in range(3)]
 _mr = json.loads((_g2 / "rates_meta_rep0.json").read_text())["args"]["max_minutes"]
 _ms = json.loads((_g2 / "sweep_meta_rep0.json").read_text())["args"]["max_minutes"]
-checks.append(("capacity runs", f"The capacity runs had {_mr:.0f} minutes of arrivals each, against {_ms:.0f} for the load runs, and with {min(_nt)} to {max(_nt)} tasks per run"))
+checks.append(("capacity runs", f"The capacity runs had {_mr:.0f} minutes of arrivals each, against {_ms:.0f} for the load runs. With {min(_nt)} to {max(_nt)} tasks per run"))
 _hb = J("R2-06/out/summary.json")
 _bt = [_hb[f"geometric|{tr}"]["between"] for tr in ("azure2024", "burstgpt")]
 assert sum(b["n"] for b in _bt) == 4 and sum(b["within_tol"] for b in _bt) == 4
