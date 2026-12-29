@@ -88,7 +88,7 @@ cf = lambda d, e, r: tex_signed(d[(e, r)]["error_vs_counterfactual"])  # noqa: E
 checks += [
     ("shuffle", f"shuffled errors are {cf(a,'gpt-4o',0.5)}\\% and {cf(a,'gpt-4o',0.8)}\\% for GPT-4o and {cf(a,'claude',0.5)}\\% and {cf(a,'claude',0.8)}\\% for Claude"),
     ("across 0.5", f"error at $\\rho_L=0.5$ into {cf(b,'gpt-4o',0.5)}\\% (GPT-4o) and {cf(b,'claude',0.5)}\\% (Claude)"),
-    ("across 0.8", f"this second replay gives {cf(b,'gpt-4o',0.8)}\\% and {cf(b,'claude',0.8)}\\%"),
+    ("across 0.8", f"the second replay gives {cf(b,'gpt-4o',0.8)}\\% and {cf(b,'claude',0.8)}\\%"),
     ("pooled draw", f"moves from {tex_signed(a[('mixed',0.5)]['error_vs_replay'])}\\% to {cf(a,'mixed',0.5)}\\% at $\\rho_L=0.5$ and from {tex_signed(a[('mixed',0.8)]['error_vs_replay'])}\\% to {cf(a,'mixed',0.8)}\\%"),
 ]
 
@@ -353,7 +353,7 @@ checks.append(("concl 0.9", f"At utilization 0.9, the p99 error in the AgentInst
 MTS = E["multitenant"]
 er = lambda x, m, t: x["err"][m][t]
 assert {round(x["task_share"], 3) for x in MTS} == {0.02, 0.075} and all(x["seeds"] == 10 for x in MTS)
-checks.append(("mt shares", "(2.0\\% or 7.5\\% of the tasks; its mean LLM service time is 6.4~s, against 1.4~s)"))
+checks.append(("mt shares", "(2.0\\% or 7.5\\% of the tasks). Its mean LLM service time is 6.4~s, against 1.4~s"))
 MTR = J("EXT/out/multitenant.json")["results"]["rows"]
 assert all(r["check_seed0"][0] == r["check_seed0"][1] for r in MTR)
 pw = [er(x, "pooled", "swegym") for x in MTS]
@@ -420,7 +420,7 @@ checks.append(("gpu class", "to p99 errors of " + ", ".join(f"${s(x)}$\\%" for x
 assert round(G6[90]["rho_llm_model"], 2) == 0.99 and 4.5 < G6[90]["base"]["p99"] / G6[90]["measured"]["p99"] < 5.5
 assert max(abs(G6[lv]["base"]["err_p99"]) for lv in (30, 60, 80)) <= 0.155
 lf = G["latency_fit"]
-checks.append(("gpu fit", f"gave the service time ${lf['prefill_ms_per_token']:.3f}$~ms per context token plus ${lf['decode_ms_per_token']:.1f}$~ms per output token ($R^2={lf['r2']:.4f}$; the fitted intercept of ${lf['overhead_s']:.2f}$~s"))
+checks.append(("gpu fit", f"gave the service time ${lf['prefill_ms_per_token']:.3f}$~ms per context token plus ${lf['decode_ms_per_token']:.1f}$~ms per output token ($R^2={lf['r2']:.4f}$). The fitted intercept of ${lf['overhead_s']:.2f}$~s"))
 checks.append(("gpu sat", f"saturation throughput of {G['sat_req_per_s']:.1f} requests/s"))
 checks.append(("gpu k", f"0.56~s, this throughput equals {G['k_exact']:.1f} servers of single-request speed, which we rounded to $k_L={GK}$"))
 assert round(G["mean_service_s"], 2) == 0.56

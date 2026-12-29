@@ -17,7 +17,7 @@ OK   cond CV: CV between 0.92 and 1.03
 OK   cond mean: by 8\% to 43\%
 OK   shuffle: shuffled errors are $-20$\% and $-21$\% for GPT-4o and $-19$\% and $-29$\% for Claude
 OK   across 0.5: error at $\rho_L=0.5$ into $+23$\% (GPT-4o) and $+6$\% (Claude)
-OK   across 0.8: this second replay gives $-5$\% and $-29$\%
+OK   across 0.8: the second replay gives $-5$\% and $-29$\%
 OK   pooled draw: moves from $+26$\% to $+1$\% at $\rho_L=0.5$ and from $+15$\% to $-3$\%
 OK   resolved-only calib: ($p=0.079$, $R=8$, $\bar n=17.7$ steps)
 OK   resolved-only value: 17.7/(1-0.079)=19.2$
@@ -116,7 +116,7 @@ OK   cap corr pooled: the model chooses the replay's 9 and 8 servers
 OK   abs cong: A correction for correlated waits, which also makes single waits more variable, gives $-30$\% to $+13$\%
 OK   concl cong: A correction that takes the correlation from the autocorrelation of the M/M/$k$ queue, without a fitted parameter, gives errors of $-30$\% to $+13$\%
 OK   concl 0.9: At utilization 0.9, the p99 error in the AgentInstruct environments is $-50$\% to $-26$\%
-OK   mt shares: (2.0\% or 7.5\% of the tasks; its mean LLM service time is 6.4~s, against 1.4~s)
+OK   mt shares: (2.0\% or 7.5\% of the tasks). Its mean LLM service time is 6.4~s, against 1.4~s
 OK   mt pooled sw: underestimates the SWE-Gym tenant by 71\% to 81\%
 OK   mt pooled ai: from $+49$\% and $+116$\% at $\rho_L=0.5$ to $-42$\% and $-19$\% at 0.9
 OK   mt class ai: underestimates it by 32\% to 38\% at 0.8 and by 52\% to 57\% at 0.9
@@ -138,7 +138,7 @@ OK   gpu p50: underestimated by 32\% to 43\% at 60\% to 90\%
 OK   gpu p50 abs: underestimated the median by up to 43\%
 OK   gpu p50 disc: underestimated the median by up to 43\%
 OK   gpu class: to p99 errors of $-5$\%, $-24$\%, $-28$\% and $-34$\% at the four loads
-OK   gpu fit: gave the service time $0.085$~ms per context token plus $12.5$~ms per output token ($R^2=0.9998$; the fitted intercept of $-0.02$~s
+OK   gpu fit: gave the service time $0.085$~ms per context token plus $12.5$~ms per output token ($R^2=0.9998$). The fitted intercept of $-0.02$~s
 OK   gpu sat: saturation throughput of 11.9 requests/s
 OK   gpu k: 0.56~s, this throughput equals 6.6 servers of single-request speed, which we rounded to $k_L=7$
 OK   gpu rate: saturation task rate of 1.69 tasks/s

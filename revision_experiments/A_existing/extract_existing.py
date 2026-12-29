@@ -184,7 +184,7 @@ sw_rows = []
 swg = {law: load(f)["results"]["environments"] for law, f in
        (("geometric", "real_validation_swegym.json"), ("empirical", "real_validation_swegym_empirical.json"))}
 summary["swegym_replay"] = {}
-for env, lab in (("all", "All runs"), ("gpt-4o", "GPT-4o"), ("claude", "Claude 3.5 Sonnet")):
+for env, lab in (("all", "Both LLMs"), ("gpt-4o", "GPT-4o"), ("claude", "Claude 3.5 Sonnet")):
     for ref, rlab in (("replay_poisson", "Poisson"), ("replay_mooncake_toolagent", "Mooncake")):
         cells = []
         for law in ("geometric", "empirical"):
